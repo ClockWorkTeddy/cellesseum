@@ -57,47 +57,47 @@ namespace MapProcessing
             var stepStopwatch = Stopwatch.StartNew();
 
             plantSpawner.Execute(map);
-            long plantSpawnerNs = GetElapsedNanoseconds(stepStopwatch);
+            double plantSpawnerMicroseconds = GetElapsedMicroseconds(stepStopwatch);
 
             stepStopwatch.Restart();
             moveProcessor.Execute(map);
-            long moveProcessorNs = GetElapsedNanoseconds(stepStopwatch);
+            double moveProcessorMicroseconds = GetElapsedMicroseconds(stepStopwatch);
 
             stepStopwatch.Restart();
             breedProcessor.Execute(map);
-            long breedProcessorNs = GetElapsedNanoseconds(stepStopwatch);
+            double breedProcessorMicroseconds = GetElapsedMicroseconds(stepStopwatch);
 
             stepStopwatch.Restart();
             cleanupProcessor.Execute(map);
-            long cleanupPostBreedingNs = GetElapsedNanoseconds(stepStopwatch);
+            double cleanupPostBreedingMicroseconds = GetElapsedMicroseconds(stepStopwatch);
 
             stepStopwatch.Restart();
             agingProcessor.Execute(map);
-            long agingProcessorNs = GetElapsedNanoseconds(stepStopwatch);
+            double agingProcessorMicroseconds = GetElapsedMicroseconds(stepStopwatch);
 
             stepStopwatch.Restart();
             cleanupProcessor.Execute(map);
-            long cleanupPostAgingNs = GetElapsedNanoseconds(stepStopwatch);
+            double cleanupPostAgingMicroseconds = GetElapsedMicroseconds(stepStopwatch);
 
-            long epochNs = GetElapsedNanoseconds(epochStopwatch);
+            double epochMicroseconds = GetElapsedMicroseconds(epochStopwatch);
 
-            Debug.WriteLine($"ExecuteEpoch: PlantSpawnerProcessor took {plantSpawnerNs}ns ({GetPercentage(plantSpawnerNs, epochNs):F2}% of epoch)");
-            Debug.WriteLine($"ExecuteEpoch: MoveProcessor took {moveProcessorNs}ns ({GetPercentage(moveProcessorNs, epochNs):F2}% of epoch)");
-            Debug.WriteLine($"ExecuteEpoch: BreedProcessor took {breedProcessorNs}ns ({GetPercentage(breedProcessorNs, epochNs):F2}% of epoch)");
-            Debug.WriteLine($"ExecuteEpoch: CleanupProcessor (post-breeding) took {cleanupPostBreedingNs}ns ({GetPercentage(cleanupPostBreedingNs, epochNs):F2}% of epoch)");
-            Debug.WriteLine($"ExecuteEpoch: AgingProcessor took {agingProcessorNs}ns ({GetPercentage(agingProcessorNs, epochNs):F2}% of epoch)");
-            Debug.WriteLine($"ExecuteEpoch: CleanupProcessor (post-aging) took {cleanupPostAgingNs}ns ({GetPercentage(cleanupPostAgingNs, epochNs):F2}% of epoch)");
-            Debug.WriteLine($"ExecuteEpoch: Total epoch took {epochNs}ns");
+            Debug.WriteLine($"ExecuteEpoch: PlantSpawnerProcessor took {plantSpawnerMicroseconds:F2}탎 ({GetPercentage(plantSpawnerMicroseconds, epochMicroseconds):F2}% of epoch)");
+            Debug.WriteLine($"ExecuteEpoch: MoveProcessor took {moveProcessorMicroseconds:F2}탎 ({GetPercentage(moveProcessorMicroseconds, epochMicroseconds):F2}% of epoch)");
+            Debug.WriteLine($"ExecuteEpoch: BreedProcessor took {breedProcessorMicroseconds:F2}탎 ({GetPercentage(breedProcessorMicroseconds, epochMicroseconds):F2}% of epoch)");
+            Debug.WriteLine($"ExecuteEpoch: CleanupProcessor (post-breeding) took {cleanupPostBreedingMicroseconds:F2}탎 ({GetPercentage(cleanupPostBreedingMicroseconds, epochMicroseconds):F2}% of epoch)");
+            Debug.WriteLine($"ExecuteEpoch: AgingProcessor took {agingProcessorMicroseconds:F2}탎 ({GetPercentage(agingProcessorMicroseconds, epochMicroseconds):F2}% of epoch)");
+            Debug.WriteLine($"ExecuteEpoch: CleanupProcessor (post-aging) took {cleanupPostAgingMicroseconds:F2}탎 ({GetPercentage(cleanupPostAgingMicroseconds, epochMicroseconds):F2}% of epoch)");
+            Debug.WriteLine($"ExecuteEpoch: Total epoch took {epochMicroseconds:F2}탎");
         }
 
-        private static long GetElapsedNanoseconds(Stopwatch stopwatch)
+        private static double GetElapsedMicroseconds(Stopwatch stopwatch)
         {
-            return stopwatch.ElapsedTicks * 1_000_000_000L / Stopwatch.Frequency;
+            return stopwatch.Elapsed.TotalMicroseconds;
         }
 
-        private static double GetPercentage(long part, long whole)
+        private static double GetPercentage(double part, double whole)
         {
-            return whole == 0 ? 0 : (double)part / whole * 100;
+            return whole == 0 ? 0 : part / whole * 100;
         }
     }
 }

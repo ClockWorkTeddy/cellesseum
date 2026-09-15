@@ -81,13 +81,16 @@ namespace MapProcessing
 
             double epochMicroseconds = GetElapsedMicroseconds(epochStopwatch);
 
-            Debug.WriteLine($"ExecuteEpoch: PlantSpawnerProcessor took {plantSpawnerMicroseconds:F2}탎 ({GetPercentage(plantSpawnerMicroseconds, epochMicroseconds):F2}% of epoch)");
-            Debug.WriteLine($"ExecuteEpoch: MoveProcessor took {moveProcessorMicroseconds:F2}탎 ({GetPercentage(moveProcessorMicroseconds, epochMicroseconds):F2}% of epoch)");
-            Debug.WriteLine($"ExecuteEpoch: BreedProcessor took {breedProcessorMicroseconds:F2}탎 ({GetPercentage(breedProcessorMicroseconds, epochMicroseconds):F2}% of epoch)");
-            Debug.WriteLine($"ExecuteEpoch: CleanupProcessor (post-breeding) took {cleanupPostBreedingMicroseconds:F2}탎 ({GetPercentage(cleanupPostBreedingMicroseconds, epochMicroseconds):F2}% of epoch)");
-            Debug.WriteLine($"ExecuteEpoch: AgingProcessor took {agingProcessorMicroseconds:F2}탎 ({GetPercentage(agingProcessorMicroseconds, epochMicroseconds):F2}% of epoch)");
-            Debug.WriteLine($"ExecuteEpoch: CleanupProcessor (post-aging) took {cleanupPostAgingMicroseconds:F2}탎 ({GetPercentage(cleanupPostAgingMicroseconds, epochMicroseconds):F2}% of epoch)");
-            Debug.WriteLine($"ExecuteEpoch: Total epoch took {epochMicroseconds:F2}탎");
+            if (false)
+            {
+                Debug.WriteLine($"ExecuteEpoch: PlantSpawnerProcessor took {plantSpawnerMicroseconds:F2}탎 ({GetPercentage(plantSpawnerMicroseconds, epochMicroseconds):F2}% of epoch)");
+                Debug.WriteLine($"ExecuteEpoch: MoveProcessor took {moveProcessorMicroseconds:F2}탎 ({GetPercentage(moveProcessorMicroseconds, epochMicroseconds):F2}% of epoch)");
+                Debug.WriteLine($"ExecuteEpoch: BreedProcessor took {breedProcessorMicroseconds:F2}탎 ({GetPercentage(breedProcessorMicroseconds, epochMicroseconds):F2}% of epoch)");
+                Debug.WriteLine($"ExecuteEpoch: CleanupProcessor (post-breeding) took {cleanupPostBreedingMicroseconds:F2}탎 ({GetPercentage(cleanupPostBreedingMicroseconds, epochMicroseconds):F2}% of epoch)");
+                Debug.WriteLine($"ExecuteEpoch: AgingProcessor took {agingProcessorMicroseconds:F2}탎 ({GetPercentage(agingProcessorMicroseconds, epochMicroseconds):F2}% of epoch)");
+                Debug.WriteLine($"ExecuteEpoch: CleanupProcessor (post-aging) took {cleanupPostAgingMicroseconds:F2}탎 ({GetPercentage(cleanupPostAgingMicroseconds, epochMicroseconds):F2}% of epoch)");
+                Debug.WriteLine($"ExecuteEpoch: Total epoch took {epochMicroseconds:F2}탎");
+            }
         }
 
         private static double GetElapsedMicroseconds(Stopwatch stopwatch)

@@ -1,6 +1,8 @@
 ﻿using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Drawing;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 
 namespace MapProcessing
 {
@@ -112,6 +114,17 @@ namespace MapProcessing
         /// Set the saturation value at the given index.
         /// </summary>
         public void SetSaturation(int index, byte saturation) => _saturations[index] = saturation;
+
+        /// <summary>
+        /// Set the saturation value at the given index using low-level operations to avoid bounds checks.
+        /// Callers must ensure the index is valid.
+        /// </summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public void SetSaturationFast(int index, byte saturation)
+        {
+            ref byte baseRef = ref MemoryMarshal.GetReference(_saturations.AsSpan());
+            Unsafe.Add(ref baseRef, index) = saturation;
+        }
 
         private void RemoveFreePlantCell(int index)
         {

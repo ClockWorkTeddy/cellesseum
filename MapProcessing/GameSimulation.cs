@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 namespace MapProcessing
 {
     /// <summary>
@@ -33,7 +35,7 @@ namespace MapProcessing
             {
                 if (i == spawnThreshold)
                     initialPopulationProcessor.Execute(map);
-
+                Debug.WriteLine($"Epoch: {i}");
                 ExecuteEpoch(map);
                 yield return map.SnapShotArea(IncludeGrazerCountsBySaturation, GrazerSaturationLevelCount);
                 map.IncrementEpoch();
@@ -51,12 +53,51 @@ namespace MapProcessing
         /// </summary>
         private void ExecuteEpoch(Map map)
         {
+            var epochStopwatch = Stopwatch.StartNew();
+            var stepStopwatch = Stopwatch.StartNew();
+
             plantSpawner.Execute(map);
+            long plantSpawnerNs = GetElapsedNanoseconds(stepStopwatch);
+
+            stepStopwatch.Restart();
             moveProcessor.Execute(map);
+            long moveProcessorNs = GetElapsedNanoseconds(stepStopwatch);
+
+            stepStopwatch.Restart();
             breedProcessor.Execute(map);
+            long breedProcessorNs = GetElapsedNanoseconds(stepStopwatch);
+
+            stepStopwatch.Restart();
             cleanupProcessor.Execute(map);
+            long cleanupPostBreedingNs = GetElapsedNanoseconds(stepStopwatch);
+
+            stepStopwatch.Restart();
             agingProcessor.Execute(map);
+            long agingProcessorNs = GetElapsedNanoseconds(stepStopwatch);
+
+            stepStopwatch.Restart();
             cleanupProcessor.Execute(map);
+            long cleanupPostAgingNs = GetElapsedNanoseconds(stepStopwatch);
+
+            long epochNs = GetElapsedNanoseconds(epochStopwatch);
+
+            Debug.WriteLine($"ExecuteEpoch: PlantSpawnerProcessor took {plantSpawnerNs}ns ({GetPercentage(plantSpawnerNs, epochNs):F2}% of epoch)");
+            Debug.WriteLine($"ExecuteEpoch: MoveProcessor took {moveProcessorNs}ns ({GetPercentage(moveProcessorNs, epochNs):F2}% of epoch)");
+            Debug.WriteLine($"ExecuteEpoch: BreedProcessor took {breedProcessorNs}ns ({GetPercentage(breedProcessorNs, epochNs):F2}% of epoch)");
+            Debug.WriteLine($"ExecuteEpoch: CleanupProcessor (post-breeding) took {cleanupPostBreedingNs}ns ({GetPercentage(cleanupPostBreedingNs, epochNs):F2}% of epoch)");
+            Debug.WriteLine($"ExecuteEpoch: AgingProcessor took {agingProcessorNs}ns ({GetPercentage(agingProcessorNs, epochNs):F2}% of epoch)");
+            Debug.WriteLine($"ExecuteEpoch: CleanupProcessor (post-aging) took {cleanupPostAgingNs}ns ({GetPercentage(cleanupPostAgingNs, epochNs):F2}% of epoch)");
+            Debug.WriteLine($"ExecuteEpoch: Total epoch took {epochNs}ns");
+        }
+
+        private static long GetElapsedNanoseconds(Stopwatch stopwatch)
+        {
+            return stopwatch.ElapsedTicks * 1_000_000_000L / Stopwatch.Frequency;
+        }
+
+        private static double GetPercentage(long part, long whole)
+        {
+            return whole == 0 ? 0 : (double)part / whole * 100;
         }
     }
 }

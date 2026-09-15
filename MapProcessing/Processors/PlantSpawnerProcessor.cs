@@ -9,7 +9,6 @@ namespace MapProcessing
     {
         public void Execute(Map map)
         {
-            var random = map.GetRandom();
             var amplifier = 0.05;
             var grazers = map.GetGrazers();
             var plants = map.GetPlants();
@@ -21,18 +20,15 @@ namespace MapProcessing
 
             for (int i = 0; i < fertility; i++)
             {
-                var x = 0;
-                var y = 0;
-                do
+                if (!map.TryGetRandomFreePlantCellIndex(out var freeCellIndex))
                 {
-                    x = random.Next(0, map.Width);
-                    y = random.Next(0, map.Height);
+                    break;
+                }
 
-                } while (!MapAreaHelper.IsCellFreeFor(map, y * map.Width + x, CellType.Plant));
-
-                // Guid.NewGuid() is expensive - reuse random for unique IDs
+                var x = freeCellIndex % map.Width;
+                var y = freeCellIndex / map.Width;
                 var plant = new Plant(new Point(x, y), Guid.NewGuid());
-                map.AddPlant(y * map.Width + x, plant);
+                map.AddPlant(freeCellIndex, plant);
                 MapAreaHelper.FillArea(map, plant);
             }
         }

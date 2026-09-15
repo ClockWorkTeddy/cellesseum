@@ -15,6 +15,8 @@ namespace MapProcessing
         private readonly Random _random = new Random();
         private readonly byte[] _types;
         private readonly byte[] _saturations;
+        private readonly List<int> _freePlantCellIndexes;
+        private readonly int[] _freePlantCellPositions;
 
         private int _score;
         private int _overallPlantsCount;
@@ -27,6 +29,14 @@ namespace MapProcessing
             var cellCount = width * height;
             _types = new byte[cellCount];
             _saturations = new byte[cellCount];
+            _freePlantCellIndexes = new List<int>(cellCount);
+            _freePlantCellPositions = new int[cellCount];
+
+            for (int index = 0; index < cellCount; index++)
+            {
+                _freePlantCellPositions[index] = index;
+                _freePlantCellIndexes.Add(index);
+            }
         }
 
         public int Epoche { get; private set; } = 0;
@@ -37,6 +47,18 @@ namespace MapProcessing
         /// Get the Random instance used for all randomization in the simulation.
         /// </summary>
         public Random GetRandom() => _random;
+
+        public bool TryGetRandomFreePlantCellIndex(out int index)
+        {
+            if (_freePlantCellIndexes.Count == 0)
+            {
+                index = -1;
+                return false;
+            }
+
+            index = _freePlantCellIndexes[_random.Next(_freePlantCellIndexes.Count)];
+            return true;
+        }
 
         /// <summary>
         /// Get the list of current dead creatures (for inspection/cleanup).
@@ -66,12 +88,57 @@ namespace MapProcessing
         /// <summary>
         /// Set the cell type at the given index.
         /// </summary>
-        public void SetCellType(int index, CellType cellType) => _types[index] = (byte)cellType;
+        public void SetCellType(int index, CellType cellType)
+        {
+            var previousType = (CellType)_types[index];
+            if (previousType == cellType)
+            {
+                return;
+            }
+
+            _types[index] = (byte)cellType;
+
+            if (previousType == CellType.Empty)
+            {
+                RemoveFreePlantCell(index);
+            }
+            else if (cellType == CellType.Empty)
+            {
+                AddFreePlantCell(index);
+            }
+        }
 
         /// <summary>
         /// Set the saturation value at the given index.
         /// </summary>
         public void SetSaturation(int index, byte saturation) => _saturations[index] = saturation;
+
+        private void RemoveFreePlantCell(int index)
+        {
+            var position = _freePlantCellPositions[index];
+            if (position < 0)
+            {
+                return;
+            }
+
+            var lastPosition = _freePlantCellIndexes.Count - 1;
+            var lastIndex = _freePlantCellIndexes[lastPosition];
+            _freePlantCellIndexes[position] = lastIndex;
+            _freePlantCellPositions[lastIndex] = position;
+            _freePlantCellIndexes.RemoveAt(lastPosition);
+            _freePlantCellPositions[index] = -1;
+        }
+
+        private void AddFreePlantCell(int index)
+        {
+            if (_freePlantCellPositions[index] >= 0)
+            {
+                return;
+            }
+
+            _freePlantCellPositions[index] = _freePlantCellIndexes.Count;
+            _freePlantCellIndexes.Add(index);
+        }
 
         /// <summary>
         /// Add a plant to the map.

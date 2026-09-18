@@ -1,0 +1,7 @@
+17.09.2026 21:38:29, Size:1000, Steps: 100
+PlantSpawner: 442089,5;
+MoveProcessor: 2085,3;
+BreedProcessor: 384,4;
+CleanupProcessor: 370,5;
+AgingProcessor: 916461,5;
+Total: 1567452,2;

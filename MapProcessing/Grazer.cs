@@ -28,9 +28,9 @@ namespace MapProcessing
 
         public int BreedingThreshold;
 
-        public void Eat(Creature plant)
+        public void Eat(int nutritionValue)
         {
-            Satiety += (plant.NutritionValue);
+            Satiety += nutritionValue;
         }
     }
 }

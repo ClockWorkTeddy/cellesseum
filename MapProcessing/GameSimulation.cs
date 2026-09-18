@@ -8,13 +8,17 @@ namespace MapProcessing
     /// </summary>
     public abstract class GameSimulation
     {
+        public static long plantsElapsed = 0;
+        public static long grazersElapsed = 0;
+        public static long totalElapsed = 0;
         protected readonly BreedProcessor breedProcessor;
         protected readonly InitialPopulationProcessor initialPopulationProcessor = new();
         protected readonly PlantSpawnerProcessor plantSpawner = new();
         protected readonly MoveProcessor moveProcessor;
         protected readonly CleanupProcessor cleanupProcessor = new();
         protected readonly AgingProcessor agingProcessor = new();
-
+        private long plantSpawnerElapsed;
+        private Dictionary<string, long> elapsed = new Dictionary<string, long>() { { "PlantSpawner", 0 }, { "MoveProcessor", 0 }, { "BreedProcessor", 0 }, { "CleanupProcessor", 0 }, { "AgingProcessor", 0 } };
         protected GameSimulation(BreedProcessor breedProcessor, MoveProcessor moveProcessor)
         {
             this.breedProcessor = breedProcessor;
@@ -29,17 +33,40 @@ namespace MapProcessing
         /// </summary>
         public IEnumerable<AreaData> GenerateFrames(Map map, int term)
         {
+            plantsElapsed = 0;
+            grazersElapsed = 0;
+            GameSimulation.totalElapsed = 0;
             const int spawnThreshold = 1;
-
+            var time = Stopwatch.GetTimestamp();
             for (int i = 0; i < term && (i <= spawnThreshold || map.HasGrazers()); i++)
             {
                 if (i == spawnThreshold)
                     initialPopulationProcessor.Execute(map);
-                Debug.WriteLine($"Epoch: {i}");
+
                 ExecuteEpoch(map);
+
                 yield return map.SnapShotArea(IncludeGrazerCountsBySaturation, GrazerSaturationLevelCount);
+
                 map.IncrementEpoch();
             }
+            
+            var totalElapsed = Stopwatch.GetTimestamp() - time;
+            var head = $"\n{DateTime.Now}, Size:{map.Height}, Steps: {term}";
+            var elapsedDataRowrow = $"PlantSpawner: {(long)(elapsed["PlantSpawner"] * 1_000_000.0 / Stopwatch.Frequency)}; " +
+                                   $"MoveProcessor: {(long)(elapsed["MoveProcessor"] * 1_000_000.0 / Stopwatch.Frequency)}; " +
+                                   $"BreedProcessor: {(long)(elapsed["BreedProcessor"] * 1_000_000.0 / Stopwatch.Frequency)}; " +
+                                   $"CleanupProcessor: {(long)(elapsed["CleanupProcessor"] * 1_000_000.0 / Stopwatch.Frequency)}; " +
+                                   $"AgingProcessor: {(long)(elapsed["AgingProcessor"] * 1_000_000.0 / Stopwatch.Frequency)}; " +
+                                   $"Total: {(long)(totalElapsed * 1_000_000.0 / Stopwatch.Frequency)};";
+            var filename = $"elapsed.txt";
+            var fileInfo = new FileInfo(filename);
+            File.AppendAllText(fileInfo.FullName, head + "\n" + elapsedDataRowrow);
+            head = $"\n{DateTime.Now}, Size:{map.Height}";
+            var body = $"TotalElapsed: {(long)GameSimulation.totalElapsed * 1_000_000.0 / Stopwatch.Frequency}; PlantsElapsed: {(long)GameSimulation.plantsElapsed * 1_000_000.0 / Stopwatch.Frequency}; GrazersElapsed: {(long)GameSimulation.grazersElapsed * 1_000_000.0 / Stopwatch.Frequency}";
+            filename = $"elapsedAging.txt";
+            fileInfo = new FileInfo(filename);
+            File.AppendAllText(fileInfo.FullName, head + "\n" + body);
+
         }
 
         /// <summary>
@@ -53,54 +80,29 @@ namespace MapProcessing
         /// </summary>
         private void ExecuteEpoch(Map map)
         {
-            var epochStopwatch = Stopwatch.StartNew();
-            var stepStopwatch = Stopwatch.StartNew();
-
+            long time = Stopwatch.GetTimestamp();
             plantSpawner.Execute(map);
-            double plantSpawnerMicroseconds = GetElapsedMicroseconds(stepStopwatch);
+            elapsed["PlantSpawner"] += (Stopwatch.GetTimestamp() - time);
 
-            stepStopwatch.Restart();
+            time = Stopwatch.GetTimestamp();
             moveProcessor.Execute(map);
-            double moveProcessorMicroseconds = GetElapsedMicroseconds(stepStopwatch);
+            elapsed["MoveProcessor"] += (Stopwatch.GetTimestamp() - time);
 
-            stepStopwatch.Restart();
+            time = Stopwatch.GetTimestamp();
             breedProcessor.Execute(map);
-            double breedProcessorMicroseconds = GetElapsedMicroseconds(stepStopwatch);
+            elapsed["BreedProcessor"] += (Stopwatch.GetTimestamp() - time);
 
-            stepStopwatch.Restart();
+            time = Stopwatch.GetTimestamp();
             cleanupProcessor.Execute(map);
-            double cleanupPostBreedingMicroseconds = GetElapsedMicroseconds(stepStopwatch);
+            elapsed["CleanupProcessor"] += (Stopwatch.GetTimestamp() - time);
 
-            stepStopwatch.Restart();
+            time = Stopwatch.GetTimestamp();
             agingProcessor.Execute(map);
-            double agingProcessorMicroseconds = GetElapsedMicroseconds(stepStopwatch);
+            elapsed["AgingProcessor"] += (Stopwatch.GetTimestamp() - time);
 
-            stepStopwatch.Restart();
+            time = Stopwatch.GetTimestamp();
             cleanupProcessor.Execute(map);
-            double cleanupPostAgingMicroseconds = GetElapsedMicroseconds(stepStopwatch);
-
-            double epochMicroseconds = GetElapsedMicroseconds(epochStopwatch);
-
-            if (false)
-            {
-                Debug.WriteLine($"ExecuteEpoch: PlantSpawnerProcessor took {plantSpawnerMicroseconds:F2}탎 ({GetPercentage(plantSpawnerMicroseconds, epochMicroseconds):F2}% of epoch)");
-                Debug.WriteLine($"ExecuteEpoch: MoveProcessor took {moveProcessorMicroseconds:F2}탎 ({GetPercentage(moveProcessorMicroseconds, epochMicroseconds):F2}% of epoch)");
-                Debug.WriteLine($"ExecuteEpoch: BreedProcessor took {breedProcessorMicroseconds:F2}탎 ({GetPercentage(breedProcessorMicroseconds, epochMicroseconds):F2}% of epoch)");
-                Debug.WriteLine($"ExecuteEpoch: CleanupProcessor (post-breeding) took {cleanupPostBreedingMicroseconds:F2}탎 ({GetPercentage(cleanupPostBreedingMicroseconds, epochMicroseconds):F2}% of epoch)");
-                Debug.WriteLine($"ExecuteEpoch: AgingProcessor took {agingProcessorMicroseconds:F2}탎 ({GetPercentage(agingProcessorMicroseconds, epochMicroseconds):F2}% of epoch)");
-                Debug.WriteLine($"ExecuteEpoch: CleanupProcessor (post-aging) took {cleanupPostAgingMicroseconds:F2}탎 ({GetPercentage(cleanupPostAgingMicroseconds, epochMicroseconds):F2}% of epoch)");
-                Debug.WriteLine($"ExecuteEpoch: Total epoch took {epochMicroseconds:F2}탎");
-            }
-        }
-
-        private static double GetElapsedMicroseconds(Stopwatch stopwatch)
-        {
-            return stopwatch.Elapsed.TotalMicroseconds;
-        }
-
-        private static double GetPercentage(double part, double whole)
-        {
-            return whole == 0 ? 0 : part / whole * 100;
+            elapsed["CleanupProcessor"] += (Stopwatch.GetTimestamp() - time);
         }
     }
 }

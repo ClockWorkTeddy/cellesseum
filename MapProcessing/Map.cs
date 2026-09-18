@@ -13,6 +13,7 @@ namespace MapProcessing
         private readonly List<Creature> deadCreatures = new List<Creature>();
         private readonly List<Creature> eatenCreatures = new List<Creature>();
         private readonly Dictionary<int, Plant> plantHash = new Dictionary<int, Plant>();
+        private readonly Dictionary<int, HashSet<Plant>> plantBirthCohorts = new Dictionary<int, HashSet<Plant>>();
         private readonly Dictionary<Guid, Grazer> grazerHash = new Dictionary<Guid, Grazer>();
         private readonly Random _random = new Random();
         private readonly byte[] _types;
@@ -158,7 +159,16 @@ namespace MapProcessing
         /// </summary>
         public void AddPlant(int index, Plant plant)
         {
+            plant.BirthEpoch = Epoche;
             plantHash[index] = plant;
+
+            if (!plantBirthCohorts.TryGetValue(Epoche, out var cohort))
+            {
+                cohort = new HashSet<Plant>();
+                plantBirthCohorts.Add(Epoche, cohort);
+            }
+
+            cohort.Add(plant);
             _overallPlantsCount++;
             _score++;
         }
@@ -168,8 +178,25 @@ namespace MapProcessing
         /// </summary>
         public void RemovePlant(int index)
         {
-            plantHash.Remove(index);
+            if (!plantHash.Remove(index, out var plant))
+            {
+                return;
+            }
+
+            if (plantBirthCohorts.TryGetValue(plant.BirthEpoch, out var cohort))
+            {
+                cohort.Remove(plant);
+                if (cohort.Count == 0)
+                {
+                    plantBirthCohorts.Remove(plant.BirthEpoch);
+                }
+            }
         }
+
+        internal bool TryGetPlantsBornAt(int birthEpoch, out HashSet<Plant> plants) =>
+            plantBirthCohorts.TryGetValue(birthEpoch, out plants!);
+
+        internal void RemovePlantBirthCohort(int birthEpoch) => plantBirthCohorts.Remove(birthEpoch);
 
         /// <summary>
         /// Get a plant at the given index, or null if none exists.

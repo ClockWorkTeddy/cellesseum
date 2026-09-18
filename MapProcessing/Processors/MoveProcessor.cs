@@ -70,7 +70,7 @@ namespace MapProcessing
                         if (eatenPlant != null)
                         {
                             map.GetEatenCreatures().Add(eatenPlant);
-                            grazer.Eat(eatenPlant);
+                            grazer.Eat(eatenPlant.GetNutritionValueAtEpoch(map.Epoche));
                         }
                     }
                 }
@@ -186,7 +186,7 @@ namespace MapProcessing
                         var plant = map.GetPlantAt(cellIndex);
                         if (plant != null)
                         {
-                            score += plant.NutritionValue;
+                            score += plant.GetNutritionValueAtEpoch(map.Epoche);
                         }
                     }
                 }

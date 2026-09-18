@@ -4,6 +4,8 @@ namespace MapProcessing
 {
     public class Plant : Creature
     {
+        public const int AgeThresholdForSaturation = 60;
+
         public Plant(Point location, Guid guid) : base(location, CellType.Plant, guid)
         {
             Size = DefaultSize;
@@ -12,6 +14,14 @@ namespace MapProcessing
             CounsumptionRate = DefaultCounsumptionRate;
             Satiety = DefaultSatiety;
         }
+
+        internal int BirthEpoch { get; set; }
+
+        public int GetAgeAtEpoch(int currentEpoch) => currentEpoch - BirthEpoch;
+
+        public int GetNutritionValueAtEpoch(int currentEpoch) =>
+            DefaultNutritionValue + GetAgeAtEpoch(currentEpoch) / 10;
+
         public override int NutritionValue => 1 * (DefaultNutritionValue + Age / 10);
         public static int DefaultSatiety => 1;
         public static int DefaultNutritionValue => 2;

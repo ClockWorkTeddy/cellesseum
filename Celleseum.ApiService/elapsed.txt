@@ -1,0 +1,853 @@
+
+17.09.2026 21:44:22, Size:1000, Steps: 100
+PlantSpawner: 428902,9; MoveProcessor: 1897,9; BreedProcessor: 172,8; CleanupProcessor: 334,3; AgingProcessor: 1511450,2; Total: 2121173,3;
+17.09.2026 21:44:33, Size:1000, Steps: 100
+PlantSpawner: 412003,1; MoveProcessor: 1756,8; BreedProcessor: 181,7; CleanupProcessor: 305,2; AgingProcessor: 1168801,3; Total: 1775886,4;
+17.09.2026 21:44:44, Size:1000, Steps: 100
+PlantSpawner: 390147,3; MoveProcessor: 2507,4; BreedProcessor: 252,9; CleanupProcessor: 348,1; AgingProcessor: 1007845,6; Total: 1651395,4;
+17.09.2026 21:44:54, Size:1000, Steps: 100
+PlantSpawner: 495547,7; MoveProcessor: 2699,5; BreedProcessor: 274,9; CleanupProcessor: 379,2; AgingProcessor: 1231143,6; Total: 1922599,1;
+17.09.2026 21:45:05, Size:1000, Steps: 100
+PlantSpawner: 403852,5; MoveProcessor: 1969,8; BreedProcessor: 210,1; CleanupProcessor: 326,6; AgingProcessor: 1118490,2; Total: 1693508,5;
+17.09.2026 21:45:16, Size:1000, Steps: 100
+PlantSpawner: 436087,6; MoveProcessor: 2116,2; BreedProcessor: 194,3; CleanupProcessor: 355,3; AgingProcessor: 1010189,5; Total: 1647031,6;
+17.09.2026 21:45:31, Size:1000, Steps: 100
+PlantSpawner: 445217,2; MoveProcessor: 1672,1; BreedProcessor: 160,9; CleanupProcessor: 306,8; AgingProcessor: 1206148,9; Total: 1858457,6;
+17.09.2026 21:45:58, Size:1000, Steps: 100
+PlantSpawner: 463410; MoveProcessor: 2968,1; BreedProcessor: 250,4; CleanupProcessor: 376,5; AgingProcessor: 1383745,4; Total: 2045508,5;
+17.09.2026 21:46:10, Size:1000, Steps: 100
+PlantSpawner: 538056,3; MoveProcessor: 2343,8; BreedProcessor: 206,2; CleanupProcessor: 373; AgingProcessor: 1427972,3; Total: 2143466,8;
+17.09.2026 21:46:28, Size:1000, Steps: 100
+PlantSpawner: 460453; MoveProcessor: 2458,9; BreedProcessor: 247,1; CleanupProcessor: 368; AgingProcessor: 1031856,8; Total: 1729309,5;
+17.09.2026 21:46:39, Size:1000, Steps: 100
+PlantSpawner: 464286,9; MoveProcessor: 1608,6; BreedProcessor: 123,8; CleanupProcessor: 307,8; AgingProcessor: 1061385,1; Total: 1780639,2;
+17.09.2026 21:46:51, Size:1000, Steps: 100
+PlantSpawner: 479099,9; MoveProcessor: 2877,6; BreedProcessor: 252,1; CleanupProcessor: 385,4; AgingProcessor: 1509270,5; Total: 2285553,3;
+17.09.2026 21:47:04, Size:1000, Steps: 100
+PlantSpawner: 457822,7; MoveProcessor: 2496,9; BreedProcessor: 210,4; CleanupProcessor: 338,9; AgingProcessor: 1130132,8; Total: 1825973,3;
+17.09.2026 21:47:15, Size:1000, Steps: 100
+PlantSpawner: 447128,9; MoveProcessor: 3229,1; BreedProcessor: 320,5; CleanupProcessor: 404,1; AgingProcessor: 1145081,2; Total: 1809592,1;
+17.09.2026 21:48:42, Size:1000, Steps: 100
+PlantSpawner: 447428,2; MoveProcessor: 1953,2; BreedProcessor: 187,5; CleanupProcessor: 312,9; AgingProcessor: 1585118; Total: 2248878,4;
+17.09.2026 21:49:17, Size:1000, Steps: 100
+PlantSpawner: 394543,6; MoveProcessor: 2745,4; BreedProcessor: 268,7; CleanupProcessor: 351,1; AgingProcessor: 1261438,3; Total: 1886866,6;
+17.09.2026 21:58:24, Size:1000, Steps: 100
+PlantSpawner: 389342,9; MoveProcessor: 2150; BreedProcessor: 216,1; CleanupProcessor: 322,7; AgingProcessor: 1485977,6; Total: 2068639,3;
+17.09.2026 21:58:40, Size:1000, Steps: 100
+PlantSpawner: 427489,5; MoveProcessor: 2286,6; BreedProcessor: 224,2; CleanupProcessor: 320,8; AgingProcessor: 1236429,9; Total: 1987230,1;
+17.09.2026 21:58:52, Size:1000, Steps: 100
+PlantSpawner: 449999,5; MoveProcessor: 2078,2; BreedProcessor: 214,2; CleanupProcessor: 332; AgingProcessor: 1229143,4; Total: 2015771,2;
+17.09.2026 21:59:01, Size:1000, Steps: 100
+PlantSpawner: 466506,3; MoveProcessor: 2150,7; BreedProcessor: 184,9; CleanupProcessor: 320,9; AgingProcessor: 1115070,1; Total: 2056799,8;
+17.09.2026 21:59:10, Size:1000, Steps: 100
+PlantSpawner: 444205,1; MoveProcessor: 1848,3; BreedProcessor: 175,7; CleanupProcessor: 297; AgingProcessor: 1015780,2; Total: 1806087,1;
+17.09.2026 22:00:39, Size:1000, Steps: 100
+PlantSpawner: 460852; MoveProcessor: 6363; BreedProcessor: 1650; CleanupProcessor: 705; AgingProcessor: 1909471; Total: 2703711;
+17.09.2026 22:00:47, Size:1000, Steps: 100
+PlantSpawner: 490218; MoveProcessor: 2183; BreedProcessor: 259; CleanupProcessor: 358; AgingProcessor: 1150479; Total: 1862627;
+17.09.2026 22:00:59, Size:1000, Steps: 100
+PlantSpawner: 467419; MoveProcessor: 2322; BreedProcessor: 240; CleanupProcessor: 378; AgingProcessor: 1428798; Total: 2140450;
+17.09.2026 22:01:06, Size:1000, Steps: 100
+PlantSpawner: 431339; MoveProcessor: 1988; BreedProcessor: 291; CleanupProcessor: 348; AgingProcessor: 1095835; Total: 1795593;
+17.09.2026 22:01:15, Size:1000, Steps: 100
+PlantSpawner: 417094; MoveProcessor: 2348; BreedProcessor: 224; CleanupProcessor: 369; AgingProcessor: 1304049; Total: 2049663;
+17.09.2026 22:01:39, Size:100, Steps: 100
+PlantSpawner: 2229; MoveProcessor: 10976; BreedProcessor: 75; CleanupProcessor: 59; AgingProcessor: 22613; Total: 37940;
+17.09.2026 22:01:42, Size:100, Steps: 100
+PlantSpawner: 2405; MoveProcessor: 697; BreedProcessor: 71; CleanupProcessor: 62; AgingProcessor: 21252; Total: 26287;
+17.09.2026 22:01:44, Size:100, Steps: 100
+PlantSpawner: 2326; MoveProcessor: 652; BreedProcessor: 72; CleanupProcessor: 92; AgingProcessor: 24449; Total: 29620;
+17.09.2026 22:01:45, Size:100, Steps: 100
+PlantSpawner: 2312; MoveProcessor: 691; BreedProcessor: 69; CleanupProcessor: 59; AgingProcessor: 22169; Total: 27085;
+17.09.2026 22:01:46, Size:100, Steps: 100
+PlantSpawner: 2296; MoveProcessor: 702; BreedProcessor: 88; CleanupProcessor: 84; AgingProcessor: 21803; Total: 26801;
+17.09.2026 22:01:47, Size:100, Steps: 100
+PlantSpawner: 2572; MoveProcessor: 681; BreedProcessor: 64; CleanupProcessor: 52; AgingProcessor: 21344; Total: 26848;
+17.09.2026 22:01:48, Size:100, Steps: 100
+PlantSpawner: 2309; MoveProcessor: 732; BreedProcessor: 71; CleanupProcessor: 55; AgingProcessor: 19551; Total: 24276;
+17.09.2026 22:01:48, Size:100, Steps: 100
+PlantSpawner: 2797; MoveProcessor: 920; BreedProcessor: 85; CleanupProcessor: 69; AgingProcessor: 21920; Total: 28155;
+17.09.2026 22:01:49, Size:100, Steps: 100
+PlantSpawner: 2432; MoveProcessor: 536; BreedProcessor: 58; CleanupProcessor: 58; AgingProcessor: 22255; Total: 27193;
+17.09.2026 22:01:49, Size:100, Steps: 100
+PlantSpawner: 2530; MoveProcessor: 737; BreedProcessor: 70; CleanupProcessor: 57; AgingProcessor: 20861; Total: 26014;
+17.09.2026 22:01:50, Size:100, Steps: 100
+PlantSpawner: 2588; MoveProcessor: 958; BreedProcessor: 85; CleanupProcessor: 69; AgingProcessor: 21450; Total: 27284;
+17.09.2026 22:01:51, Size:100, Steps: 100
+PlantSpawner: 2556; MoveProcessor: 725; BreedProcessor: 78; CleanupProcessor: 59; AgingProcessor: 21544; Total: 27476;
+17.09.2026 22:01:52, Size:100, Steps: 100
+PlantSpawner: 2654; MoveProcessor: 840; BreedProcessor: 77; CleanupProcessor: 69; AgingProcessor: 21890; Total: 37451;
+17.09.2026 22:01:52, Size:100, Steps: 100
+PlantSpawner: 2310; MoveProcessor: 649; BreedProcessor: 68; CleanupProcessor: 56; AgingProcessor: 20574; Total: 25409;
+17.09.2026 22:01:53, Size:100, Steps: 100
+PlantSpawner: 2502; MoveProcessor: 898; BreedProcessor: 96; CleanupProcessor: 74; AgingProcessor: 22808; Total: 28484;
+17.09.2026 22:02:00, Size:100, Steps: 1000
+PlantSpawner: 82345; MoveProcessor: 148260; BreedProcessor: 3393; CleanupProcessor: 5273; AgingProcessor: 176900; Total: 433126;
+17.09.2026 22:02:02, Size:100, Steps: 1000
+PlantSpawner: 53211; MoveProcessor: 158305; BreedProcessor: 3742; CleanupProcessor: 6099; AgingProcessor: 188959; Total: 428583;
+17.09.2026 22:02:04, Size:100, Steps: 1000
+PlantSpawner: 51681; MoveProcessor: 161529; BreedProcessor: 3693; CleanupProcessor: 6017; AgingProcessor: 185837; Total: 428083;
+17.09.2026 22:02:07, Size:100, Steps: 1000
+PlantSpawner: 50498; MoveProcessor: 160400; BreedProcessor: 3937; CleanupProcessor: 7881; AgingProcessor: 195500; Total: 436219;
+17.09.2026 22:02:08, Size:100, Steps: 1000
+PlantSpawner: 49096; MoveProcessor: 148314; BreedProcessor: 3379; CleanupProcessor: 5388; AgingProcessor: 177394; Total: 401838;
+17.09.2026 22:02:10, Size:100, Steps: 1000
+PlantSpawner: 46872; MoveProcessor: 151133; BreedProcessor: 3607; CleanupProcessor: 5517; AgingProcessor: 177530; Total: 405760;
+17.09.2026 22:02:11, Size:100, Steps: 1000
+PlantSpawner: 50615; MoveProcessor: 176616; BreedProcessor: 4227; CleanupProcessor: 7371; AgingProcessor: 199293; Total: 458262;
+17.09.2026 22:02:15, Size:100, Steps: 1000
+PlantSpawner: 46580; MoveProcessor: 152243; BreedProcessor: 3589; CleanupProcessor: 5628; AgingProcessor: 178400; Total: 406702;
+17.09.2026 22:02:16, Size:100, Steps: 1000
+PlantSpawner: 50761; MoveProcessor: 162435; BreedProcessor: 3827; CleanupProcessor: 5567; AgingProcessor: 187350; Total: 429035;
+17.09.2026 22:02:18, Size:100, Steps: 1000
+PlantSpawner: 54571; MoveProcessor: 152935; BreedProcessor: 3589; CleanupProcessor: 6255; AgingProcessor: 188437; Total: 425459;
+17.09.2026 22:02:19, Size:100, Steps: 1000
+PlantSpawner: 52542; MoveProcessor: 163913; BreedProcessor: 4016; CleanupProcessor: 7250; AgingProcessor: 197790; Total: 444721;
+17.09.2026 22:02:21, Size:100, Steps: 1000
+PlantSpawner: 46078; MoveProcessor: 153727; BreedProcessor: 3532; CleanupProcessor: 5669; AgingProcessor: 180721; Total: 406004;
+17.09.2026 22:02:23, Size:100, Steps: 1000
+PlantSpawner: 50501; MoveProcessor: 153417; BreedProcessor: 3712; CleanupProcessor: 7130; AgingProcessor: 185678; Total: 419932;
+17.09.2026 22:02:25, Size:100, Steps: 1000
+PlantSpawner: 51633; MoveProcessor: 155562; BreedProcessor: 3572; CleanupProcessor: 6133; AgingProcessor: 180416; Total: 414712;
+17.09.2026 22:02:33, Size:100, Steps: 1000
+PlantSpawner: 48798; MoveProcessor: 154117; BreedProcessor: 3595; CleanupProcessor: 6205; AgingProcessor: 179051; Total: 410483;
+17.09.2026 22:07:47, Size:300, Steps: 500
+PlantSpawner: 202458; MoveProcessor: 688463; BreedProcessor: 19938; CleanupProcessor: 36206; AgingProcessor: 1210691; Total: 2293360;
+17.09.2026 22:08:09, Size:300, Steps: 300
+PlantSpawner: 87561; MoveProcessor: 288867; BreedProcessor: 10057; CleanupProcessor: 14100; AgingProcessor: 630246; Total: 1112201;
+17.09.2026 22:08:33, Size:300, Steps: 300
+PlantSpawner: 106533; MoveProcessor: 399551; BreedProcessor: 13421; CleanupProcessor: 23182; AgingProcessor: 696897; Total: 1314549;
+17.09.2026 22:08:38, Size:300, Steps: 300
+PlantSpawner: 114305; MoveProcessor: 377702; BreedProcessor: 11915; CleanupProcessor: 22561; AgingProcessor: 650187; Total: 1257043;
+17.09.2026 22:08:41, Size:300, Steps: 300
+PlantSpawner: 88024; MoveProcessor: 297077; BreedProcessor: 10277; CleanupProcessor: 16758; AgingProcessor: 634718; Total: 1134099;
+17.09.2026 22:08:56, Size:300, Steps: 300
+PlantSpawner: 128211; MoveProcessor: 407205; BreedProcessor: 11562; CleanupProcessor: 24700; AgingProcessor: 649812; Total: 1299530;
+17.09.2026 22:08:58, Size:300, Steps: 300
+PlantSpawner: 92113; MoveProcessor: 336224; BreedProcessor: 11810; CleanupProcessor: 18875; AgingProcessor: 642750; Total: 1184759;
+17.09.2026 22:09:01, Size:300, Steps: 300
+PlantSpawner: 102703; MoveProcessor: 331308; BreedProcessor: 12739; CleanupProcessor: 18394; AgingProcessor: 697920; Total: 1235262;
+17.09.2026 22:10:16, Size:300, Steps: 300
+PlantSpawner: 62909; MoveProcessor: 234561; BreedProcessor: 8237; CleanupProcessor: 9101; AgingProcessor: 9869358; Total: 10253569;
+17.09.2026 22:10:31, Size:320, Steps: 300
+PlantSpawner: 86910; MoveProcessor: 279520; BreedProcessor: 11809; CleanupProcessor: 17779; AgingProcessor: 558183; Total: 1065293;
+17.09.2026 22:10:35, Size:320, Steps: 300
+PlantSpawner: 82004; MoveProcessor: 289318; BreedProcessor: 11320; CleanupProcessor: 19783; AgingProcessor: 545738; Total: 1009457;
+17.09.2026 22:10:38, Size:320, Steps: 300
+PlantSpawner: 97009; MoveProcessor: 283372; BreedProcessor: 10323; CleanupProcessor: 17796; AgingProcessor: 518737; Total: 999360;
+17.09.2026 22:10:40, Size:320, Steps: 300
+PlantSpawner: 118441; MoveProcessor: 394829; BreedProcessor: 12342; CleanupProcessor: 26935; AgingProcessor: 528254; Total: 1148890;
+17.09.2026 22:10:47, Size:320, Steps: 300
+PlantSpawner: 122635; MoveProcessor: 432496; BreedProcessor: 14205; CleanupProcessor: 29971; AgingProcessor: 546976; Total: 1240909;
+17.09.2026 22:10:49, Size:320, Steps: 300
+PlantSpawner: 132873; MoveProcessor: 453694; BreedProcessor: 15345; CleanupProcessor: 32289; AgingProcessor: 593032; Total: 1315118;
+17.09.2026 22:10:51, Size:320, Steps: 300
+PlantSpawner: 94507; MoveProcessor: 333089; BreedProcessor: 11438; CleanupProcessor: 18510; AgingProcessor: 455027; Total: 1003306;
+17.09.2026 22:10:54, Size:320, Steps: 300
+PlantSpawner: 101388; MoveProcessor: 327868; BreedProcessor: 10962; CleanupProcessor: 21824; AgingProcessor: 616052; Total: 1166245;
+17.09.2026 22:10:56, Size:320, Steps: 300
+PlantSpawner: 81076; MoveProcessor: 291430; BreedProcessor: 11040; CleanupProcessor: 17116; AgingProcessor: 472061; Total: 940818;
+17.09.2026 22:11:05, Size:320, Steps: 300
+PlantSpawner: 117353; MoveProcessor: 400290; BreedProcessor: 13229; CleanupProcessor: 27576; AgingProcessor: 555754; Total: 1194375;
+17.09.2026 22:11:08, Size:320, Steps: 300
+PlantSpawner: 117056; MoveProcessor: 402817; BreedProcessor: 13368; CleanupProcessor: 27995; AgingProcessor: 572691; Total: 1215438;
+17.09.2026 22:13:03, Size:320, Steps: 300
+PlantSpawner: 87967; MoveProcessor: 330537; BreedProcessor: 14228; CleanupProcessor: 15465; AgingProcessor: 5200417; Total: 5851833;
+17.09.2026 22:13:14, Size:320, Steps: 300
+PlantSpawner: 111578; MoveProcessor: 407554; BreedProcessor: 12017; CleanupProcessor: 19826; AgingProcessor: 663797; Total: 1291111;
+17.09.2026 22:13:18, Size:320, Steps: 300
+PlantSpawner: 87134; MoveProcessor: 268796; BreedProcessor: 9530; CleanupProcessor: 15042; AgingProcessor: 765762; Total: 1245848;
+17.09.2026 22:13:20, Size:320, Steps: 300
+PlantSpawner: 83639; MoveProcessor: 297140; BreedProcessor: 10893; CleanupProcessor: 14375; AgingProcessor: 752490; Total: 1252670;
+17.09.2026 23:03:43, Size:320, Steps: 300
+PlantSpawner: 179193; MoveProcessor: 580052; BreedProcessor: 24250; CleanupProcessor: 35536; AgingProcessor: 1973052; Total: 2958531;
+17.09.2026 23:15:48, Size:320, Steps: 300
+PlantSpawner: 173455; MoveProcessor: 623803; BreedProcessor: 26190; CleanupProcessor: 39221; AgingProcessor: 1882672; Total: 2922519;
+17.09.2026 23:18:21, Size:320, Steps: 300
+PlantSpawner: 155030; MoveProcessor: 480037; BreedProcessor: 18568; CleanupProcessor: 29351; AgingProcessor: 1796314; Total: 2581803;
+17.09.2026 23:18:40, Size:320, Steps: 300
+PlantSpawner: 177825; MoveProcessor: 534754; BreedProcessor: 27228; CleanupProcessor: 37499; AgingProcessor: 1815972; Total: 2769328;
+17.09.2026 23:20:03, Size:320, Steps: 300
+PlantSpawner: 114481; MoveProcessor: 440529; BreedProcessor: 18709; CleanupProcessor: 26360; AgingProcessor: 29275667; Total: 29968527;
+17.09.2026 23:20:21, Size:320, Steps: 300
+PlantSpawner: 181675; MoveProcessor: 536341; BreedProcessor: 32620; CleanupProcessor: 37511; AgingProcessor: 1770383; Total: 2675317;
+17.09.2026 23:21:42, Size:300, Steps: 300
+PlantSpawner: 119997; MoveProcessor: 445449; BreedProcessor: 17998; CleanupProcessor: 25375; AgingProcessor: 1586253; Total: 2286654;
+17.09.2026 23:21:52, Size:300, Steps: 300
+PlantSpawner: 152222; MoveProcessor: 462967; BreedProcessor: 16264; CleanupProcessor: 29884; AgingProcessor: 1483020; Total: 2254371;
+17.09.2026 23:21:57, Size:300, Steps: 300
+PlantSpawner: 136292; MoveProcessor: 487280; BreedProcessor: 20413; CleanupProcessor: 32645; AgingProcessor: 1608626; Total: 2395639;
+17.09.2026 23:22:02, Size:300, Steps: 300
+PlantSpawner: 119054; MoveProcessor: 393216; BreedProcessor: 17721; CleanupProcessor: 26085; AgingProcessor: 1566740; Total: 2227935;
+17.09.2026 23:22:05, Size:300, Steps: 300
+PlantSpawner: 103283; MoveProcessor: 339537; BreedProcessor: 16640; CleanupProcessor: 22033; AgingProcessor: 1579009; Total: 2170342;
+17.09.2026 23:22:09, Size:300, Steps: 300
+PlantSpawner: 147677; MoveProcessor: 502654; BreedProcessor: 19595; CleanupProcessor: 34597; AgingProcessor: 1532993; Total: 2349837;
+17.09.2026 23:28:00, Size:300, Steps: 300
+PlantSpawner: 89795; MoveProcessor: 238857; BreedProcessor: 11446; CleanupProcessor: 13559; AgingProcessor: 1503262; Total: 1955023;
+17.09.2026 23:28:04, Size:300, Steps: 300
+PlantSpawner: 114902; MoveProcessor: 406411; BreedProcessor: 18269; CleanupProcessor: 25806; AgingProcessor: 1567901; Total: 2242533;
+17.09.2026 23:28:08, Size:300, Steps: 300
+PlantSpawner: 123260; MoveProcessor: 416153; BreedProcessor: 16400; CleanupProcessor: 26218; AgingProcessor: 1543063; Total: 2231424;
+17.09.2026 23:28:24, Size:300, Steps: 300
+PlantSpawner: 139247; MoveProcessor: 454082; BreedProcessor: 15548; CleanupProcessor: 27053; AgingProcessor: 1476708; Total: 2216821;
+17.09.2026 23:28:28, Size:300, Steps: 300
+PlantSpawner: 133094; MoveProcessor: 446848; BreedProcessor: 24512; CleanupProcessor: 27968; AgingProcessor: 1506155; Total: 2244714;
+17.09.2026 23:28:31, Size:300, Steps: 300
+PlantSpawner: 111296; MoveProcessor: 355557; BreedProcessor: 15199; CleanupProcessor: 21145; AgingProcessor: 1503941; Total: 2115796;
+17.09.2026 23:28:35, Size:300, Steps: 300
+PlantSpawner: 113319; MoveProcessor: 368299; BreedProcessor: 24269; CleanupProcessor: 23418; AgingProcessor: 1506632; Total: 2138054;
+17.09.2026 23:28:38, Size:300, Steps: 300
+PlantSpawner: 96791; MoveProcessor: 335522; BreedProcessor: 14944; CleanupProcessor: 21612; AgingProcessor: 1521612; Total: 2088450;
+17.09.2026 23:31:46, Size:300, Steps: 300
+PlantSpawner: 98858; MoveProcessor: 331214; BreedProcessor: 12619; CleanupProcessor: 17700; AgingProcessor: 1436776; Total: 1985759;
+17.09.2026 23:31:50, Size:300, Steps: 300
+PlantSpawner: 138134; MoveProcessor: 432980; BreedProcessor: 15896; CleanupProcessor: 26540; AgingProcessor: 1450484; Total: 2169924;
+17.09.2026 23:31:53, Size:300, Steps: 300
+PlantSpawner: 91930; MoveProcessor: 307908; BreedProcessor: 14823; CleanupProcessor: 17931; AgingProcessor: 1534357; Total: 2069337;
+17.09.2026 23:32:03, Size:300, Steps: 300
+PlantSpawner: 129693; MoveProcessor: 431070; BreedProcessor: 16543; CleanupProcessor: 26865; AgingProcessor: 1455037; Total: 2165837;
+17.09.2026 23:32:07, Size:300, Steps: 300
+PlantSpawner: 95561; MoveProcessor: 387792; BreedProcessor: 19123; CleanupProcessor: 13787; AgingProcessor: 1358344; Total: 1953302;
+17.09.2026 23:34:17, Size:300, Steps: 300
+PlantSpawner: 91342; MoveProcessor: 291129; BreedProcessor: 14437; CleanupProcessor: 14197; AgingProcessor: 1624499; Total: 2171831;
+17.09.2026 23:34:26, Size:300, Steps: 300
+PlantSpawner: 123047; MoveProcessor: 362816; BreedProcessor: 25074; CleanupProcessor: 22969; AgingProcessor: 1514569; Total: 2148319;
+17.09.2026 23:34:35, Size:300, Steps: 300
+PlantSpawner: 123416; MoveProcessor: 426224; BreedProcessor: 17927; CleanupProcessor: 26714; AgingProcessor: 1556252; Total: 2253616;
+17.09.2026 23:34:45, Size:300, Steps: 300
+PlantSpawner: 143236; MoveProcessor: 490012; BreedProcessor: 17996; CleanupProcessor: 32817; AgingProcessor: 1487763; Total: 2274129;
+17.09.2026 23:34:49, Size:300, Steps: 300
+PlantSpawner: 127453; MoveProcessor: 404408; BreedProcessor: 16525; CleanupProcessor: 25708; AgingProcessor: 1570173; Total: 2248993;
+17.09.2026 23:34:53, Size:300, Steps: 300
+PlantSpawner: 104834; MoveProcessor: 295253; BreedProcessor: 15009; CleanupProcessor: 18215; AgingProcessor: 1633153; Total: 2176853;
+17.09.2026 23:34:57, Size:300, Steps: 300
+PlantSpawner: 128818; MoveProcessor: 364402; BreedProcessor: 15799; CleanupProcessor: 22825; AgingProcessor: 1550462; Total: 2185477;
+17.09.2026 23:35:00, Size:300, Steps: 300
+PlantSpawner: 135974; MoveProcessor: 442564; BreedProcessor: 21761; CleanupProcessor: 28831; AgingProcessor: 1534139; Total: 2271536;
+17.09.2026 23:35:04, Size:300, Steps: 300
+PlantSpawner: 129793; MoveProcessor: 384381; BreedProcessor: 15480; CleanupProcessor: 23250; AgingProcessor: 1510119; Total: 2164336;
+17.09.2026 23:35:08, Size:300, Steps: 300
+PlantSpawner: 93825; MoveProcessor: 306557; BreedProcessor: 14301; CleanupProcessor: 18412; AgingProcessor: 1581536; Total: 2117768;
+17.09.2026 23:35:14, Size:300, Steps: 300
+PlantSpawner: 116442; MoveProcessor: 377929; BreedProcessor: 21770; CleanupProcessor: 22354; AgingProcessor: 1529123; Total: 2176381;
+17.09.2026 23:35:18, Size:300, Steps: 300
+PlantSpawner: 108848; MoveProcessor: 376918; BreedProcessor: 16703; CleanupProcessor: 24083; AgingProcessor: 1599739; Total: 2227506;
+17.09.2026 23:37:16, Size:300, Steps: 300
+PlantSpawner: 147871; MoveProcessor: 499751; BreedProcessor: 18788; CleanupProcessor: 26734; AgingProcessor: 1550554; Total: 2378272;
+17.09.2026 23:37:21, Size:300, Steps: 300
+PlantSpawner: 126999; MoveProcessor: 397443; BreedProcessor: 21383; CleanupProcessor: 23401; AgingProcessor: 1529725; Total: 2202136;
+17.09.2026 23:37:24, Size:300, Steps: 300
+PlantSpawner: 121256; MoveProcessor: 360248; BreedProcessor: 15601; CleanupProcessor: 21012; AgingProcessor: 1518169; Total: 2141210;
+17.09.2026 23:37:27, Size:300, Steps: 300
+PlantSpawner: 111426; MoveProcessor: 308457; BreedProcessor: 15494; CleanupProcessor: 19108; AgingProcessor: 1521792; Total: 2080248;
+17.09.2026 23:37:37, Size:300, Steps: 300
+PlantSpawner: 150086; MoveProcessor: 415380; BreedProcessor: 16517; CleanupProcessor: 25090; AgingProcessor: 1547847; Total: 2262070;
+17.09.2026 23:37:40, Size:300, Steps: 300
+PlantSpawner: 127077; MoveProcessor: 415761; BreedProcessor: 17076; CleanupProcessor: 26412; AgingProcessor: 1474318; Total: 2165799;
+17.09.2026 23:37:46, Size:300, Steps: 300
+PlantSpawner: 120590; MoveProcessor: 376740; BreedProcessor: 16429; CleanupProcessor: 23289; AgingProcessor: 1520227; Total: 2161477;
+17.09.2026 23:37:49, Size:300, Steps: 300
+PlantSpawner: 115246; MoveProcessor: 342612; BreedProcessor: 15579; CleanupProcessor: 21798; AgingProcessor: 1513017; Total: 2110155;
+17.09.2026 23:37:52, Size:300, Steps: 300
+PlantSpawner: 124678; MoveProcessor: 396018; BreedProcessor: 15151; CleanupProcessor: 21470; AgingProcessor: 1482690; Total: 2143927;
+17.09.2026 23:37:56, Size:300, Steps: 300
+PlantSpawner: 100130; MoveProcessor: 347442; BreedProcessor: 12014; CleanupProcessor: 15411; AgingProcessor: 1522853; Total: 2079303;
+17.09.2026 23:37:59, Size:300, Steps: 300
+PlantSpawner: 112555; MoveProcessor: 354648; BreedProcessor: 16315; CleanupProcessor: 20952; AgingProcessor: 1574061; Total: 2184583;
+17.09.2026 23:39:02, Size:300, Steps: 300
+PlantSpawner: 132256; MoveProcessor: 419979; BreedProcessor: 24356; CleanupProcessor: 27410; AgingProcessor: 1521553; Total: 2298188;
+17.09.2026 23:39:06, Size:300, Steps: 300
+PlantSpawner: 165666; MoveProcessor: 511731; BreedProcessor: 18492; CleanupProcessor: 36048; AgingProcessor: 1402131; Total: 2239958;
+17.09.2026 23:39:27, Size:300, Steps: 300
+PlantSpawner: 82368; MoveProcessor: 262996; BreedProcessor: 12323; CleanupProcessor: 14826; AgingProcessor: 1453322; Total: 1907273;
+17.09.2026 23:39:31, Size:300, Steps: 300
+PlantSpawner: 149124; MoveProcessor: 467640; BreedProcessor: 16331; CleanupProcessor: 30405; AgingProcessor: 1419061; Total: 2183893;
+17.09.2026 23:39:34, Size:300, Steps: 300
+PlantSpawner: 107201; MoveProcessor: 326176; BreedProcessor: 13808; CleanupProcessor: 19277; AgingProcessor: 1519578; Total: 2088576;
+17.09.2026 23:39:43, Size:300, Steps: 300
+PlantSpawner: 121112; MoveProcessor: 364626; BreedProcessor: 16861; CleanupProcessor: 23682; AgingProcessor: 1474154; Total: 2102944;
+17.09.2026 23:39:46, Size:300, Steps: 300
+PlantSpawner: 135489; MoveProcessor: 406008; BreedProcessor: 17197; CleanupProcessor: 26542; AgingProcessor: 1444845; Total: 2125460;
+17.09.2026 23:39:50, Size:300, Steps: 300
+PlantSpawner: 109479; MoveProcessor: 366751; BreedProcessor: 21933; CleanupProcessor: 22899; AgingProcessor: 1437618; Total: 2053635;
+17.09.2026 23:39:53, Size:300, Steps: 300
+PlantSpawner: 143863; MoveProcessor: 477030; BreedProcessor: 14932; CleanupProcessor: 30601; AgingProcessor: 1350891; Total: 2115308;
+17.09.2026 23:39:57, Size:300, Steps: 300
+PlantSpawner: 109611; MoveProcessor: 380630; BreedProcessor: 11419; CleanupProcessor: 15312; AgingProcessor: 1303253; Total: 1902364;
+17.09.2026 23:40:03, Size:300, Steps: 300
+PlantSpawner: 121541; MoveProcessor: 404007; BreedProcessor: 16697; CleanupProcessor: 25619; AgingProcessor: 1491101; Total: 2167101;
+17.09.2026 23:42:37, Size:300, Steps: 300
+PlantSpawner: 150544; MoveProcessor: 551717; BreedProcessor: 22647; CleanupProcessor: 33041; AgingProcessor: 1570813; Total: 2484910;
+17.09.2026 23:42:41, Size:300, Steps: 300
+PlantSpawner: 149936; MoveProcessor: 463571; BreedProcessor: 18235; CleanupProcessor: 32275; AgingProcessor: 1492965; Total: 2268042;
+17.09.2026 23:42:44, Size:300, Steps: 300
+PlantSpawner: 111141; MoveProcessor: 385173; BreedProcessor: 17630; CleanupProcessor: 24396; AgingProcessor: 1496230; Total: 2139377;
+17.09.2026 23:42:48, Size:300, Steps: 300
+PlantSpawner: 101298; MoveProcessor: 276384; BreedProcessor: 14418; CleanupProcessor: 17142; AgingProcessor: 1585386; Total: 2102325;
+17.09.2026 23:43:00, Size:300, Steps: 300
+PlantSpawner: 134512; MoveProcessor: 467709; BreedProcessor: 15368; CleanupProcessor: 29279; AgingProcessor: 1361248; Total: 2103079;
+17.09.2026 23:43:04, Size:300, Steps: 300
+PlantSpawner: 143789; MoveProcessor: 434009; BreedProcessor: 17083; CleanupProcessor: 27495; AgingProcessor: 1452928; Total: 2185630;
+17.09.2026 23:43:09, Size:300, Steps: 300
+PlantSpawner: 163876; MoveProcessor: 482267; BreedProcessor: 18262; CleanupProcessor: 34366; AgingProcessor: 1407892; Total: 2215055;
+17.09.2026 23:43:17, Size:300, Steps: 300
+PlantSpawner: 144564; MoveProcessor: 464732; BreedProcessor: 18450; CleanupProcessor: 32246; AgingProcessor: 1459416; Total: 2232218;
+17.09.2026 23:43:20, Size:300, Steps: 300
+PlantSpawner: 138592; MoveProcessor: 429989; BreedProcessor: 18263; CleanupProcessor: 28854; AgingProcessor: 1456464; Total: 2180621;
+17.09.2026 23:43:24, Size:300, Steps: 300
+PlantSpawner: 156468; MoveProcessor: 498658; BreedProcessor: 18454; CleanupProcessor: 34093; AgingProcessor: 1428809; Total: 2244130;
+17.09.2026 23:45:23, Size:300, Steps: 300
+PlantSpawner: 104441; MoveProcessor: 357667; BreedProcessor: 18072; CleanupProcessor: 18714; AgingProcessor: 1462583; Total: 2100924;
+17.09.2026 23:45:28, Size:300, Steps: 300
+PlantSpawner: 161748; MoveProcessor: 471100; BreedProcessor: 16163; CleanupProcessor: 30685; AgingProcessor: 1417198; Total: 2202494;
+17.09.2026 23:45:32, Size:300, Steps: 300
+PlantSpawner: 133576; MoveProcessor: 436704; BreedProcessor: 17615; CleanupProcessor: 28886; AgingProcessor: 1386402; Total: 2108070;
+17.09.2026 23:45:40, Size:300, Steps: 300
+PlantSpawner: 138808; MoveProcessor: 460471; BreedProcessor: 18495; CleanupProcessor: 30852; AgingProcessor: 1488094; Total: 2241857;
+17.09.2026 23:45:44, Size:300, Steps: 300
+PlantSpawner: 137203; MoveProcessor: 442977; BreedProcessor: 16743; CleanupProcessor: 28146; AgingProcessor: 1424568; Total: 2154209;
+17.09.2026 23:45:48, Size:300, Steps: 300
+PlantSpawner: 123248; MoveProcessor: 380243; BreedProcessor: 16185; CleanupProcessor: 23712; AgingProcessor: 1467744; Total: 2114824;
+17.09.2026 23:45:53, Size:300, Steps: 300
+PlantSpawner: 115869; MoveProcessor: 376191; BreedProcessor: 15868; CleanupProcessor: 21932; AgingProcessor: 1474161; Total: 2106701;
+17.09.2026 23:46:06, Size:300, Steps: 300
+PlantSpawner: 92117; MoveProcessor: 351442; BreedProcessor: 11985; CleanupProcessor: 17004; AgingProcessor: 1363504; Total: 1933232;
+17.09.2026 23:46:10, Size:300, Steps: 300
+PlantSpawner: 126648; MoveProcessor: 400135; BreedProcessor: 15291; CleanupProcessor: 24482; AgingProcessor: 1396428; Total: 2069027;
+17.09.2026 23:46:14, Size:300, Steps: 300
+PlantSpawner: 90624; MoveProcessor: 274259; BreedProcessor: 13499; CleanupProcessor: 15734; AgingProcessor: 1503217; Total: 1993948;
+17.09.2026 23:49:40, Size:300, Steps: 300
+PlantSpawner: 132953; MoveProcessor: 422917; BreedProcessor: 21623; CleanupProcessor: 24977; AgingProcessor: 1550796; Total: 2303062;
+17.09.2026 23:49:43, Size:300, Steps: 300
+PlantSpawner: 143985; MoveProcessor: 457318; BreedProcessor: 16794; CleanupProcessor: 30770; AgingProcessor: 1398247; Total: 2149144;
+17.09.2026 23:49:47, Size:300, Steps: 300
+PlantSpawner: 142854; MoveProcessor: 488607; BreedProcessor: 18270; CleanupProcessor: 32368; AgingProcessor: 1429338; Total: 2214957;
+17.09.2026 23:49:50, Size:300, Steps: 300
+PlantSpawner: 145257; MoveProcessor: 456189; BreedProcessor: 17421; CleanupProcessor: 31389; AgingProcessor: 1464337; Total: 2218670;
+17.09.2026 23:49:54, Size:300, Steps: 300
+PlantSpawner: 102238; MoveProcessor: 310581; BreedProcessor: 16116; CleanupProcessor: 19582; AgingProcessor: 1499906; Total: 2052392;
+17.09.2026 23:49:58, Size:300, Steps: 300
+PlantSpawner: 133553; MoveProcessor: 421157; BreedProcessor: 16891; CleanupProcessor: 27628; AgingProcessor: 1463376; Total: 2161990;
+17.09.2026 23:50:01, Size:300, Steps: 300
+PlantSpawner: 143209; MoveProcessor: 454066; BreedProcessor: 19013; CleanupProcessor: 31493; AgingProcessor: 1467948; Total: 2219162;
+17.09.2026 23:50:05, Size:300, Steps: 300
+PlantSpawner: 134801; MoveProcessor: 436043; BreedProcessor: 18795; CleanupProcessor: 28600; AgingProcessor: 1550997; Total: 2275493;
+17.09.2026 23:50:09, Size:300, Steps: 300
+PlantSpawner: 147326; MoveProcessor: 531170; BreedProcessor: 18130; CleanupProcessor: 36403; AgingProcessor: 1513026; Total: 2350865;
+17.09.2026 23:50:13, Size:300, Steps: 300
+PlantSpawner: 97622; MoveProcessor: 329217; BreedProcessor: 14716; CleanupProcessor: 19161; AgingProcessor: 1542360; Total: 2117493;
+17.09.2026 23:52:20, Size:300, Steps: 300
+PlantSpawner: 123738; MoveProcessor: 387570; BreedProcessor: 19917; CleanupProcessor: 21693; AgingProcessor: 1522432; Total: 2242968;
+17.09.2026 23:52:31, Size:300, Steps: 300
+PlantSpawner: 152141; MoveProcessor: 470433; BreedProcessor: 27569; CleanupProcessor: 30532; AgingProcessor: 1405094; Total: 2188399;
+17.09.2026 23:52:34, Size:300, Steps: 300
+PlantSpawner: 99412; MoveProcessor: 283172; BreedProcessor: 19502; CleanupProcessor: 18390; AgingProcessor: 1501073; Total: 2022651;
+17.09.2026 23:52:37, Size:300, Steps: 300
+PlantSpawner: 104620; MoveProcessor: 292750; BreedProcessor: 13462; CleanupProcessor: 17524; AgingProcessor: 1491640; Total: 2024307;
+17.09.2026 23:52:41, Size:300, Steps: 300
+PlantSpawner: 136964; MoveProcessor: 444226; BreedProcessor: 17437; CleanupProcessor: 29271; AgingProcessor: 1442865; Total: 2174574;
+17.09.2026 23:52:46, Size:300, Steps: 300
+PlantSpawner: 138308; MoveProcessor: 430196; BreedProcessor: 15875; CleanupProcessor: 26760; AgingProcessor: 1399343; Total: 2112175;
+17.09.2026 23:52:51, Size:300, Steps: 300
+PlantSpawner: 134132; MoveProcessor: 413021; BreedProcessor: 16312; CleanupProcessor: 25282; AgingProcessor: 1452838; Total: 2142509;
+17.09.2026 23:52:56, Size:300, Steps: 300
+PlantSpawner: 130836; MoveProcessor: 426269; BreedProcessor: 16261; CleanupProcessor: 25776; AgingProcessor: 1380823; Total: 2078111;
+17.09.2026 23:53:00, Size:300, Steps: 300
+PlantSpawner: 147491; MoveProcessor: 470198; BreedProcessor: 16039; CleanupProcessor: 32435; AgingProcessor: 1390000; Total: 2157531;
+17.09.2026 23:53:04, Size:300, Steps: 300
+PlantSpawner: 147702; MoveProcessor: 476721; BreedProcessor: 17509; CleanupProcessor: 30497; AgingProcessor: 1421693; Total: 2198482;
+17.09.2026 23:53:49, Size:300, Steps: 300
+PlantSpawner: 125584; MoveProcessor: 417994; BreedProcessor: 24063; CleanupProcessor: 25221; AgingProcessor: 1553264; Total: 2305085;
+17.09.2026 23:53:58, Size:300, Steps: 300
+PlantSpawner: 122408; MoveProcessor: 409463; BreedProcessor: 15798; CleanupProcessor: 24948; AgingProcessor: 1428056; Total: 2099799;
+17.09.2026 23:55:01, Size:300, Steps: 300
+PlantSpawner: 93688; MoveProcessor: 334034; BreedProcessor: 11468; CleanupProcessor: 16894; AgingProcessor: 1363170; Total: 1900854;
+17.09.2026 23:55:06, Size:300, Steps: 300
+PlantSpawner: 149563; MoveProcessor: 445472; BreedProcessor: 16511; CleanupProcessor: 28217; AgingProcessor: 1392720; Total: 2134479;
+17.09.2026 23:55:09, Size:300, Steps: 300
+PlantSpawner: 58103; MoveProcessor: 225518; BreedProcessor: 8516; CleanupProcessor: 7384; AgingProcessor: 1363572; Total: 1733600;
+17.09.2026 23:55:12, Size:300, Steps: 300
+PlantSpawner: 101747; MoveProcessor: 267764; BreedProcessor: 13502; CleanupProcessor: 14896; AgingProcessor: 1432149; Total: 1926013;
+17.09.2026 23:55:17, Size:300, Steps: 300
+PlantSpawner: 142598; MoveProcessor: 460770; BreedProcessor: 17037; CleanupProcessor: 31154; AgingProcessor: 1361705; Total: 2113282;
+17.09.2026 23:55:20, Size:300, Steps: 300
+PlantSpawner: 90177; MoveProcessor: 305221; BreedProcessor: 13368; CleanupProcessor: 16022; AgingProcessor: 1417562; Total: 1936444;
+17.09.2026 23:55:27, Size:300, Steps: 300
+PlantSpawner: 140122; MoveProcessor: 411021; BreedProcessor: 16417; CleanupProcessor: 25233; AgingProcessor: 1453488; Total: 2146506;
+17.09.2026 23:55:30, Size:300, Steps: 300
+PlantSpawner: 87200; MoveProcessor: 387540; BreedProcessor: 10955; CleanupProcessor: 14032; AgingProcessor: 1227194; Total: 1796491;
+17.09.2026 23:58:00, Size:300, Steps: 300
+PlantSpawner: 122826; MoveProcessor: 446916; BreedProcessor: 19112; CleanupProcessor: 23943; AgingProcessor: 1350629; Total: 2101221;
+17.09.2026 23:58:04, Size:300, Steps: 300
+PlantSpawner: 129022; MoveProcessor: 440264; BreedProcessor: 16079; CleanupProcessor: 26671; AgingProcessor: 1367802; Total: 2081736;
+17.09.2026 23:58:07, Size:300, Steps: 300
+PlantSpawner: 134569; MoveProcessor: 415697; BreedProcessor: 16935; CleanupProcessor: 25116; AgingProcessor: 1542193; Total: 2239424;
+17.09.2026 23:58:11, Size:300, Steps: 300
+PlantSpawner: 120506; MoveProcessor: 407794; BreedProcessor: 14983; CleanupProcessor: 25269; AgingProcessor: 1398458; Total: 2068500;
+17.09.2026 23:58:14, Size:300, Steps: 300
+PlantSpawner: 145283; MoveProcessor: 480004; BreedProcessor: 17131; CleanupProcessor: 31789; AgingProcessor: 1388894; Total: 2161835;
+17.09.2026 23:58:47, Size:300, Steps: 300
+PlantSpawner: 101435; MoveProcessor: 402264; BreedProcessor: 15835; CleanupProcessor: 22514; AgingProcessor: 1541534; Total: 2171485;
+17.09.2026 23:58:52, Size:300, Steps: 300
+PlantSpawner: 98453; MoveProcessor: 325014; BreedProcessor: 14833; CleanupProcessor: 19026; AgingProcessor: 1475353; Total: 2031551;
+17.09.2026 23:58:56, Size:300, Steps: 300
+PlantSpawner: 146849; MoveProcessor: 414342; BreedProcessor: 15590; CleanupProcessor: 24043; AgingProcessor: 1400632; Total: 2099343;
+17.09.2026 23:59:02, Size:300, Steps: 300
+PlantSpawner: 134434; MoveProcessor: 445775; BreedProcessor: 18316; CleanupProcessor: 30203; AgingProcessor: 1441526; Total: 2173735;
+17.09.2026 23:59:09, Size:300, Steps: 300
+PlantSpawner: 116493; MoveProcessor: 401446; BreedProcessor: 17743; CleanupProcessor: 25353; AgingProcessor: 1463048; Total: 2125546;
+18.09.2026 0:01:45, Size:300, Steps: 300
+PlantSpawner: 150004; MoveProcessor: 495363; BreedProcessor: 21416; CleanupProcessor: 28513; AgingProcessor: 1432531; Total: 2275131;
+18.09.2026 0:01:50, Size:300, Steps: 300
+PlantSpawner: 117177; MoveProcessor: 362482; BreedProcessor: 15909; CleanupProcessor: 23742; AgingProcessor: 1452098; Total: 2088588;
+18.09.2026 0:01:53, Size:300, Steps: 300
+PlantSpawner: 142288; MoveProcessor: 440532; BreedProcessor: 18683; CleanupProcessor: 26601; AgingProcessor: 1366946; Total: 2096732;
+18.09.2026 0:01:57, Size:300, Steps: 300
+PlantSpawner: 75815; MoveProcessor: 212336; BreedProcessor: 12006; CleanupProcessor: 12778; AgingProcessor: 1464347; Total: 1875925;
+18.09.2026 0:02:00, Size:300, Steps: 300
+PlantSpawner: 111604; MoveProcessor: 351245; BreedProcessor: 16814; CleanupProcessor: 23510; AgingProcessor: 1449650; Total: 2056894;
+18.09.2026 0:02:04, Size:300, Steps: 300
+PlantSpawner: 120648; MoveProcessor: 379370; BreedProcessor: 23346; CleanupProcessor: 25930; AgingProcessor: 1514896; Total: 2186281;
+18.09.2026 0:02:08, Size:300, Steps: 300
+PlantSpawner: 158914; MoveProcessor: 470088; BreedProcessor: 17013; CleanupProcessor: 30962; AgingProcessor: 1420350; Total: 2228988;
+18.09.2026 0:04:43, Size:300, Steps: 300
+PlantSpawner: 107693; MoveProcessor: 371818; BreedProcessor: 13545; CleanupProcessor: 19429; AgingProcessor: 1364811; Total: 1962257;
+18.09.2026 0:04:46, Size:300, Steps: 300
+PlantSpawner: 97796; MoveProcessor: 285328; BreedProcessor: 13527; CleanupProcessor: 16842; AgingProcessor: 1454233; Total: 1969236;
+18.09.2026 0:04:49, Size:300, Steps: 300
+PlantSpawner: 117487; MoveProcessor: 383629; BreedProcessor: 15405; CleanupProcessor: 23224; AgingProcessor: 1396963; Total: 2031101;
+18.09.2026 0:07:07, Size:300, Steps: 300
+PlantSpawner: 132479; MoveProcessor: 475826; BreedProcessor: 19448; CleanupProcessor: 26838; AgingProcessor: 1574676; Total: 2364575;
+18.09.2026 0:07:11, Size:300, Steps: 300
+PlantSpawner: 125648; MoveProcessor: 387015; BreedProcessor: 16583; CleanupProcessor: 24954; AgingProcessor: 1655526; Total: 2311603;
+18.09.2026 0:07:16, Size:300, Steps: 300
+PlantSpawner: 131796; MoveProcessor: 419827; BreedProcessor: 17383; CleanupProcessor: 28614; AgingProcessor: 1674139; Total: 2378676;
+18.09.2026 0:07:20, Size:300, Steps: 300
+PlantSpawner: 154485; MoveProcessor: 468053; BreedProcessor: 17135; CleanupProcessor: 31788; AgingProcessor: 1629925; Total: 2405513;
+18.09.2026 0:07:24, Size:300, Steps: 300
+PlantSpawner: 104054; MoveProcessor: 345333; BreedProcessor: 14987; CleanupProcessor: 20489; AgingProcessor: 1679290; Total: 2266988;
+18.09.2026 0:07:28, Size:300, Steps: 300
+PlantSpawner: 115164; MoveProcessor: 370611; BreedProcessor: 15078; CleanupProcessor: 23396; AgingProcessor: 1631540; Total: 2256516;
+18.09.2026 0:07:32, Size:300, Steps: 300
+PlantSpawner: 122344; MoveProcessor: 361522; BreedProcessor: 15472; CleanupProcessor: 21571; AgingProcessor: 1708935; Total: 2332268;
+18.09.2026 0:07:37, Size:300, Steps: 300
+PlantSpawner: 117909; MoveProcessor: 401048; BreedProcessor: 16690; CleanupProcessor: 24663; AgingProcessor: 1643635; Total: 2304801;
+18.09.2026 0:07:43, Size:300, Steps: 300
+PlantSpawner: 149801; MoveProcessor: 465583; BreedProcessor: 15605; CleanupProcessor: 29573; AgingProcessor: 1575429; Total: 2334941;
+18.09.2026 0:08:01, Size:300, Steps: 300
+PlantSpawner: 94979; MoveProcessor: 401461; BreedProcessor: 20141; CleanupProcessor: 16586; AgingProcessor: 1455044; Total: 2066207;
+18.09.2026 0:14:17, Size:300, Steps: 300
+PlantSpawner: 99088; MoveProcessor: 416398; BreedProcessor: 15301; CleanupProcessor: 14672; AgingProcessor: 1198223; Total: 1867714;
+18.09.2026 0:14:24, Size:300, Steps: 300
+PlantSpawner: 112308; MoveProcessor: 383438; BreedProcessor: 16085; CleanupProcessor: 22519; AgingProcessor: 1333079; Total: 1964516;
+18.09.2026 0:14:27, Size:300, Steps: 300
+PlantSpawner: 119743; MoveProcessor: 376689; BreedProcessor: 26644; CleanupProcessor: 22514; AgingProcessor: 1367114; Total: 2013823;
+18.09.2026 0:14:31, Size:300, Steps: 300
+PlantSpawner: 150652; MoveProcessor: 479819; BreedProcessor: 16721; CleanupProcessor: 32313; AgingProcessor: 1298076; Total: 2077339;
+18.09.2026 0:14:35, Size:300, Steps: 300
+PlantSpawner: 105630; MoveProcessor: 350297; BreedProcessor: 15313; CleanupProcessor: 21694; AgingProcessor: 1326312; Total: 1929764;
+18.09.2026 0:14:39, Size:300, Steps: 300
+PlantSpawner: 112692; MoveProcessor: 378103; BreedProcessor: 15217; CleanupProcessor: 22070; AgingProcessor: 1307681; Total: 1933596;
+18.09.2026 0:14:46, Size:300, Steps: 300
+PlantSpawner: 116095; MoveProcessor: 398071; BreedProcessor: 16293; CleanupProcessor: 23997; AgingProcessor: 1336732; Total: 1996816;
+18.09.2026 0:14:51, Size:300, Steps: 300
+PlantSpawner: 96185; MoveProcessor: 327459; BreedProcessor: 14955; CleanupProcessor: 20727; AgingProcessor: 1359907; Total: 1915170;
+18.09.2026 0:14:55, Size:300, Steps: 300
+PlantSpawner: 130896; MoveProcessor: 378590; BreedProcessor: 15435; CleanupProcessor: 22232; AgingProcessor: 1300897; Total: 1946114;
+18.09.2026 0:14:59, Size:300, Steps: 300
+PlantSpawner: 103800; MoveProcessor: 337021; BreedProcessor: 15328; CleanupProcessor: 20163; AgingProcessor: 1387458; Total: 1974523;
+18.09.2026 0:16:53, Size:300, Steps: 300
+PlantSpawner: 46728; MoveProcessor: 9631; BreedProcessor: 2398; CleanupProcessor: 1744; AgingProcessor: 1277766; Total: 1487591;
+18.09.2026 0:16:56, Size:300, Steps: 300
+PlantSpawner: 34906; MoveProcessor: 4041; BreedProcessor: 270; CleanupProcessor: 740; AgingProcessor: 1215653; Total: 1351980;
+18.09.2026 0:17:04, Size:300, Steps: 300
+PlantSpawner: 36974; MoveProcessor: 4680; BreedProcessor: 353; CleanupProcessor: 761; AgingProcessor: 1217362; Total: 1363087;
+18.09.2026 0:17:09, Size:300, Steps: 300
+PlantSpawner: 36493; MoveProcessor: 4838; BreedProcessor: 312; CleanupProcessor: 782; AgingProcessor: 1220453; Total: 1355890;
+18.09.2026 0:17:12, Size:300, Steps: 300
+PlantSpawner: 34053; MoveProcessor: 6541; BreedProcessor: 427; CleanupProcessor: 1067; AgingProcessor: 1236501; Total: 1375765;
+18.09.2026 0:17:15, Size:300, Steps: 300
+PlantSpawner: 34479; MoveProcessor: 3570; BreedProcessor: 251; CleanupProcessor: 649; AgingProcessor: 1199386; Total: 1326135;
+18.09.2026 0:21:24, Size:300, Steps: 300
+PlantSpawner: 120181; MoveProcessor: 416114; BreedProcessor: 17329; CleanupProcessor: 21639; AgingProcessor: 623966; Total: 1336129;
+18.09.2026 0:21:41, Size:300, Steps: 300
+PlantSpawner: 96980; MoveProcessor: 339750; BreedProcessor: 14318; CleanupProcessor: 19398; AgingProcessor: 651622; Total: 1206777;
+18.09.2026 0:21:44, Size:300, Steps: 300
+PlantSpawner: 139475; MoveProcessor: 468721; BreedProcessor: 21430; CleanupProcessor: 30435; AgingProcessor: 696264; Total: 1445088;
+18.09.2026 0:21:47, Size:300, Steps: 300
+PlantSpawner: 133967; MoveProcessor: 471018; BreedProcessor: 16671; CleanupProcessor: 31647; AgingProcessor: 659055; Total: 1400434;
+18.09.2026 0:21:51, Size:300, Steps: 300
+PlantSpawner: 120589; MoveProcessor: 417230; BreedProcessor: 15984; CleanupProcessor: 25599; AgingProcessor: 660285; Total: 1325160;
+18.09.2026 0:21:55, Size:300, Steps: 300
+PlantSpawner: 129924; MoveProcessor: 408222; BreedProcessor: 17528; CleanupProcessor: 26928; AgingProcessor: 688196; Total: 1358090;
+18.09.2026 0:22:45, Size:300, Steps: 300
+PlantSpawner: 117585; MoveProcessor: 391525; BreedProcessor: 21517; CleanupProcessor: 25124; AgingProcessor: 989815; Total: 1727378;
+18.09.2026 0:22:48, Size:300, Steps: 300
+PlantSpawner: 108116; MoveProcessor: 320869; BreedProcessor: 14207; CleanupProcessor: 18702; AgingProcessor: 957597; Total: 1516939;
+18.09.2026 0:22:51, Size:300, Steps: 300
+PlantSpawner: 125934; MoveProcessor: 409659; BreedProcessor: 15372; CleanupProcessor: 25018; AgingProcessor: 914575; Total: 1580769;
+18.09.2026 0:22:54, Size:300, Steps: 300
+PlantSpawner: 117417; MoveProcessor: 416372; BreedProcessor: 17070; CleanupProcessor: 26666; AgingProcessor: 935658; Total: 1621172;
+18.09.2026 0:22:57, Size:300, Steps: 300
+PlantSpawner: 129214; MoveProcessor: 451718; BreedProcessor: 17181; CleanupProcessor: 28662; AgingProcessor: 937799; Total: 1658115;
+18.09.2026 0:23:00, Size:300, Steps: 300
+PlantSpawner: 74248; MoveProcessor: 317113; BreedProcessor: 10910; CleanupProcessor: 12774; AgingProcessor: 802857; Total: 1286693;
+18.09.2026 0:23:03, Size:300, Steps: 300
+PlantSpawner: 118786; MoveProcessor: 424244; BreedProcessor: 17063; CleanupProcessor: 26357; AgingProcessor: 891014; Total: 1568696;
+18.09.2026 0:23:06, Size:300, Steps: 300
+PlantSpawner: 110114; MoveProcessor: 373294; BreedProcessor: 15317; CleanupProcessor: 23311; AgingProcessor: 930817; Total: 1542595;
+18.09.2026 0:23:09, Size:300, Steps: 300
+PlantSpawner: 124746; MoveProcessor: 395044; BreedProcessor: 15956; CleanupProcessor: 25113; AgingProcessor: 952859; Total: 1605195;
+18.09.2026 0:23:25, Size:300, Steps: 300
+PlantSpawner: 98801; MoveProcessor: 360650; BreedProcessor: 14512; CleanupProcessor: 18494; AgingProcessor: 885727; Total: 1469574;
+18.09.2026 0:25:30, Size:300, Steps: 300
+PlantSpawner: 136067; MoveProcessor: 469455; BreedProcessor: 19738; CleanupProcessor: 26348; AgingProcessor: 672132; Total: 1462005;
+18.09.2026 0:25:33, Size:300, Steps: 300
+PlantSpawner: 125060; MoveProcessor: 431601; BreedProcessor: 16351; CleanupProcessor: 27141; AgingProcessor: 705396; Total: 1398926;
+18.09.2026 0:25:36, Size:300, Steps: 300
+PlantSpawner: 123792; MoveProcessor: 415073; BreedProcessor: 15589; CleanupProcessor: 26307; AgingProcessor: 642592; Total: 1309839;
+18.09.2026 0:25:38, Size:300, Steps: 300
+PlantSpawner: 77653; MoveProcessor: 247108; BreedProcessor: 11540; CleanupProcessor: 13633; AgingProcessor: 613138; Total: 1046418;
+18.09.2026 0:25:42, Size:300, Steps: 300
+PlantSpawner: 126336; MoveProcessor: 426684; BreedProcessor: 17398; CleanupProcessor: 28123; AgingProcessor: 695773; Total: 1394581;
+18.09.2026 0:25:44, Size:300, Steps: 300
+PlantSpawner: 109591; MoveProcessor: 377743; BreedProcessor: 16057; CleanupProcessor: 21476; AgingProcessor: 665822; Total: 1280410;
+18.09.2026 0:25:48, Size:300, Steps: 300
+PlantSpawner: 107932; MoveProcessor: 339571; BreedProcessor: 16227; CleanupProcessor: 22201; AgingProcessor: 646484; Total: 1219590;
+18.09.2026 0:25:51, Size:300, Steps: 300
+PlantSpawner: 114062; MoveProcessor: 394139; BreedProcessor: 27032; CleanupProcessor: 26439; AgingProcessor: 671860; Total: 1322829;
+18.09.2026 0:25:54, Size:300, Steps: 300
+PlantSpawner: 135012; MoveProcessor: 460019; BreedProcessor: 18398; CleanupProcessor: 29808; AgingProcessor: 722319; Total: 1460259;
+18.09.2026 0:25:57, Size:300, Steps: 300
+PlantSpawner: 124766; MoveProcessor: 431805; BreedProcessor: 27233; CleanupProcessor: 29715; AgingProcessor: 686653; Total: 1390615;
+18.09.2026 0:30:03, Size:300, Steps: 300
+PlantSpawner: 146707; MoveProcessor: 429995; BreedProcessor: 18888; CleanupProcessor: 27167; AgingProcessor: 671436; Total: 1440108;
+18.09.2026 0:30:07, Size:300, Steps: 300
+PlantSpawner: 111932; MoveProcessor: 396745; BreedProcessor: 17626; CleanupProcessor: 23517; AgingProcessor: 664018; Total: 1316414;
+18.09.2026 0:30:09, Size:300, Steps: 300
+PlantSpawner: 139695; MoveProcessor: 441945; BreedProcessor: 16957; CleanupProcessor: 28239; AgingProcessor: 715686; Total: 1438165;
+18.09.2026 0:30:12, Size:300, Steps: 300
+PlantSpawner: 134689; MoveProcessor: 406174; BreedProcessor: 16117; CleanupProcessor: 26729; AgingProcessor: 652188; Total: 1329640;
+18.09.2026 0:30:14, Size:300, Steps: 300
+PlantSpawner: 118351; MoveProcessor: 356031; BreedProcessor: 15748; CleanupProcessor: 23509; AgingProcessor: 667562; Total: 1283395;
+18.09.2026 0:30:17, Size:300, Steps: 300
+PlantSpawner: 127360; MoveProcessor: 398502; BreedProcessor: 16493; CleanupProcessor: 24573; AgingProcessor: 672584; Total: 1324085;
+18.09.2026 0:30:20, Size:300, Steps: 300
+PlantSpawner: 81495; MoveProcessor: 256810; BreedProcessor: 12768; CleanupProcessor: 14640; AgingProcessor: 587410; Total: 1033368;
+18.09.2026 0:30:23, Size:300, Steps: 300
+PlantSpawner: 112720; MoveProcessor: 333404; BreedProcessor: 14621; CleanupProcessor: 21097; AgingProcessor: 635898; Total: 1210627;
+18.09.2026 0:30:34, Size:300, Steps: 300
+PlantSpawner: 113008; MoveProcessor: 415922; BreedProcessor: 13582; CleanupProcessor: 24397; AgingProcessor: 586899; Total: 1229093;
+18.09.2026 0:30:37, Size:300, Steps: 300
+PlantSpawner: 111818; MoveProcessor: 348887; BreedProcessor: 14977; CleanupProcessor: 22296; AgingProcessor: 680681; Total: 1267499;
+18.09.2026 0:31:59, Size:300, Steps: 300
+PlantSpawner: 117726; MoveProcessor: 374087; BreedProcessor: 13194; CleanupProcessor: 20368; AgingProcessor: 568926; Total: 1170731;
+18.09.2026 0:32:03, Size:300, Steps: 300
+PlantSpawner: 113503; MoveProcessor: 354562; BreedProcessor: 14961; CleanupProcessor: 21241; AgingProcessor: 676093; Total: 1268237;
+18.09.2026 0:32:05, Size:300, Steps: 300
+PlantSpawner: 111788; MoveProcessor: 342279; BreedProcessor: 14503; CleanupProcessor: 20395; AgingProcessor: 637408; Total: 1211605;
+18.09.2026 0:32:07, Size:300, Steps: 300
+PlantSpawner: 103172; MoveProcessor: 330152; BreedProcessor: 16016; CleanupProcessor: 20912; AgingProcessor: 636955; Total: 1192845;
+18.09.2026 0:32:10, Size:300, Steps: 300
+PlantSpawner: 81650; MoveProcessor: 225626; BreedProcessor: 10950; CleanupProcessor: 13373; AgingProcessor: 590159; Total: 1025460;
+18.09.2026 0:32:12, Size:300, Steps: 300
+PlantSpawner: 135215; MoveProcessor: 440184; BreedProcessor: 16711; CleanupProcessor: 28284; AgingProcessor: 662686; Total: 1373521;
+18.09.2026 0:32:15, Size:300, Steps: 300
+PlantSpawner: 133657; MoveProcessor: 435085; BreedProcessor: 15585; CleanupProcessor: 28445; AgingProcessor: 643742; Total: 1346564;
+18.09.2026 0:32:18, Size:300, Steps: 300
+PlantSpawner: 141307; MoveProcessor: 472643; BreedProcessor: 19247; CleanupProcessor: 33739; AgingProcessor: 713087; Total: 1475708;
+18.09.2026 0:32:21, Size:300, Steps: 300
+PlantSpawner: 129514; MoveProcessor: 416500; BreedProcessor: 15188; CleanupProcessor: 26706; AgingProcessor: 638031; Total: 1313816;
+18.09.2026 0:32:24, Size:300, Steps: 300
+PlantSpawner: 111642; MoveProcessor: 363685; BreedProcessor: 16194; CleanupProcessor: 23100; AgingProcessor: 650897; Total: 1253451;
+18.09.2026 0:35:46, Size:300, Steps: 300
+PlantSpawner: 124109; MoveProcessor: 469272; BreedProcessor: 24616; CleanupProcessor: 28339; AgingProcessor: 698722; Total: 1478612;
+18.09.2026 0:35:49, Size:300, Steps: 300
+PlantSpawner: 173538; MoveProcessor: 505096; BreedProcessor: 18753; CleanupProcessor: 36541; AgingProcessor: 740806; Total: 1568536;
+18.09.2026 0:35:56, Size:300, Steps: 300
+PlantSpawner: 124021; MoveProcessor: 408239; BreedProcessor: 15698; CleanupProcessor: 26888; AgingProcessor: 681154; Total: 1341532;
+18.09.2026 0:35:59, Size:300, Steps: 300
+PlantSpawner: 114358; MoveProcessor: 397259; BreedProcessor: 18032; CleanupProcessor: 27552; AgingProcessor: 730285; Total: 1378748;
+18.09.2026 0:36:02, Size:300, Steps: 300
+PlantSpawner: 134396; MoveProcessor: 462811; BreedProcessor: 18966; CleanupProcessor: 32814; AgingProcessor: 769014; Total: 1512795;
+18.09.2026 0:36:04, Size:300, Steps: 300
+PlantSpawner: 79437; MoveProcessor: 260311; BreedProcessor: 13691; CleanupProcessor: 17441; AgingProcessor: 707120; Total: 1171382;
+18.09.2026 0:36:17, Size:300, Steps: 300
+PlantSpawner: 76823; MoveProcessor: 306183; BreedProcessor: 10742; CleanupProcessor: 12588; AgingProcessor: 571360; Total: 1043378;
+18.09.2026 0:36:20, Size:300, Steps: 300
+PlantSpawner: 128590; MoveProcessor: 446238; BreedProcessor: 24296; CleanupProcessor: 29197; AgingProcessor: 714775; Total: 1434000;
+18.09.2026 0:36:23, Size:300, Steps: 300
+PlantSpawner: 111642; MoveProcessor: 376877; BreedProcessor: 16719; CleanupProcessor: 23913; AgingProcessor: 692069; Total: 1306353;
+18.09.2026 0:36:26, Size:300, Steps: 300
+PlantSpawner: 138888; MoveProcessor: 460432; BreedProcessor: 17017; CleanupProcessor: 31950; AgingProcessor: 710453; Total: 1446139;
+18.09.2026 0:36:28, Size:300, Steps: 300
+PlantSpawner: 105581; MoveProcessor: 339535; BreedProcessor: 15288; CleanupProcessor: 21175; AgingProcessor: 665754; Total: 1232169;
+18.09.2026 0:36:31, Size:300, Steps: 300
+PlantSpawner: 136102; MoveProcessor: 487645; BreedProcessor: 20890; CleanupProcessor: 35110; AgingProcessor: 758839; Total: 1530552;
+18.09.2026 0:36:34, Size:300, Steps: 300
+PlantSpawner: 108407; MoveProcessor: 379518; BreedProcessor: 17496; CleanupProcessor: 25670; AgingProcessor: 704831; Total: 1326437;
+18.09.2026 0:36:37, Size:300, Steps: 300
+PlantSpawner: 103976; MoveProcessor: 379113; BreedProcessor: 16720; CleanupProcessor: 24781; AgingProcessor: 708765; Total: 1324017;
+18.09.2026 0:36:39, Size:300, Steps: 300
+PlantSpawner: 100504; MoveProcessor: 372732; BreedProcessor: 15410; CleanupProcessor: 22956; AgingProcessor: 668114; Total: 1260160;
+18.09.2026 0:36:42, Size:300, Steps: 300
+PlantSpawner: 109034; MoveProcessor: 413509; BreedProcessor: 17845; CleanupProcessor: 26895; AgingProcessor: 750219; Total: 1408234;
+18.09.2026 0:36:45, Size:300, Steps: 300
+PlantSpawner: 132506; MoveProcessor: 467250; BreedProcessor: 25497; CleanupProcessor: 32374; AgingProcessor: 741342; Total: 1487002;
+18.09.2026 0:36:48, Size:300, Steps: 300
+PlantSpawner: 111601; MoveProcessor: 435793; BreedProcessor: 18959; CleanupProcessor: 26739; AgingProcessor: 768027; Total: 1456866;
+18.09.2026 0:36:51, Size:300, Steps: 300
+PlantSpawner: 105166; MoveProcessor: 360703; BreedProcessor: 14268; CleanupProcessor: 21879; AgingProcessor: 642533; Total: 1228261;
+18.09.2026 0:36:54, Size:300, Steps: 300
+PlantSpawner: 111009; MoveProcessor: 388818; BreedProcessor: 17479; CleanupProcessor: 26688; AgingProcessor: 704654; Total: 1336303;
+18.09.2026 0:40:01, Size:300, Steps: 300
+PlantSpawner: 97658; MoveProcessor: 292310; BreedProcessor: 16855; CleanupProcessor: 17920; AgingProcessor: 517212; Total: 1103226;
+18.09.2026 0:40:04, Size:300, Steps: 300
+PlantSpawner: 143231; MoveProcessor: 454325; BreedProcessor: 18066; CleanupProcessor: 31854; AgingProcessor: 535634; Total: 1279243;
+18.09.2026 0:40:06, Size:300, Steps: 300
+PlantSpawner: 88130; MoveProcessor: 309110; BreedProcessor: 13998; CleanupProcessor: 19723; AgingProcessor: 479238; Total: 991422;
+18.09.2026 0:40:20, Size:300, Steps: 300
+PlantSpawner: 105508; MoveProcessor: 333981; BreedProcessor: 12542; CleanupProcessor: 18796; AgingProcessor: 422422; Total: 974937;
+18.09.2026 0:40:24, Size:300, Steps: 300
+PlantSpawner: 90129; MoveProcessor: 250345; BreedProcessor: 11618; CleanupProcessor: 14973; AgingProcessor: 447920; Total: 921919;
+18.09.2026 0:40:27, Size:300, Steps: 300
+PlantSpawner: 116866; MoveProcessor: 378530; BreedProcessor: 16714; CleanupProcessor: 25210; AgingProcessor: 525236; Total: 1156779;
+18.09.2026 0:40:29, Size:300, Steps: 300
+PlantSpawner: 127016; MoveProcessor: 431051; BreedProcessor: 15711; CleanupProcessor: 26023; AgingProcessor: 498058; Total: 1187083;
+18.09.2026 0:40:31, Size:300, Steps: 300
+PlantSpawner: 129615; MoveProcessor: 391293; BreedProcessor: 18072; CleanupProcessor: 26508; AgingProcessor: 506149; Total: 1161381;
+18.09.2026 0:40:34, Size:300, Steps: 300
+PlantSpawner: 126347; MoveProcessor: 476601; BreedProcessor: 19546; CleanupProcessor: 34060; AgingProcessor: 580234; Total: 1331659;
+18.09.2026 0:40:36, Size:300, Steps: 300
+PlantSpawner: 104681; MoveProcessor: 385086; BreedProcessor: 17312; CleanupProcessor: 27737; AgingProcessor: 511816; Total: 1135659;
+18.09.2026 0:41:22, Size:300, Steps: 300
+PlantSpawner: 159029; MoveProcessor: 527934; BreedProcessor: 23159; CleanupProcessor: 39708; AgingProcessor: 504799; Total: 1411799;
+18.09.2026 0:41:25, Size:300, Steps: 300
+PlantSpawner: 124443; MoveProcessor: 424986; BreedProcessor: 18564; CleanupProcessor: 30306; AgingProcessor: 442116; Total: 1143765;
+18.09.2026 0:41:27, Size:300, Steps: 300
+PlantSpawner: 129025; MoveProcessor: 409537; BreedProcessor: 16625; CleanupProcessor: 27416; AgingProcessor: 445757; Total: 1113339;
+18.09.2026 0:41:30, Size:300, Steps: 300
+PlantSpawner: 123130; MoveProcessor: 481301; BreedProcessor: 20108; CleanupProcessor: 34769; AgingProcessor: 506987; Total: 1250399;
+18.09.2026 0:41:32, Size:300, Steps: 300
+PlantSpawner: 104641; MoveProcessor: 361259; BreedProcessor: 13839; CleanupProcessor: 21753; AgingProcessor: 398525; Total: 981071;
+18.09.2026 0:41:36, Size:300, Steps: 300
+PlantSpawner: 109629; MoveProcessor: 357553; BreedProcessor: 14463; CleanupProcessor: 22695; AgingProcessor: 387218; Total: 972011;
+18.09.2026 0:41:38, Size:300, Steps: 300
+PlantSpawner: 93688; MoveProcessor: 320346; BreedProcessor: 13807; CleanupProcessor: 20073; AgingProcessor: 365812; Total: 914546;
+18.09.2026 0:41:40, Size:300, Steps: 300
+PlantSpawner: 108616; MoveProcessor: 374515; BreedProcessor: 15827; CleanupProcessor: 22881; AgingProcessor: 406037; Total: 1014056;
+18.09.2026 0:41:42, Size:300, Steps: 300
+PlantSpawner: 120567; MoveProcessor: 387106; BreedProcessor: 17055; CleanupProcessor: 26351; AgingProcessor: 453500; Total: 1098458;
+18.09.2026 0:41:50, Size:300, Steps: 300
+PlantSpawner: 142162; MoveProcessor: 433155; BreedProcessor: 16381; CleanupProcessor: 29882; AgingProcessor: 414877; Total: 1131843;
+18.09.2026 0:44:59, Size:300, Steps: 300
+PlantSpawner: 35561; MoveProcessor: 7169; BreedProcessor: 1432; CleanupProcessor: 1221; AgingProcessor: 198652; Total: 396768;
+18.09.2026 0:45:00, Size:300, Steps: 300
+PlantSpawner: 34635; MoveProcessor: 4743; BreedProcessor: 332; CleanupProcessor: 698; AgingProcessor: 219517; Total: 351135;
+18.09.2026 0:45:03, Size:300, Steps: 300
+PlantSpawner: 28259; MoveProcessor: 3882; BreedProcessor: 302; CleanupProcessor: 548; AgingProcessor: 175423; Total: 292202;
+18.09.2026 0:45:05, Size:300, Steps: 300
+PlantSpawner: 28960; MoveProcessor: 3810; BreedProcessor: 245; CleanupProcessor: 532; AgingProcessor: 175621; Total: 288410;
+18.09.2026 0:58:02, Size:300, Steps: 300
+PlantSpawner: 84393; MoveProcessor: 279271; BreedProcessor: 15533; CleanupProcessor: 14638; AgingProcessor: 566963; Total: 1099944;
+18.09.2026 0:58:10, Size:300, Steps: 300
+PlantSpawner: 95926; MoveProcessor: 317744; BreedProcessor: 21509; CleanupProcessor: 19565; AgingProcessor: 559501; Total: 1108370;
+18.09.2026 0:58:13, Size:300, Steps: 300
+PlantSpawner: 126080; MoveProcessor: 442239; BreedProcessor: 18290; CleanupProcessor: 30595; AgingProcessor: 600068; Total: 1319060;
+18.09.2026 0:58:16, Size:300, Steps: 300
+PlantSpawner: 146654; MoveProcessor: 504966; BreedProcessor: 21796; CleanupProcessor: 38886; AgingProcessor: 706629; Total: 1521356;
+18.09.2026 0:58:19, Size:300, Steps: 300
+PlantSpawner: 85862; MoveProcessor: 299687; BreedProcessor: 14717; CleanupProcessor: 18649; AgingProcessor: 568688; Total: 1120492;
+18.09.2026 0:58:22, Size:300, Steps: 300
+PlantSpawner: 106063; MoveProcessor: 391630; BreedProcessor: 16305; CleanupProcessor: 23815; AgingProcessor: 583136; Total: 1250302;
+18.09.2026 0:58:24, Size:300, Steps: 300
+PlantSpawner: 113942; MoveProcessor: 415899; BreedProcessor: 16037; CleanupProcessor: 26451; AgingProcessor: 607096; Total: 1268517;
+18.09.2026 0:58:27, Size:300, Steps: 300
+PlantSpawner: 128844; MoveProcessor: 457849; BreedProcessor: 17743; CleanupProcessor: 31264; AgingProcessor: 587912; Total: 1334456;
+18.09.2026 0:58:30, Size:300, Steps: 300
+PlantSpawner: 103018; MoveProcessor: 380799; BreedProcessor: 19335; CleanupProcessor: 26069; AgingProcessor: 631554; Total: 1272778;
+18.09.2026 0:58:33, Size:300, Steps: 300
+PlantSpawner: 102677; MoveProcessor: 357096; BreedProcessor: 18584; CleanupProcessor: 24825; AgingProcessor: 630718; Total: 1239505;
+18.09.2026 1:04:04, Size:300, Steps: 300
+PlantSpawner: 113470; MoveProcessor: 385301; BreedProcessor: 19696; CleanupProcessor: 22827; AgingProcessor: 648634; Total: 1336185;
+18.09.2026 1:04:07, Size:300, Steps: 300
+PlantSpawner: 94008; MoveProcessor: 332091; BreedProcessor: 13839; CleanupProcessor: 19032; AgingProcessor: 579348; Total: 1126060;
+18.09.2026 1:04:10, Size:300, Steps: 300
+PlantSpawner: 98124; MoveProcessor: 333902; BreedProcessor: 16251; CleanupProcessor: 21476; AgingProcessor: 533389; Total: 1085160;
+18.09.2026 1:04:13, Size:300, Steps: 300
+PlantSpawner: 100041; MoveProcessor: 322792; BreedProcessor: 14269; CleanupProcessor: 19254; AgingProcessor: 553654; Total: 1114806;
+18.09.2026 1:04:15, Size:300, Steps: 300
+PlantSpawner: 139107; MoveProcessor: 457211; BreedProcessor: 16411; CleanupProcessor: 27995; AgingProcessor: 613975; Total: 1363493;
+18.09.2026 1:04:18, Size:300, Steps: 300
+PlantSpawner: 113165; MoveProcessor: 346563; BreedProcessor: 14490; CleanupProcessor: 22218; AgingProcessor: 545655; Total: 1127945;
+18.09.2026 1:04:20, Size:300, Steps: 300
+PlantSpawner: 86271; MoveProcessor: 328851; BreedProcessor: 10702; CleanupProcessor: 13295; AgingProcessor: 446685; Total: 949676;
+18.09.2026 1:04:26, Size:300, Steps: 300
+PlantSpawner: 114237; MoveProcessor: 398593; BreedProcessor: 15213; CleanupProcessor: 22912; AgingProcessor: 554860; Total: 1200196;
+18.09.2026 1:04:39, Size:300, Steps: 300
+PlantSpawner: 137690; MoveProcessor: 433200; BreedProcessor: 19809; CleanupProcessor: 28794; AgingProcessor: 503567; Total: 1198789;
+18.09.2026 1:04:42, Size:300, Steps: 300
+PlantSpawner: 93417; MoveProcessor: 309784; BreedProcessor: 13961; CleanupProcessor: 19451; AgingProcessor: 552608; Total: 1082300;
+18.09.2026 1:12:24, Size:300, Steps: 300
+PlantSpawner: 116467; MoveProcessor: 437610; BreedProcessor: 17972; CleanupProcessor: 24911; AgingProcessor: 605289; Total: 1335500;
+18.09.2026 1:12:30, Size:300, Steps: 300
+PlantSpawner: 93291; MoveProcessor: 273127; BreedProcessor: 12506; CleanupProcessor: 16113; AgingProcessor: 569184; Total: 1050662;
+18.09.2026 1:12:32, Size:300, Steps: 300
+PlantSpawner: 144055; MoveProcessor: 445972; BreedProcessor: 17157; CleanupProcessor: 29693; AgingProcessor: 628619; Total: 1353371;
+18.09.2026 1:12:38, Size:300, Steps: 300
+PlantSpawner: 114761; MoveProcessor: 335020; BreedProcessor: 15159; CleanupProcessor: 22395; AgingProcessor: 592291; Total: 1165423;
+18.09.2026 1:12:40, Size:300, Steps: 300
+PlantSpawner: 146182; MoveProcessor: 456661; BreedProcessor: 16610; CleanupProcessor: 30259; AgingProcessor: 687511; Total: 1428138;
+18.09.2026 1:12:46, Size:300, Steps: 300
+PlantSpawner: 76642; MoveProcessor: 253691; BreedProcessor: 12349; CleanupProcessor: 14839; AgingProcessor: 544232; Total: 979369;
+18.09.2026 1:12:48, Size:300, Steps: 300
+PlantSpawner: 86204; MoveProcessor: 253320; BreedProcessor: 23296; CleanupProcessor: 15947; AgingProcessor: 560729; Total: 1038941;
+18.09.2026 1:12:51, Size:300, Steps: 300
+PlantSpawner: 148217; MoveProcessor: 493006; BreedProcessor: 16211; CleanupProcessor: 34071; AgingProcessor: 642727; Total: 1426773;
+18.09.2026 1:12:54, Size:300, Steps: 300
+PlantSpawner: 131006; MoveProcessor: 420475; BreedProcessor: 15908; CleanupProcessor: 26373; AgingProcessor: 625769; Total: 1310065;
+18.09.2026 1:12:57, Size:300, Steps: 300
+PlantSpawner: 107448; MoveProcessor: 360570; BreedProcessor: 15028; CleanupProcessor: 23707; AgingProcessor: 591282; Total: 1197776;
+18.09.2026 1:16:02, Size:300, Steps: 300
+PlantSpawner: 112974; MoveProcessor: 409068; BreedProcessor: 19553; CleanupProcessor: 23840; AgingProcessor: 623592; Total: 1327946;
+18.09.2026 1:16:07, Size:300, Steps: 300
+PlantSpawner: 96854; MoveProcessor: 315885; BreedProcessor: 15211; CleanupProcessor: 20280; AgingProcessor: 576601; Total: 1117981;
+18.09.2026 1:16:09, Size:300, Steps: 300
+PlantSpawner: 96956; MoveProcessor: 326266; BreedProcessor: 14414; CleanupProcessor: 22003; AgingProcessor: 578646; Total: 1124030;
+18.09.2026 1:16:12, Size:300, Steps: 300
+PlantSpawner: 122194; MoveProcessor: 385784; BreedProcessor: 15406; CleanupProcessor: 24115; AgingProcessor: 576651; Total: 1207281;
+18.09.2026 1:16:14, Size:300, Steps: 300
+PlantSpawner: 97650; MoveProcessor: 405679; BreedProcessor: 10733; CleanupProcessor: 17936; AgingProcessor: 469459; Total: 1071190;
+18.09.2026 1:16:17, Size:300, Steps: 300
+PlantSpawner: 99825; MoveProcessor: 340292; BreedProcessor: 15735; CleanupProcessor: 22830; AgingProcessor: 582785; Total: 1148845;
+18.09.2026 1:16:20, Size:300, Steps: 300
+PlantSpawner: 132871; MoveProcessor: 432002; BreedProcessor: 14991; CleanupProcessor: 29434; AgingProcessor: 613006; Total: 1309435;
+18.09.2026 1:16:32, Size:300, Steps: 300
+PlantSpawner: 98804; MoveProcessor: 323805; BreedProcessor: 13287; CleanupProcessor: 19963; AgingProcessor: 520382; Total: 1052179;
+18.09.2026 1:16:35, Size:300, Steps: 300
+PlantSpawner: 114194; MoveProcessor: 366775; BreedProcessor: 15489; CleanupProcessor: 23495; AgingProcessor: 605573; Total: 1211758;
+18.09.2026 1:16:38, Size:300, Steps: 300
+PlantSpawner: 119253; MoveProcessor: 384258; BreedProcessor: 16948; CleanupProcessor: 24871; AgingProcessor: 622151; Total: 1251103;
+18.09.2026 1:20:13, Size:300, Steps: 300
+PlantSpawner: 94948; MoveProcessor: 322674; BreedProcessor: 18049; CleanupProcessor: 19306; AgingProcessor: 557601; Total: 1162528;
+18.09.2026 1:20:17, Size:300, Steps: 300
+PlantSpawner: 147922; MoveProcessor: 486783; BreedProcessor: 30373; CleanupProcessor: 35016; AgingProcessor: 600763; Total: 1390992;
+18.09.2026 1:20:20, Size:300, Steps: 300
+PlantSpawner: 93219; MoveProcessor: 305496; BreedProcessor: 14103; CleanupProcessor: 18158; AgingProcessor: 546159; Total: 1054317;
+18.09.2026 1:20:23, Size:300, Steps: 300
+PlantSpawner: 127407; MoveProcessor: 442053; BreedProcessor: 18588; CleanupProcessor: 27055; AgingProcessor: 642874; Total: 1351836;
+18.09.2026 1:20:26, Size:300, Steps: 300
+PlantSpawner: 109085; MoveProcessor: 401951; BreedProcessor: 17314; CleanupProcessor: 25431; AgingProcessor: 588086; Total: 1224026;
+18.09.2026 1:20:28, Size:300, Steps: 300
+PlantSpawner: 78545; MoveProcessor: 251314; BreedProcessor: 24444; CleanupProcessor: 14523; AgingProcessor: 561826; Total: 1011475;
+18.09.2026 1:20:31, Size:300, Steps: 300
+PlantSpawner: 73768; MoveProcessor: 236251; BreedProcessor: 11895; CleanupProcessor: 15587; AgingProcessor: 521014; Total: 950422;
+18.09.2026 1:20:33, Size:300, Steps: 300
+PlantSpawner: 113702; MoveProcessor: 397443; BreedProcessor: 15498; CleanupProcessor: 26044; AgingProcessor: 584570; Total: 1218901;
+18.09.2026 1:20:36, Size:300, Steps: 300
+PlantSpawner: 135003; MoveProcessor: 431266; BreedProcessor: 14412; CleanupProcessor: 26722; AgingProcessor: 544862; Total: 1262388;
+18.09.2026 1:20:39, Size:300, Steps: 300
+PlantSpawner: 114151; MoveProcessor: 417968; BreedProcessor: 19449; CleanupProcessor: 28417; AgingProcessor: 613897; Total: 1282705;
+18.09.2026 1:26:27, Size:1000, Steps: 1000
+PlantSpawner: 7355634; MoveProcessor: 18242328; BreedProcessor: 685992; CleanupProcessor: 1538088; AgingProcessor: 30699999; Total: 60410078;
+18.09.2026 1:29:31, Size:1000, Steps: 1000
+PlantSpawner: 6951545; MoveProcessor: 19638755; BreedProcessor: 733127; CleanupProcessor: 2027400; AgingProcessor: 27418728; Total: 58784103;
+18.09.2026 1:34:13, Size:300, Steps: 300
+PlantSpawner: 109885; MoveProcessor: 393879; BreedProcessor: 20110; CleanupProcessor: 23692; AgingProcessor: 566626; Total: 1266617;
+18.09.2026 1:34:17, Size:300, Steps: 300
+PlantSpawner: 113494; MoveProcessor: 361899; BreedProcessor: 16402; CleanupProcessor: 23966; AgingProcessor: 523934; Total: 1151471;
+18.09.2026 1:34:19, Size:300, Steps: 300
+PlantSpawner: 99307; MoveProcessor: 327560; BreedProcessor: 13366; CleanupProcessor: 20462; AgingProcessor: 462116; Total: 1003224;
+18.09.2026 1:34:22, Size:300, Steps: 300
+PlantSpawner: 124338; MoveProcessor: 416947; BreedProcessor: 16873; CleanupProcessor: 27583; AgingProcessor: 530917; Total: 1207718;
+18.09.2026 1:34:25, Size:300, Steps: 300
+PlantSpawner: 132446; MoveProcessor: 426874; BreedProcessor: 18494; CleanupProcessor: 29719; AgingProcessor: 509531; Total: 1209662;
+18.09.2026 1:34:28, Size:300, Steps: 300
+PlantSpawner: 115014; MoveProcessor: 401708; BreedProcessor: 17785; CleanupProcessor: 27188; AgingProcessor: 505280; Total: 1149864;
+18.09.2026 1:34:31, Size:300, Steps: 300
+PlantSpawner: 130967; MoveProcessor: 417598; BreedProcessor: 16510; CleanupProcessor: 28971; AgingProcessor: 500327; Total: 1194969;
+18.09.2026 1:34:33, Size:300, Steps: 300
+PlantSpawner: 113461; MoveProcessor: 398518; BreedProcessor: 17464; CleanupProcessor: 27242; AgingProcessor: 533758; Total: 1180660;
+18.09.2026 1:34:37, Size:300, Steps: 300
+PlantSpawner: 125178; MoveProcessor: 411059; BreedProcessor: 17772; CleanupProcessor: 29478; AgingProcessor: 538249; Total: 1209919;
+18.09.2026 1:34:41, Size:300, Steps: 300
+PlantSpawner: 138447; MoveProcessor: 480118; BreedProcessor: 18680; CleanupProcessor: 34461; AgingProcessor: 565688; Total: 1327611;
+18.09.2026 1:36:49, Size:300, Steps: 300
+PlantSpawner: 84616; MoveProcessor: 277013; BreedProcessor: 16480; CleanupProcessor: 16166; AgingProcessor: 571030; Total: 1109349;
+18.09.2026 1:36:53, Size:300, Steps: 300
+PlantSpawner: 102735; MoveProcessor: 377239; BreedProcessor: 17721; CleanupProcessor: 25472; AgingProcessor: 588748; Total: 1211125;
+18.09.2026 1:36:56, Size:300, Steps: 300
+PlantSpawner: 123139; MoveProcessor: 420217; BreedProcessor: 17745; CleanupProcessor: 28940; AgingProcessor: 638831; Total: 1316759;
+18.09.2026 1:36:59, Size:300, Steps: 300
+PlantSpawner: 139305; MoveProcessor: 474352; BreedProcessor: 17744; CleanupProcessor: 32795; AgingProcessor: 608449; Total: 1363033;
+18.09.2026 1:37:01, Size:300, Steps: 300
+PlantSpawner: 88065; MoveProcessor: 342837; BreedProcessor: 12377; CleanupProcessor: 17903; AgingProcessor: 506898; Total: 1062180;
+18.09.2026 1:37:03, Size:300, Steps: 300
+PlantSpawner: 94321; MoveProcessor: 339667; BreedProcessor: 15871; CleanupProcessor: 22291; AgingProcessor: 541580; Total: 1100315;
+18.09.2026 1:37:15, Size:300, Steps: 300
+PlantSpawner: 117900; MoveProcessor: 425504; BreedProcessor: 17776; CleanupProcessor: 27015; AgingProcessor: 516508; Total: 1188955;
+18.09.2026 1:37:18, Size:300, Steps: 300
+PlantSpawner: 120363; MoveProcessor: 419967; BreedProcessor: 19064; CleanupProcessor: 29773; AgingProcessor: 616570; Total: 1308124;
+18.09.2026 1:37:20, Size:300, Steps: 300
+PlantSpawner: 136451; MoveProcessor: 460461; BreedProcessor: 17121; CleanupProcessor: 30958; AgingProcessor: 594295; Total: 1327377;
+18.09.2026 1:37:23, Size:300, Steps: 300
+PlantSpawner: 138815; MoveProcessor: 477636; BreedProcessor: 18495; CleanupProcessor: 32900; AgingProcessor: 620626; Total: 1385512;
+18.09.2026 1:38:14, Size:300, Steps: 300
+PlantSpawner: 101639; MoveProcessor: 345303; BreedProcessor: 18360; CleanupProcessor: 21404; AgingProcessor: 601793; Total: 1226722;
+18.09.2026 1:38:16, Size:300, Steps: 300
+PlantSpawner: 115030; MoveProcessor: 355927; BreedProcessor: 21216; CleanupProcessor: 22846; AgingProcessor: 564544; Total: 1166459;
+18.09.2026 1:38:19, Size:300, Steps: 300
+PlantSpawner: 129961; MoveProcessor: 441301; BreedProcessor: 16638; CleanupProcessor: 28313; AgingProcessor: 561389; Total: 1265565;
+18.09.2026 1:38:24, Size:300, Steps: 300
+PlantSpawner: 110464; MoveProcessor: 385383; BreedProcessor: 15984; CleanupProcessor: 25470; AgingProcessor: 564293; Total: 1184828;
+18.09.2026 1:38:27, Size:300, Steps: 300
+PlantSpawner: 128588; MoveProcessor: 405596; BreedProcessor: 17978; CleanupProcessor: 28930; AgingProcessor: 584015; Total: 1252593;
+18.09.2026 1:38:29, Size:300, Steps: 300
+PlantSpawner: 90218; MoveProcessor: 269951; BreedProcessor: 13801; CleanupProcessor: 18371; AgingProcessor: 558369; Total: 1040801;
+18.09.2026 1:38:31, Size:300, Steps: 300
+PlantSpawner: 94152; MoveProcessor: 359598; BreedProcessor: 16614; CleanupProcessor: 23263; AgingProcessor: 558988; Total: 1136000;
+18.09.2026 1:38:34, Size:300, Steps: 300
+PlantSpawner: 114976; MoveProcessor: 420096; BreedProcessor: 15415; CleanupProcessor: 25819; AgingProcessor: 571452; Total: 1243727;
+18.09.2026 1:38:36, Size:300, Steps: 300
+PlantSpawner: 100241; MoveProcessor: 303167; BreedProcessor: 15755; CleanupProcessor: 21829; AgingProcessor: 555954; Total: 1097995;
+18.09.2026 1:38:39, Size:300, Steps: 300
+PlantSpawner: 105796; MoveProcessor: 389423; BreedProcessor: 16952; CleanupProcessor: 25343; AgingProcessor: 550685; Total: 1170156;
+18.09.2026 1:40:14, Size:300, Steps: 300
+PlantSpawner: 155068; MoveProcessor: 475975; BreedProcessor: 23588; CleanupProcessor: 32776; AgingProcessor: 679438; Total: 1520603;
+18.09.2026 1:40:17, Size:300, Steps: 300
+PlantSpawner: 121003; MoveProcessor: 379518; BreedProcessor: 20290; CleanupProcessor: 24869; AgingProcessor: 597945; Total: 1231140;
+18.09.2026 1:40:20, Size:300, Steps: 300
+PlantSpawner: 102685; MoveProcessor: 357987; BreedProcessor: 15037; CleanupProcessor: 21817; AgingProcessor: 569152; Total: 1150769;
+18.09.2026 1:40:32, Size:300, Steps: 300
+PlantSpawner: 138759; MoveProcessor: 426093; BreedProcessor: 14872; CleanupProcessor: 26209; AgingProcessor: 572136; Total: 1256213;
+18.09.2026 1:40:35, Size:300, Steps: 300
+PlantSpawner: 123978; MoveProcessor: 446088; BreedProcessor: 17596; CleanupProcessor: 30190; AgingProcessor: 597290; Total: 1302511;
+18.09.2026 1:40:40, Size:300, Steps: 300
+PlantSpawner: 95236; MoveProcessor: 318580; BreedProcessor: 14392; CleanupProcessor: 19785; AgingProcessor: 534157; Total: 1060571;
+18.09.2026 1:40:42, Size:300, Steps: 300
+PlantSpawner: 71212; MoveProcessor: 225163; BreedProcessor: 10649; CleanupProcessor: 12323; AgingProcessor: 527731; Total: 925604;
+18.09.2026 1:40:45, Size:300, Steps: 300
+PlantSpawner: 140237; MoveProcessor: 458038; BreedProcessor: 17144; CleanupProcessor: 30925; AgingProcessor: 602356; Total: 1350740;
+18.09.2026 1:40:50, Size:300, Steps: 300
+PlantSpawner: 99192; MoveProcessor: 368026; BreedProcessor: 21430; CleanupProcessor: 21922; AgingProcessor: 547578; Total: 1145378;
+18.09.2026 1:40:53, Size:300, Steps: 300
+PlantSpawner: 133267; MoveProcessor: 409576; BreedProcessor: 18147; CleanupProcessor: 28795; AgingProcessor: 589419; Total: 1283237;
+18.09.2026 1:56:41, Size:300, Steps: 300
+PlantSpawner: 133586; MoveProcessor: 402821; BreedProcessor: 18289; CleanupProcessor: 77995; AgingProcessor: 53410; Total: 830483;
+18.09.2026 1:56:44, Size:300, Steps: 300
+PlantSpawner: 132236; MoveProcessor: 390556; BreedProcessor: 17146; CleanupProcessor: 83793; AgingProcessor: 51763; Total: 779927;
+18.09.2026 1:56:46, Size:300, Steps: 300
+PlantSpawner: 108157; MoveProcessor: 341058; BreedProcessor: 14662; CleanupProcessor: 64431; AgingProcessor: 47047; Total: 664398;
+18.09.2026 1:56:49, Size:300, Steps: 300
+PlantSpawner: 119406; MoveProcessor: 389657; BreedProcessor: 17822; CleanupProcessor: 72770; AgingProcessor: 52117; Total: 783756;
+18.09.2026 1:56:52, Size:300, Steps: 300
+PlantSpawner: 169025; MoveProcessor: 482015; BreedProcessor: 16194; CleanupProcessor: 94619; AgingProcessor: 59955; Total: 910905;
+18.09.2026 1:56:54, Size:300, Steps: 300
+PlantSpawner: 141476; MoveProcessor: 441498; BreedProcessor: 14247; CleanupProcessor: 84653; AgingProcessor: 53137; Total: 868389;
+18.09.2026 1:57:57, Size:1000, Steps: 1000
+PlantSpawner: 9716525; MoveProcessor: 24770031; BreedProcessor: 939171; CleanupProcessor: 6067033; AgingProcessor: 3448290; Total: 47221302;
+18.09.2026 2:00:27, Size:1000, Steps: 1000
+PlantSpawner: 12574438; MoveProcessor: 42700179; BreedProcessor: 734521; CleanupProcessor: 7205898; AgingProcessor: 2875438; Total: 68434056;
+18.09.2026 2:01:59, Size:500, Steps: 1000
+PlantSpawner: 2600453; MoveProcessor: 8947673; BreedProcessor: 116517; CleanupProcessor: 1349796; AgingProcessor: 553428; Total: 14004432;

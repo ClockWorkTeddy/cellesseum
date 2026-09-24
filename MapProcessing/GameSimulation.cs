@@ -11,6 +11,12 @@ namespace MapProcessing
         public static long plantsElapsed = 0;
         public static long grazersElapsed = 0;
         public static long totalElapsed = 0;
+
+        public static long locationElapsed = 0;
+        public static long clearElapsed = 0;
+        public static long grazingElapsed = 0;
+        public static long fillElapsed = 0;
+        public static Dictionary<string, long> moveElapsedValues = new Dictionary<string, long>();
         protected readonly BreedProcessor breedProcessor;
         protected readonly InitialPopulationProcessor initialPopulationProcessor = new();
         protected readonly PlantSpawnerProcessor plantSpawner = new();
@@ -36,6 +42,12 @@ namespace MapProcessing
             plantsElapsed = 0;
             grazersElapsed = 0;
             GameSimulation.totalElapsed = 0;
+            locationElapsed = 0;
+            grazingElapsed = 0;
+            moveElapsedValues["getLocation"] = 0;
+            moveElapsedValues["getPosNearParent"] = 0;
+            moveElapsedValues["getRandomPosition"] = 0;
+            moveElapsedValues["grazing"] = 0;
             const int spawnThreshold = 1;
             var time = Stopwatch.GetTimestamp();
             for (int i = 0; i < term && (i <= spawnThreshold || map.HasGrazers()); i++)
@@ -67,6 +79,11 @@ namespace MapProcessing
             fileInfo = new FileInfo(filename);
             File.AppendAllText(fileInfo.FullName, head + "\n" + body);
 
+            head = $"\n{DateTime.Now}, Size:{map.Height}";
+            body = moveElapsedValues.Aggregate("", (acc, kvp) => acc + $"{kvp.Key}: {(long)(kvp.Value * 1_000_000.0 / Stopwatch.Frequency)}; ");
+            filename = $"elapsedMoveProcessor.txt";
+            fileInfo = new FileInfo(filename);
+            File.AppendAllText(fileInfo.FullName, head + "\n" + body);
         }
 
         /// <summary>

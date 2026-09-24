@@ -83,11 +83,13 @@ namespace MapProcessing
         /// </summary>
         public IReadOnlyDictionary<Guid, Grazer> GetGrazers() => new ReadOnlyDictionary<Guid, Grazer>(grazerHash);
 
+        internal Dictionary<Guid, Grazer>.ValueCollection GetGrazerValues() => grazerHash.Values;
+
         /// <summary>
         /// Get the cell type (Empty, Plant, or Grazer) at the given index.
         /// </summary>
         public CellType GetCellType(int index) => (CellType)_types[index];
-
+        public byte GetCellTypeByte(int index) => _types[index];
         /// <summary>
         /// Set the cell type at the given index.
         /// </summary>

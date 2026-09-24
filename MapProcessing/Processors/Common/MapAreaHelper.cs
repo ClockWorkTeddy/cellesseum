@@ -47,17 +47,14 @@ namespace MapProcessing
 
         public static bool IsAreaFreeFor(Map map, int x, int y, int size, CellType cellType)
         {
-            if (x < 0 || y < 0 || x + size > map.Width || y + size > map.Height)
-            {
-                return false;
-            }
+            var width = map.Width;
 
             for (int offsetY = 0; offsetY < size; offsetY++)
             {
+                var rowBase = (y + offsetY) * width + x;
                 for (int offsetX = 0; offsetX < size; offsetX++)
                 {
-                    var index = (y + offsetY) * map.Width + x + offsetX;
-                    if (!IsCellFreeFor(map, index, cellType))
+                    if ((int)map.GetCellType(rowBase + offsetX) >= (int)cellType)
                     {
                         return false;
                     }

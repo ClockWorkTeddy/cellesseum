@@ -87,3 +87,9 @@ obj/
 /Celleseum.Web/obj/Debug/net10.0/staticwebassets.removed.txt
 /Celleseum.Tests/bin/Debug/net10.0/.msCoverageSourceRootsMapping_Celleseum.Tests
 /Celleseum.Tests/bin/Debug/net10.0/CoverletSourceRootsMapping_Celleseum.Tests
+/Celleseum.ApiService/elapsed.txt
+/Celleseum.ApiService/elapsedAging.txt
+/Celleseum.ApiService/elapsed_20260917_213713.txt
+/Celleseum.ApiService/elapsed_20260917_213829.txt
+/Celleseum.ApiService/output.txt
+/Celleseum.ApiService/elapsedMoveProcessor.txt

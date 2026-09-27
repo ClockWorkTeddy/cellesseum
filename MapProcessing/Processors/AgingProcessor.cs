@@ -10,26 +10,16 @@ namespace MapProcessing
     public class AgingProcessor : IProcessor
     {
         // Threshold for when parallel processing becomes beneficial (based on cell count)
-        private long plantsElapsed;
-        private long grazersElapsed;
-        
-
         public void Execute(Map map)
         {
             var grazers = map.GetGrazers();
             var deadCreatures = map.GetDeadCreatures();
-            var timeTotal = Stopwatch.GetTimestamp();
-            var time = Stopwatch.GetTimestamp();
             ProcessPlantEvents(map, deadCreatures);
-            GameSimulation.plantsElapsed += (Stopwatch.GetTimestamp() - time);
 
-            time = Stopwatch.GetTimestamp();
             foreach (var grazer in grazers.Values)
             {
                 OldCreatureWithoutSaturation(map, grazer, deadCreatures);
             }
-            GameSimulation.grazersElapsed += (Stopwatch.GetTimestamp() - time);
-            GameSimulation.totalElapsed += Stopwatch.GetTimestamp() - timeTotal;
         }
 
         private static void ProcessPlantEvents(Map map, List<Creature> deadCreatures)

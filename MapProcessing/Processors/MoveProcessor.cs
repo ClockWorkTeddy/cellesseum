@@ -10,6 +10,7 @@ namespace MapProcessing
     public class MoveProcessor : IProcessor
     {
         protected readonly bool smartGrazer;
+        private byte[] types;
         public MoveProcessor(bool smartGrazer = false)
         {
             this.smartGrazer = smartGrazer;
@@ -17,6 +18,7 @@ namespace MapProcessing
 
         public void Execute(Map map)
         {
+            types = map.GetCellTypes();
             foreach (var grazer in map.GetGrazerValues())
             {
                 grazer.Starve();
@@ -26,11 +28,9 @@ namespace MapProcessing
 
         private void MoveCreature(Map map, Grazer grazer)
         {
-            var start = Stopwatch.GetTimestamp();
             var oldLocation = grazer.Location;
+            var start = Stopwatch.GetTimestamp();
             var newLocation = GetNewPositionNearParent(map, grazer);
-            GameSimulation.moveElapsedValues["getLocation"] += Stopwatch.GetTimestamp() - start;
-            grazer.PreviousLocation = oldLocation;
             
             if (newLocation == oldLocation)
             {
@@ -42,54 +42,68 @@ namespace MapProcessing
 
             // Update location and fill new area
             grazer.Location = newLocation;
-            start = Stopwatch.GetTimestamp();
             Grazing(map, grazer);
-            GameSimulation.moveElapsedValues["grazing"] += Stopwatch.GetTimestamp() - start;
 
             MapAreaHelper.FillArea(map, grazer);
         }
 
         private void Grazing(Map map, Grazer grazer)
         {
-            var size = grazer.Size;
+            var start = Stopwatch.GetTimestamp();
+
+            var eatenCreatures = map.GetEatenCreatures();
             var X = grazer.Location.X;
             var Y = grazer.Location.Y;
-            byte plantType = 1;
-
-            for (int y = 0; y < size; y++)
+            var plants = map.PlantHash;
+            var epoche = map.Epoche;
+            var baseIndex = Y * map.Width;
+            var cellIndex00 = baseIndex + X;
+            if (plants.TryGetValue(cellIndex00, out var eatenPlant))
             {
-                var rowBase = (Y + y) * map.Width + X;
-                for (int x = 0; x < size; x++)
-                {
-                    var cellIndex = rowBase + x;
-                    if (map.GetCellTypeByte(cellIndex) == plantType)
-                    {
-                        var eatenPlant = map.GetPlantAt(cellIndex);
-                        if (eatenPlant != null)
-                        {
-                            map.GetEatenCreatures().Add(eatenPlant);
-                            grazer.Eat(eatenPlant.GetNutritionValueAtEpoch(map.Epoche));
-                        }
-                    }
-                }
+                eatenCreatures.Add(eatenPlant);
+                grazer.Eat(eatenPlant.GetNutritionValueAtEpoch(epoche));
             }
-        }
 
+            var cellIdex01 = cellIndex00 + 1;
+            if (plants.TryGetValue(cellIdex01, out eatenPlant))
+            {
+                eatenCreatures.Add(eatenPlant);
+                grazer.Eat(eatenPlant.GetNutritionValueAtEpoch(epoche));
+            }
+
+            var cellIndex10 = cellIndex00 + map.Width;
+            if (plants.TryGetValue(cellIndex10, out eatenPlant))
+            {
+                eatenCreatures.Add(eatenPlant);
+                grazer.Eat(eatenPlant.GetNutritionValueAtEpoch(epoche));
+            }
+
+            var cellIndex11 = cellIndex10 + 1;
+            if (plants.TryGetValue(cellIndex11, out eatenPlant))
+            {
+                eatenCreatures.Add(eatenPlant);
+                grazer.Eat(eatenPlant.GetNutritionValueAtEpoch(epoche));
+            }
+            GameSimulation.moveElapsedValues["grazing"] += Stopwatch.GetTimestamp() - start;
+            GameSimulation.hitCounter["grazing"]++;
+        }
 
         private Point GetNewPositionNearParent(Map map, Creature creature)
         {
             var start = Stopwatch.GetTimestamp();
 
             var mask = GetValidNeighborPositions(map, creature);
-            GameSimulation.moveElapsedValues["getPosNearParent"] += Stopwatch.GetTimestamp() - start;
             if (mask == 0)
             {
                 return creature.Location;
             }
 
-            return smartGrazer
+            var point = smartGrazer
                 ? GetBestPlantSeekingPosition(map, creature, mask)
                 : GetRandomPosition(map, creature, mask);
+            
+            return point;
+
         }
 
         protected virtual bool ShouldUseSmartMovement(Creature creature)
@@ -99,43 +113,70 @@ namespace MapProcessing
 
         private static byte GetValidNeighborPositions(Map map, Creature creature)
         {
-            var maxX = map.Width - creature.Size;
+            var types = map.GetCellTypes();
+            var width = map.Width;
+            var maxX = width - creature.Size;
             var maxY = map.Height - creature.Size;
             var location = creature.Location;
-            var previousLocation = creature.PreviousLocation;
             var speed = creature.Speed;
-            var directionIndex = 0;
+
+            var left = location.X - speed;
+            var centerX = location.X;
+            var right = location.X + speed;
+            var top = location.Y - speed;
+            var centerY = location.Y;
+            var bottom = location.Y + speed;
+
+            var leftValid = left >= 0;
+            var rightValid = right <= maxX;
+
+            var topValid = top >= 0;
+            var bottomValid = bottom <= maxY;
+
+            var topRow = top * width;
+            var centerRow = centerY * width;
+            var bottomRow = bottom * width;
             byte mask = 0;
-            for (int directionY = -1; directionY <= 1; directionY++)
+
+            if (leftValid && topValid
+                && types[topRow + left] != 2)
             {
-                for (int directionX = -1; directionX <= 1; directionX++)
-                {
-                    if (directionX == 0 && directionY == 0)
-                    {
-                        continue;
-                    }
-
-                    var currentDirectionIndex = directionIndex++;
-                    var newX = location.X + directionX * speed;
-                    var newY = location.Y + directionY * speed;
-
-                    if ((uint)newX > (uint)maxX || (uint)newY > (uint)maxY)
-                    {
-                        continue;
-                    }
-
-                    if (newX == previousLocation.X && newY == previousLocation.Y)
-                    {
-                        continue;
-                    }
-
-                    if (map.GetCellTypeByte(newY * map.Width + newX) == 2) // CellType.Grazer
-                    {
-                        continue;
-                    }
-
-                    mask |= (byte)(1 << currentDirectionIndex);
-                }
+                mask |= 1;
+            }
+            if (topValid 
+                && types[topRow + centerX] != 2)
+            {
+                mask |= 2;
+            }
+            if (rightValid && topValid 
+                && types[topRow + right] != 2)
+            {
+                mask |= 4;
+            }
+            if (leftValid 
+                && types[centerRow + left] != 2)
+            {
+                mask |= 8;
+            }
+            if (rightValid 
+                && types[centerRow + right] != 2)
+            {
+                mask |= 16;
+            }
+            if (leftValid && bottomValid 
+                && types[bottomRow + left] != 2)
+            {
+                mask |= 32;
+            }
+            if (bottomValid 
+                && types[bottomRow + centerX] != 2)
+            {
+                mask |= 64;
+            }
+            if (rightValid && bottomValid 
+                && types[bottomRow + right] != 2)
+            {
+                mask |= 128;
             }
 
             return mask;
@@ -165,7 +206,6 @@ namespace MapProcessing
                 creature.Location.X + directionX * creature.Speed,
                 creature.Location.Y + directionY * creature.Speed);
 
-            GameSimulation.moveElapsedValues["getRandomPosition"] += Stopwatch.GetTimestamp() - start;
             return candidate;
         }
 

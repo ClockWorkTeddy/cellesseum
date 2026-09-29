@@ -12,7 +12,7 @@ namespace MapProcessing
         public int Height { get; init; }
         private readonly List<Creature> deadCreatures = new List<Creature>();
         private readonly List<Creature> eatenCreatures = new List<Creature>();
-        private readonly Dictionary<int, Plant> plantHash = new Dictionary<int, Plant>();
+        private readonly Plant?[] plants = Array.Empty<Plant?>();
         private readonly Dictionary<int, HashSet<Plant>> plantBirthCohorts = new Dictionary<int, HashSet<Plant>>();
         private readonly Dictionary<Guid, Grazer> grazerHash = new Dictionary<Guid, Grazer>();
         private readonly Random _random = new Random();
@@ -29,6 +29,7 @@ namespace MapProcessing
         {
             Width = width;
             Height = height;
+            plants = new Plant[width * height];
             var cellCount = width * height;
             _types = new byte[cellCount];
             _saturations = new byte[cellCount];
@@ -76,7 +77,7 @@ namespace MapProcessing
         /// <summary>
         /// Get all plants currently on the map.
         /// </summary>
-        public IReadOnlyDictionary<int, Plant> GetPlants() => new ReadOnlyDictionary<int, Plant>(plantHash);
+        public IReadOnlyList<Plant> GetPlants() => new ReadOnlyCollection<Plant>(plants);
 
         /// <summary>
         /// Get all grazers currently on the map.
@@ -84,7 +85,6 @@ namespace MapProcessing
         public IReadOnlyDictionary<Guid, Grazer> GetGrazers() => new ReadOnlyDictionary<Guid, Grazer>(grazerHash);
 
         internal Dictionary<Guid, Grazer>.ValueCollection GetGrazerValues() => grazerHash.Values;
-        internal Dictionary<int, Plant> PlantHash => plantHash;
 
         /// <summary>
         /// Get the cell type (Empty, Plant, or Grazer) at the given index.
@@ -164,7 +164,7 @@ namespace MapProcessing
         public void AddPlant(int index, Plant plant)
         {
             plant.BirthEpoch = Epoche;
-            plantHash[index] = plant;
+            plants[index] = plant;
 
             if (!plantBirthCohorts.TryGetValue(Epoche, out var cohort))
             {
@@ -182,10 +182,13 @@ namespace MapProcessing
         /// </summary>
         public void RemovePlant(int index)
         {
-            if (!plantHash.Remove(index, out var plant))
+            if (plants[index] == null)
             {
                 return;
             }
+
+            var plant = plants[index];
+            plants[index] = null;
 
             if (plantBirthCohorts.TryGetValue(plant.BirthEpoch, out var cohort))
             {
@@ -207,7 +210,7 @@ namespace MapProcessing
         /// </summary>
         public Plant? GetPlantAt(int index)
         {
-            return plantHash.TryGetValue(index, out var plant) ? plant : null;
+            return plants[index];
         }
 
         /// <summary>
@@ -272,7 +275,7 @@ namespace MapProcessing
             copyTask.Wait();
             return new AreaData
             {
-                PlantCount = plantHash.Count,
+                PlantCount = plants.Count(p => p != null),
                 GrazerCount = grazerHash.Count,
                 NormalizedScore = (int)(_score / (Width * Height * 0.0265)),
                 OverallPlantsCount = _overallPlantsCount,

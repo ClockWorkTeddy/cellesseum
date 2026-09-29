@@ -16,7 +16,7 @@ namespace MapProcessing
             // Avoid Math.Pow for small integer constants
             var grazerSize = Grazer.DefaultSize * Grazer.DefaultSize;
             var plantSize = Plant.DefaultSize * Plant.DefaultSize;
-            var fertility = (int)(amplifier * (map.Width * map.Height - grazers.Count * grazerSize - plants.Count * plantSize));
+            var fertility = (int)(amplifier * (map.Width * map.Height - grazers.Count * grazerSize - plants.Where(p => p != null).Count() * plantSize));
 
             for (int i = 0; i < fertility; i++)
             {

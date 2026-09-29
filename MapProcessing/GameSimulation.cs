@@ -48,7 +48,7 @@ namespace MapProcessing
                 map.IncrementEpoch();
             }
             
-            var body =$"\nEatenCreaturesFieldDirectUse; {DateTime.Now}; {map.Height * term}; {moveElapsedValues.Aggregate("", (acc, kvp) => acc + $"{(long)(kvp.Value * 1_000_000_000.0 / Stopwatch.Frequency / GameSimulation.hitCounter[kvp.Key])}; ")}";
+            var body =$"\nPlantsArray; {DateTime.Now}; {map.Height * term}; {moveElapsedValues.Aggregate("", (acc, kvp) => acc + $"{(long)(kvp.Value * 1_000_000_000.0 / Stopwatch.Frequency / GameSimulation.hitCounter[kvp.Key])}; ")}";
             var filename = $"elapsedMoveProcessor.txt";
             var fileInfo = new FileInfo(filename);
             File.AppendAllText(fileInfo.FullName, body);

@@ -55,36 +55,37 @@ namespace MapProcessing
 
             var X = grazer.Location.X;
             var Y = grazer.Location.Y;
-            var plants = map.PlantHash;
+            var plants = map.GetPlants();
             var epoche = map.Epoche;
             var baseIndex = Y * map.Width;
             var cellIndex00 = baseIndex + X;
 
-            if (plants.TryGetValue(cellIndex00, out var eatenPlant))
+            if (plants[cellIndex00] != null)
+
             {
-                eatenCreatures.Add(eatenPlant);
-                grazer.Eat(eatenPlant.GetNutritionValueAtEpoch(epoche));
+                eatenCreatures.Add(plants[cellIndex00]!);
+                grazer.Eat(plants[cellIndex00]!.GetNutritionValueAtEpoch(epoche));
             }
 
             var cellIdex01 = cellIndex00 + 1;
-            if (plants.TryGetValue(cellIdex01, out eatenPlant))
+            if (plants[cellIdex01] != null)
             {
-                eatenCreatures.Add(eatenPlant);
-                grazer.Eat(eatenPlant.GetNutritionValueAtEpoch(epoche));
+                eatenCreatures.Add(plants[cellIdex01]!);
+                grazer.Eat(plants[cellIdex01]!.GetNutritionValueAtEpoch(epoche));
             }
 
             var cellIndex10 = cellIndex00 + map.Width;
-            if (plants.TryGetValue(cellIndex10, out eatenPlant))
+            if (plants[cellIndex10] != null)
             {
-                eatenCreatures.Add(eatenPlant);
-                grazer.Eat(eatenPlant.GetNutritionValueAtEpoch(epoche));
+                eatenCreatures.Add(plants[cellIndex10]!);
+                grazer.Eat(plants[cellIndex10]!.GetNutritionValueAtEpoch(epoche));
             }
 
             var cellIndex11 = cellIndex10 + 1;
-            if (plants.TryGetValue(cellIndex11, out eatenPlant))
+            if (plants[cellIndex11] != null)
             {
-                eatenCreatures.Add(eatenPlant);
-                grazer.Eat(eatenPlant.GetNutritionValueAtEpoch(epoche));
+                eatenCreatures.Add(plants[cellIndex11]!);
+                grazer.Eat(plants[cellIndex11]!.GetNutritionValueAtEpoch(epoche));
             }
             GameSimulation.moveElapsedValues["grazing"] += Stopwatch.GetTimestamp() - start;
             GameSimulation.hitCounter["grazing"]++;

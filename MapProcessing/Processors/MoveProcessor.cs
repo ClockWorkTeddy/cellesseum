@@ -10,6 +10,8 @@ namespace MapProcessing
     public class MoveProcessor : IProcessor
     {
         protected readonly bool smartGrazer;
+        private List<Creature> eatenCreatures;
+
         private byte[] types;
         public MoveProcessor(bool smartGrazer = false)
         {
@@ -19,6 +21,7 @@ namespace MapProcessing
         public void Execute(Map map)
         {
             types = map.GetCellTypes();
+            this.eatenCreatures = map.GetEatenCreatures();
             foreach (var grazer in map.GetGrazerValues())
             {
                 grazer.Starve();
@@ -29,7 +32,6 @@ namespace MapProcessing
         private void MoveCreature(Map map, Grazer grazer)
         {
             var oldLocation = grazer.Location;
-            var start = Stopwatch.GetTimestamp();
             var newLocation = GetNewPositionNearParent(map, grazer);
             
             if (newLocation == oldLocation)
@@ -51,13 +53,13 @@ namespace MapProcessing
         {
             var start = Stopwatch.GetTimestamp();
 
-            var eatenCreatures = map.GetEatenCreatures();
             var X = grazer.Location.X;
             var Y = grazer.Location.Y;
             var plants = map.PlantHash;
             var epoche = map.Epoche;
             var baseIndex = Y * map.Width;
             var cellIndex00 = baseIndex + X;
+
             if (plants.TryGetValue(cellIndex00, out var eatenPlant))
             {
                 eatenCreatures.Add(eatenPlant);
@@ -102,6 +104,8 @@ namespace MapProcessing
                 ? GetBestPlantSeekingPosition(map, creature, mask)
                 : GetRandomPosition(map, creature, mask);
             
+            GameSimulation.moveElapsedValues["moving"] += Stopwatch.GetTimestamp() - start;
+            GameSimulation.hitCounter["moving"]++;
             return point;
 
         }
@@ -184,7 +188,6 @@ namespace MapProcessing
 
         private static Point GetRandomPosition(Map map, Creature creature, byte validDirections)
         {
-            var start = Stopwatch.GetTimestamp();
             var random = map.GetRandom();
             var rank = random.Next(BitOperations.PopCount((uint)validDirections));
             var remaining = (uint)validDirections;

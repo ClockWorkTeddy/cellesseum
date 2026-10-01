@@ -43,6 +43,8 @@ namespace MapProcessing
             }
         }
 
+        internal int PlantsCount { get; private set; }
+
         public int Epoche { get; private set; } = 0;
 
         public bool HasGrazers() => grazerHash.Count > 0;
@@ -165,6 +167,7 @@ namespace MapProcessing
         {
             plant.BirthEpoch = Epoche;
             plants[index] = plant;
+            PlantsCount++;
 
             if (!plantBirthCohorts.TryGetValue(Epoche, out var cohort))
             {
@@ -198,6 +201,8 @@ namespace MapProcessing
                     plantBirthCohorts.Remove(plant.BirthEpoch);
                 }
             }
+
+            PlantsCount--;
         }
 
         internal bool TryGetPlantsBornAt(int birthEpoch, out HashSet<Plant> plants) =>
@@ -275,7 +280,7 @@ namespace MapProcessing
             copyTask.Wait();
             return new AreaData
             {
-                PlantCount = plants.Count(p => p != null),
+                PlantCount = PlantsCount,
                 GrazerCount = grazerHash.Count,
                 NormalizedScore = (int)(_score / (Width * Height * 0.0265)),
                 OverallPlantsCount = _overallPlantsCount,

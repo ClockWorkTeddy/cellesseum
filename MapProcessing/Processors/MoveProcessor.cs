@@ -55,40 +55,32 @@ namespace MapProcessing
 
             var X = grazer.Location.X;
             var Y = grazer.Location.Y;
-            var plants = map.GetPlants();
-            var epoche = map.Epoche;
             var baseIndex = Y * map.Width;
+
             var cellIndex00 = baseIndex + X;
-
-            if (plants[cellIndex00] != null)
-
-            {
-                eatenCreatures.Add(plants[cellIndex00]!);
-                grazer.Eat(plants[cellIndex00]!.GetNutritionValueAtEpoch(epoche));
-            }
+            EatPlant(map, grazer, cellIndex00);
 
             var cellIdex01 = cellIndex00 + 1;
-            if (plants[cellIdex01] != null)
-            {
-                eatenCreatures.Add(plants[cellIdex01]!);
-                grazer.Eat(plants[cellIdex01]!.GetNutritionValueAtEpoch(epoche));
-            }
+            EatPlant(map, grazer, cellIdex01);
 
             var cellIndex10 = cellIndex00 + map.Width;
-            if (plants[cellIndex10] != null)
-            {
-                eatenCreatures.Add(plants[cellIndex10]!);
-                grazer.Eat(plants[cellIndex10]!.GetNutritionValueAtEpoch(epoche));
-            }
+            EatPlant(map, grazer, cellIndex10);
 
             var cellIndex11 = cellIndex10 + 1;
-            if (plants[cellIndex11] != null)
-            {
-                eatenCreatures.Add(plants[cellIndex11]!);
-                grazer.Eat(plants[cellIndex11]!.GetNutritionValueAtEpoch(epoche));
-            }
+            EatPlant(map, grazer, cellIndex11);
+
             GameSimulation.moveElapsedValues["grazing"] += Stopwatch.GetTimestamp() - start;
             GameSimulation.hitCounter["grazing"]++;
+        }
+
+        private void EatPlant(Map map, Grazer grazer, int cellIndex)
+        {
+            var plant = map.GetPlantAt(cellIndex);
+            if (plant != null)
+            {
+                eatenCreatures.Add(plant);
+                grazer.Eat(plant.GetNutritionValueAtEpoch(map.Epoche));
+            }
         }
 
         private Point GetNewPositionNearParent(Map map, Creature creature)

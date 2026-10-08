@@ -255,12 +255,7 @@ namespace MapProcessing
         private AreaData SnapShotAreaInternal(bool includeGrazerCountsBySaturation, int grazerSaturationLevelCount)
         {
             var cellCount = _types.Length;
-            var types = new byte[cellCount];
-            var saturations = new byte[cellCount];
             int[]? grazerCountsBySaturation = null;
-
-            Array.Copy(_types, types, cellCount);
-            Array.Copy(_saturations, saturations, cellCount);
 
             if (includeGrazerCountsBySaturation)
             {
@@ -281,8 +276,8 @@ namespace MapProcessing
                 OverallPlantsCount = _overallPlantsCount,
                 OverallGrazersCount = _overallGrazersCount,
                 GrazerCountsBySaturation = grazerCountsBySaturation,
-                Types = types,
-                Saturations = saturations
+                Types = _types,
+                Saturations = _saturations
             };
         }
     }

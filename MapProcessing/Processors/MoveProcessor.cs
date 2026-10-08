@@ -51,39 +51,45 @@ namespace MapProcessing
 
         private void Grazing(Map map, Grazer grazer)
         {
-            var start = Stopwatch.GetTimestamp();
-
             var X = grazer.Location.X;
             var Y = grazer.Location.Y;
             var baseIndex = Y * map.Width;
 
             var cellIndex00 = baseIndex + X;
-            EatPlant(map, grazer, cellIndex00);
-
-            var cellIdex01 = cellIndex00 + 1;
-            EatPlant(map, grazer, cellIdex01);
-
-            var cellIndex10 = cellIndex00 + map.Width;
-            EatPlant(map, grazer, cellIndex10);
-
-            var cellIndex11 = cellIndex10 + 1;
-            EatPlant(map, grazer, cellIndex11);
-        }
-
-        private void EatPlant(Map map, Grazer grazer, int cellIndex)
-        {
-            var plant = map.GetPlantAt(cellIndex);
+            var plant = map.GetPlantAt(cellIndex00);
             if (plant != null)
             {
                 eatenCreatures.Add(plant);
                 grazer.Eat(plant.GetNutritionValueAtEpoch(map.Epoche));
             }
-        }
 
+            var cellIndex01 = cellIndex00 + 1;
+            var plant01 = map.GetPlantAt(cellIndex01);
+            if (plant01 != null)
+            {
+                eatenCreatures.Add(plant01);
+                grazer.Eat(plant01.GetNutritionValueAtEpoch(map.Epoche));
+            }
+
+            var cellIndex10 = cellIndex00 + map.Width;
+            var plant10 = map.GetPlantAt(cellIndex10);
+            if (plant10 != null)
+            {
+                eatenCreatures.Add(plant10);
+                grazer.Eat(plant10.GetNutritionValueAtEpoch(map.Epoche));
+            }
+
+            var cellIndex11 = cellIndex10 + 1;
+            var plant11 = map.GetPlantAt(cellIndex11);
+            if (plant11 != null)
+            {
+                eatenCreatures.Add(plant11);
+                grazer.Eat(plant11.GetNutritionValueAtEpoch(map.Epoche));
+            }
+        }
+    
         private Point GetNewPositionNearParent(Map map, Creature creature)
         {
-            var start = Stopwatch.GetTimestamp();
-
             var mask = GetValidNeighborPositions(map, creature);
             if (mask == 0)
             {

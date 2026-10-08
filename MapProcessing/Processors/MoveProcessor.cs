@@ -68,9 +68,6 @@ namespace MapProcessing
 
             var cellIndex11 = cellIndex10 + 1;
             EatPlant(map, grazer, cellIndex11);
-
-            GameSimulation.moveElapsedValues["grazing"] += Stopwatch.GetTimestamp() - start;
-            GameSimulation.hitCounter["grazing"]++;
         }
 
         private void EatPlant(Map map, Grazer grazer, int cellIndex)
@@ -97,8 +94,6 @@ namespace MapProcessing
                 ? GetBestPlantSeekingPosition(map, creature, mask)
                 : GetRandomPosition(map, creature, mask);
             
-            GameSimulation.moveElapsedValues["moving"] += Stopwatch.GetTimestamp() - start;
-            GameSimulation.hitCounter["moving"]++;
             return point;
 
         }

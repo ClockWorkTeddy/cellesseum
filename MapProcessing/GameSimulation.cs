@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 
 namespace MapProcessing
 {
@@ -30,28 +31,50 @@ namespace MapProcessing
         /// </summary>
         public IEnumerable<AreaData> GenerateFrames(Map map, int term)
         {
-            moveElapsedValues["grazing"] = 0;
-            hitCounter["grazing"] = 0;
-            moveElapsedValues["moving"] = 0;
-            hitCounter["moving"] = 0;
+            moveElapsedValues["loop"] = 0;
+            moveElapsedValues["epoch"] = 0;
+            moveElapsedValues["plant"] = 0;
+            moveElapsedValues["move"] = 0;
+            moveElapsedValues["breed"] = 0;
+            moveElapsedValues["clean"] = 0;
+            moveElapsedValues["aging"] = 0;
+            moveElapsedValues["clean2"] = 0;
             const int spawnThreshold = 1;
             var time = Stopwatch.GetTimestamp();
             for (int i = 0; i < term && (i <= spawnThreshold || map.HasGrazers()); i++)
             {
+                var start = Stopwatch.GetTimestamp();
                 if (i == spawnThreshold)
                     initialPopulationProcessor.Execute(map);
-
+                var start2 = Stopwatch.GetTimestamp();
                 ExecuteEpoch(map);
+                GameSimulation.moveElapsedValues["epoch"] += Stopwatch.GetTimestamp() - start2;
 
                 yield return map.SnapShotArea(IncludeGrazerCountsBySaturation, GrazerSaturationLevelCount);
 
                 map.IncrementEpoch();
+                GameSimulation.moveElapsedValues["loop"] += Stopwatch.GetTimestamp() - start;
             }
             var totalElapsed = Stopwatch.GetTimestamp() - time;
-            var body = $"\nGetPlantAtMethodRelease; {DateTime.Now}; {map.Height * map.Width * term}; {(long)(totalElapsed * 1_000_000_000.0 / Stopwatch.Frequency)}; {moveElapsedValues.Aggregate("", (acc, kvp) => acc + $"{(long)(kvp.Value * 1_000_000_000.0 / Stopwatch.Frequency / GameSimulation.hitCounter[kvp.Key])}; ")}";
+            var header = $"title; date; units; total; {moveElapsedValues.Aggregate("", (acc, kvp) => acc + $"{kvp.Key}; ")}";
+            var body = $"\nBackToPlantsArray; {DateTime.Now.ToLocalTime()}; {map.Height * map.Width * term}; {(totalElapsed * 1_000_000_000.0 / Stopwatch.Frequency / 1_000_000.0).ToString("F2", CultureInfo.InvariantCulture)}; {moveElapsedValues.Aggregate("", (acc, kvp) => FormatElpsedTimeEntry(acc, kvp))}";
             var filename = $"elapsedMoveProcessor.csv";
             var fileInfo = new FileInfo(filename);
-            File.AppendAllText(fileInfo.FullName, body);
+            var directory = fileInfo.Directory;
+            if (directory != null && directory.Exists)
+            {
+                directory.Create();
+                if (fileInfo.Length == 0)
+                    File.AppendAllText(fileInfo.FullName, header + "\n");
+                File.AppendAllText(fileInfo.FullName, body);
+            }
+        }
+
+        private string FormatElpsedTimeEntry(string acc, KeyValuePair<string, long> kvp)
+        {
+            return kvp.Value > 0
+                ? acc + $"{(kvp.Value * 1_000_000_000.0 / Stopwatch.Frequency / 1_000_000.0).ToString("F2", CultureInfo.InvariantCulture)}; "
+                : acc;
         }
 
         /// <summary>
@@ -65,17 +88,29 @@ namespace MapProcessing
         /// </summary>
         private void ExecuteEpoch(Map map)
         {
+            var start = Stopwatch.GetTimestamp();
             plantSpawner.Execute(map);
+            GameSimulation.moveElapsedValues["plant"] += Stopwatch.GetTimestamp() - start;
 
+            start = Stopwatch.GetTimestamp();
             moveProcessor.Execute(map);
+            GameSimulation.moveElapsedValues["move"] += Stopwatch.GetTimestamp() - start;
 
+            start = Stopwatch.GetTimestamp();
             breedProcessor.Execute(map);
+            GameSimulation.moveElapsedValues["breed"] += Stopwatch.GetTimestamp() - start;
 
+            start = Stopwatch.GetTimestamp();
             cleanupProcessor.Execute(map);
+            GameSimulation.moveElapsedValues["clean"] += Stopwatch.GetTimestamp() - start;
 
+            start = Stopwatch.GetTimestamp();
             agingProcessor.Execute(map);
+            GameSimulation.moveElapsedValues["aging"] += Stopwatch.GetTimestamp() - start;
 
+            start = Stopwatch.GetTimestamp();
             cleanupProcessor.Execute(map);
+            GameSimulation.moveElapsedValues["clean2"] += Stopwatch.GetTimestamp() - start;
         }
     }
 }

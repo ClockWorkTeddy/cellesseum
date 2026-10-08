@@ -4,8 +4,9 @@ namespace MapProcessing
 {
     public class Grazer : Creature
     {
-        public Grazer(Point location, Guid guid, byte saturation, sbyte saturationDirection = 1) : base(location, CellType.Grazer, guid)
+        public Grazer(Point location, Guid guid, byte saturation, sbyte saturationDirection = 1) : base(location, CellType.Grazer)
         {
+            Guid = guid;
             Size = DefaultSize;
             LifeSpan = DefaultLifeSpan;
             Speed = DefaultSpeed;
@@ -17,8 +18,8 @@ namespace MapProcessing
             BreedingThreshold = (DefaultLifeSpan) * 2;
         }
 
+        public Guid Guid { get; }
         public sbyte SaturationDirection { get; set; } = 1;
-
         public static int DefaultCounsumptionRate => 2;
         public static int DefaultNutritionValue => 2;
         public static int DefaultSize => 2;

@@ -26,7 +26,7 @@ namespace MapProcessing
 
                 var x = freeCellIndex % map.Width;
                 var y = freeCellIndex / map.Width;
-                var plant = new Plant(new Point(x, y), Guid.NewGuid());
+                var plant = new Plant(new Point(x, y));
                 map.AddPlant(freeCellIndex, plant);
                 MapAreaHelper.FillArea(map, plant);
             }

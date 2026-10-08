@@ -57,7 +57,7 @@ namespace MapProcessing
             }
             var totalElapsed = Stopwatch.GetTimestamp() - time;
             var header = $"title; date; units; total; {moveElapsedValues.Aggregate("", (acc, kvp) => acc + $"{kvp.Key}; ")}";
-            var body = $"\nDirectPlantsCount; {DateTime.Now.ToLocalTime()}; {map.Height * map.Width * term}; {(totalElapsed * 1_000_000_000.0 / Stopwatch.Frequency / 1_000_000.0).ToString("F2", CultureInfo.InvariantCulture)}; {moveElapsedValues.Aggregate("", (acc, kvp) => FormatElpsedTimeEntry(acc, kvp))}";
+            var body = $"\nSyncCopy; {DateTime.Now.ToLocalTime()}; {map.Height * map.Width * term}; {(totalElapsed * 1_000_000_000.0 / Stopwatch.Frequency / 1_000_000.0).ToString("F2", CultureInfo.InvariantCulture)}; {moveElapsedValues.Aggregate("", (acc, kvp) => FormatElpsedTimeEntry(acc, kvp))}";
             var filename = $"elapsedMoveProcessor.csv";
             var fileInfo = new FileInfo(filename);
             var directory = fileInfo.Directory;

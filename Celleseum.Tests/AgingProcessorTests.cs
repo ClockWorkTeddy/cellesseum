@@ -71,7 +71,7 @@ public class AgingProcessorTests
     private static Plant AddPlant(Map map, Point location)
     {
         var index = location.Y * map.Width + location.X;
-        var plant = new Plant(location, Guid.NewGuid());
+        var plant = new Plant(location);
         map.AddPlant(index, plant);
         map.SetCellType(index, CellType.Plant);
         map.SetSaturation(index, (byte)plant.NutritionValue);

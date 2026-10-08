@@ -47,7 +47,7 @@ namespace MapProcessing
 
         public int Epoche { get; private set; } = 0;
 
-        public bool HasGrazers() => grazerHash.Count > 0;
+        public bool HasGrazers() => grazerHash.Any();
 
         /// <summary>
         /// Get the Random instance used for all randomization in the simulation.
@@ -171,7 +171,7 @@ namespace MapProcessing
 
             if (!plantBirthCohorts.TryGetValue(Epoche, out var cohort))
             {
-                cohort = new HashSet<Plant>();
+                cohort = new HashSet<Plant>(this.Height);
                 plantBirthCohorts.Add(Epoche, cohort);
             }
 
@@ -259,12 +259,8 @@ namespace MapProcessing
             var saturations = new byte[cellCount];
             int[]? grazerCountsBySaturation = null;
 
-            // Copy both arrays in parallel while (optionally) counting grazer saturations.
-            var copyTask = Task.Run(() =>
-            {
-                Array.Copy(_types, types, cellCount);
-                Array.Copy(_saturations, saturations, cellCount);
-            });
+            Array.Copy(_types, types, cellCount);
+            Array.Copy(_saturations, saturations, cellCount);
 
             if (includeGrazerCountsBySaturation)
             {
@@ -277,7 +273,6 @@ namespace MapProcessing
                 grazerCountsBySaturation = counts;
             }
 
-            copyTask.Wait();
             return new AreaData
             {
                 PlantCount = PlantsCount,

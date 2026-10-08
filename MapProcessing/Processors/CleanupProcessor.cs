@@ -16,9 +16,9 @@ namespace MapProcessing
                 {
                     map.RemovePlant(plant.Location.Y * map.Width + plant.Location.X);
                 }
-                else if (dc is Grazer)
+                else if (dc is Grazer grazer)
                 {
-                    map.RemoveGrazer(dc.Id);
+                    map.RemoveGrazer(grazer.Guid);
                 }
                 MapAreaHelper.ClearArea(map, dc);
             }

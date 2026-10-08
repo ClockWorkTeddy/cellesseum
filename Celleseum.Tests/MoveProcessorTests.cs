@@ -62,14 +62,14 @@ public class MoveProcessorTests
     private static Grazer AddGrazer(Map map, Point location)
     {
         var grazer = new Grazer(location, Guid.NewGuid(), saturation: 0);
-        map.AddGrazer(grazer.Id, grazer);
+        map.AddGrazer(grazer.Guid, grazer);
         FillArea(map, grazer);
         return grazer;
     }
 
     private static void AddPlant(Map map, Point location)
     {
-        var plant = new Plant(location, Guid.NewGuid());
+        var plant = new Plant(location);
         var index = location.Y * map.Width + location.X;
         map.AddPlant(index, plant);
         map.SetCellType(index, CellType.Plant);

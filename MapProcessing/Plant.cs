@@ -6,7 +6,7 @@ namespace MapProcessing
     {
         public const int AgeThresholdForSaturation = 60;
 
-        public Plant(Point location, Guid guid) : base(location, CellType.Plant, guid)
+        public Plant(Point location) : base(location, CellType.Plant)
         {
             Size = DefaultSize;
             LifeSpan = DefaultLifeSpan;

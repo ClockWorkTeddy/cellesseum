@@ -11,12 +11,11 @@ namespace MapProcessing
         {
             var amplifier = 0.05;
             var grazers = map.GetGrazers();
-            var plants = map.GetPlants();
 
             // Avoid Math.Pow for small integer constants
             var grazerSize = Grazer.DefaultSize * Grazer.DefaultSize;
             var plantSize = Plant.DefaultSize * Plant.DefaultSize;
-            var fertility = (int)(amplifier * (map.Width * map.Height - grazers.Count * grazerSize - plants.Where(p => p != null).Count() * plantSize));
+            var fertility = (int)(amplifier * (map.Width * map.Height - grazers.Count * grazerSize - map.PlantsCount * plantSize));
 
             for (int i = 0; i < fertility; i++)
             {

@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics;
 
 namespace MapProcessing
 {
@@ -9,107 +10,68 @@ namespace MapProcessing
     public class AgingProcessor : IProcessor
     {
         // Threshold for when parallel processing becomes beneficial (based on cell count)
-        private const int ParallelThreshold = 100000; // ~316x316 map
-
         public void Execute(Map map)
         {
-            var plants = map.GetPlants();
             var grazers = map.GetGrazers();
-            var deadCreatures = map.GetDeadCreatures();
-            var cellCount = map.Width * map.Height;
+            var deadPlants = map.GetDeadPlants();
+            var deadGrazers = map.GetDeadGrazers();
+            ProcessPlantEvents(map, deadPlants);
 
-            // Use parallel processing for large maps where it provides benefit
-            if (cellCount >= ParallelThreshold)
+            foreach (var grazer in grazers.Values)
             {
-                var localDead = new ConcurrentBag<Creature>();
-
-                Parallel.ForEach(plants.Values, plant =>
-                    OldCreature(map, plant, localDead));
-
-                Parallel.ForEach(grazers.Values, grazer =>
-                    OldCreatureWithoutSaturation(map, grazer, localDead));
-
-                foreach (var dead in localDead)
-                    deadCreatures.Add(dead);
-            }
-            else
-            {
-                // Sequential processing for small maps is faster than parallel overhead
-                foreach (var plant in plants.Values)
-                    OldCreature(map, plant, deadCreatures);
-
-                foreach (var grazer in grazers.Values)
-                    OldCreatureWithoutSaturation(map, grazer, deadCreatures);
+                OldCreatureWithoutSaturation(map, grazer, deadGrazers);
             }
         }
 
-        private static void OldCreature(Map map, Creature creature, IProducerConsumerCollection<Creature> deadCreatures)
+        private static void ProcessPlantEvents(Map map, List<Plant> deadPlants)
         {
-            creature.Age++;
-
-            var baseIndex = creature.Location.Y * map.Width + creature.Location.X;
-            map.SetSaturation(baseIndex, (byte)Math.Min(creature.NutritionValue, 8));
-            if (creature.Dead)
+            for (var age = 10; age <= Plant.AgeThresholdForSaturation; age += 10)
             {
-                deadCreatures.TryAdd(creature);
-            }
-        }
-
-        private static void OldCreature(Map map, Creature creature, List<Creature> deadCreatures)
-        {
-            creature.Age++;
-
-            var baseIndex = creature.Location.Y * map.Width + creature.Location.X;
-            map.SetSaturation(baseIndex, (byte)Math.Min(creature.NutritionValue, 8));
-            if (creature.Dead)
-            {
-                deadCreatures.Add(creature);
-            }
-        }
-
-        private static void OldCreatureWithoutSaturation(Map map, Creature creature, IProducerConsumerCollection<Creature> deadCreatures)
-        {
-            creature.Age++;
-
-            var baseIndex = creature.Location.Y * map.Width + creature.Location.X;
-            if (creature is Grazer grazer)
-            {
-                for (int y = 0; y < creature.Size; y++)
+                var birthEpoch = map.Epoche - age + 1;
+                if (!map.TryGetPlantsBornAt(birthEpoch, out var plants))
                 {
-                    var rowBase = baseIndex + y * map.Width;
-                    for (int x = 0; x < creature.Size; x++)
-                    {
-                        map.SetSaturation(rowBase + x, grazer.Saturation);
-                    }
+                    continue;
+                }
+
+                var saturation = (byte)(Plant.DefaultNutritionValue + age / 10);
+                foreach (var plant in plants)
+                {
+                    var index = plant.Location.Y * map.Width + plant.Location.X;
+                    map.SetSaturation(index, saturation);
                 }
             }
 
-            if (creature.Dead)
+            var expiredBirthEpoch = map.Epoche - Plant.DefaultLifeSpan;
+            if (!map.TryGetPlantsBornAt(expiredBirthEpoch, out var expiredPlants))
             {
-                deadCreatures.TryAdd(creature);
+                return;
             }
+
+            foreach (var plant in expiredPlants)
+            {
+                deadPlants.Add(plant);
+            }
+
+            map.RemovePlantBirthCohort(expiredBirthEpoch);
         }
 
-        private static void OldCreatureWithoutSaturation(Map map, Creature creature, List<Creature> deadCreatures)
+        private static void OldCreatureWithoutSaturation(Map map, Grazer grazer, List<Grazer> deadGrazers)
         {
-            creature.Age++;
+            grazer.Age++;
 
-            var baseIndex = creature.Location.Y * map.Width + creature.Location.X;
-            if (creature is Grazer grazer)
+            var baseIndex = grazer.Location.Y * map.Width + grazer.Location.X;
+            for (int y = 0; y < grazer.Size; y++)
             {
-                for (int y = 0; y < creature.Size; y++)
+                var rowBase = baseIndex + y * map.Width;
+                for (int x = 0; x < grazer.Size; x++)
                 {
-                    var rowBase = baseIndex + y * map.Width;
-                    for (int x = 0; x < creature.Size; x++)
-                    {
-                        map.SetSaturation(rowBase + x, grazer.Saturation);
-                    }
+                    map.SetSaturationFast(rowBase + x, grazer.Saturation);
                 }
             }
 
-            if (creature.Dead)
+            if (grazer.Dead)
             {
-                deadCreatures.Add(creature);
+                deadGrazers.Add(grazer);
             }
         }
     }

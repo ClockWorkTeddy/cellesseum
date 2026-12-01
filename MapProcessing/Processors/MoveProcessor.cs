@@ -1,4 +1,6 @@
+using System.Diagnostics;
 using System.Drawing;
+using System.Numerics;
 
 namespace MapProcessing
 {
@@ -8,7 +10,9 @@ namespace MapProcessing
     public class MoveProcessor : IProcessor
     {
         protected readonly bool smartGrazer;
+        private List<Creature> eatenCreatures;
 
+        private byte[] types;
         public MoveProcessor(bool smartGrazer = false)
         {
             this.smartGrazer = smartGrazer;
@@ -16,79 +20,88 @@ namespace MapProcessing
 
         public void Execute(Map map)
         {
-            var grazers = map.GetGrazers();
-            var currentGrazers = grazers.Values.ToList();
-            foreach (var grazer in currentGrazers)
+            types = map.GetCellTypes();
+            this.eatenCreatures = map.GetEatenCreatures();
+            foreach (var grazer in map.GetGrazerValues())
             {
                 grazer.Starve();
                 MoveCreature(map, grazer);
             }
         }
 
-        private void MoveCreature(Map map, Creature creature)
+        private void MoveCreature(Map map, Grazer grazer)
         {
-            var oldLocation = creature.Location;
-            var newLocation = GetNewPositionNearParent(map, creature);
-
-            // If creature didn't move, skip all the work
-            if (oldLocation == newLocation)
+            var oldLocation = grazer.Location;
+            var newLocation = GetNewPositionNearParent(map, grazer);
+            
+            if (newLocation == oldLocation)
             {
-                if (creature is Grazer grazer)
-                {
-                    Grazing(map, grazer);
-                }
                 return;
             }
 
             // Only clear the old area
-            MapAreaHelper.ClearArea(map, creature);
-
-            // Remember where we came from before updating location
-            creature.PreviousLocation = oldLocation;
+            MapAreaHelper.ClearArea(map, grazer);
 
             // Update location and fill new area
-            creature.Location = newLocation;
-            if (creature is Grazer grazer2)
-            {
-                Grazing(map, grazer2);
-            }
-            MapAreaHelper.FillArea(map, creature);
+            grazer.Location = newLocation;
+            Grazing(map, grazer);
+
+            MapAreaHelper.FillArea(map, grazer);
         }
 
         private void Grazing(Map map, Grazer grazer)
         {
-            var plants = map.GetPlants();
-            var cellCount = map.Width * map.Height;
-            for (int y = 0; y < grazer.Size; y++)
+            var X = grazer.Location.X;
+            var Y = grazer.Location.Y;
+            var baseIndex = Y * map.Width;
+
+            var cellIndex00 = baseIndex + X;
+            var plant = map.GetPlantAt(cellIndex00);
+            if (plant != null)
             {
-                for (int x = 0; x < grazer.Size; x++)
-                {
-                    var cellIndex = (grazer.Location.Y + y) * map.Width + grazer.Location.X + x;
-                    if ((uint)cellIndex < (uint)cellCount && map.GetCellType(cellIndex) == CellType.Plant)
-                    {
-                        var eatenPlant = map.GetPlantAt(cellIndex);
-                        if (eatenPlant != null)
-                        {
-                            map.GetEatenCreatures().Add(eatenPlant);
-                            grazer.Eat(eatenPlant);
-                        }
-                    }
-                }
+                eatenCreatures.Add(plant);
+                grazer.Eat(plant.GetNutritionValueAtEpoch(map.Epoche));
+            }
+
+            var cellIndex01 = cellIndex00 + 1;
+            var plant01 = map.GetPlantAt(cellIndex01);
+            if (plant01 != null)
+            {
+                eatenCreatures.Add(plant01);
+                grazer.Eat(plant01.GetNutritionValueAtEpoch(map.Epoche));
+            }
+
+            var cellIndex10 = cellIndex00 + map.Width;
+            var plant10 = map.GetPlantAt(cellIndex10);
+            if (plant10 != null)
+            {
+                eatenCreatures.Add(plant10);
+                grazer.Eat(plant10.GetNutritionValueAtEpoch(map.Epoche));
+            }
+
+            var cellIndex11 = cellIndex10 + 1;
+            var plant11 = map.GetPlantAt(cellIndex11);
+            if (plant11 != null)
+            {
+                eatenCreatures.Add(plant11);
+                grazer.Eat(plant11.GetNutritionValueAtEpoch(map.Epoche));
             }
         }
-
-
+    
         private Point GetNewPositionNearParent(Map map, Creature creature)
         {
-            var candidates = GetValidNeighborPositions(map, creature);
-            if (candidates.Count == 0)
+            var mask = GetValidNeighborPositions(map, creature);
+            if (mask == 0)
             {
                 return creature.Location;
             }
 
-            return ShouldUseSmartMovement(creature)
-                ? GetBestPlantSeekingPosition(map, creature, candidates)
-                : GetRandomPosition(map, candidates);
+            var point = ShouldUseSmartMovement(creature)
+                ? GetBestPlantSeekingPosition(map, creature, mask)
+                : GetRandomPosition(map, creature, mask);
+            
+            return point;
+
         }
 
         protected virtual bool ShouldUseSmartMovement(Creature creature)
@@ -96,62 +109,129 @@ namespace MapProcessing
             return smartGrazer;
         }
 
-        private static List<Point> GetValidNeighborPositions(Map map, Creature creature)
+        private static byte GetValidNeighborPositions(Map map, Creature creature)
         {
-            var maxX = map.Width - creature.Size;
+            var types = map.GetCellTypes();
+            var width = map.Width;
+            var maxX = width - creature.Size;
             var maxY = map.Height - creature.Size;
-            var candidates = new List<Point>(8);
+            var location = creature.Location;
+            var speed = creature.Speed;
 
-            for (int directionY = -1; directionY <= 1; directionY++)
+            var left = location.X - speed;
+            var centerX = location.X;
+            var right = location.X + speed;
+            var top = location.Y - speed;
+            var centerY = location.Y;
+            var bottom = location.Y + speed;
+
+            var leftValid = left >= 0;
+            var rightValid = right <= maxX;
+
+            var topValid = top >= 0;
+            var bottomValid = bottom <= maxY;
+
+            var topRow = top * width;
+            var centerRow = centerY * width;
+            var bottomRow = bottom * width;
+            byte mask = 0;
+
+            if (leftValid && topValid
+                && types[topRow + left] != 2)
             {
-                for (int directionX = -1; directionX <= 1; directionX++)
-                {
-                    if (directionX == 0 && directionY == 0)
-                    {
-                        continue;
-                    }
-
-                    var newX = creature.Location.X + directionX * creature.Speed;
-                    var newY = creature.Location.Y + directionY * creature.Speed;
-
-                    if ((uint)newX > (uint)maxX || (uint)newY > (uint)maxY)
-                    {
-                        continue;
-                    }
-
-                    if (newX == creature.PreviousLocation.X && newY == creature.PreviousLocation.Y)
-                    {
-                        continue;
-                    }
-
-                    if (!MapAreaHelper.IsAreaFreeFor(map, newX, newY, creature.Size, CellType.Grazer))
-                    {
-                        continue;
-                    }
-
-                    candidates.Add(new Point(newX, newY));
-                }
+                mask |= 1;
+            }
+            if (topValid 
+                && types[topRow + centerX] != 2)
+            {
+                mask |= 2;
+            }
+            if (rightValid && topValid 
+                && types[topRow + right] != 2)
+            {
+                mask |= 4;
+            }
+            if (leftValid 
+                && types[centerRow + left] != 2)
+            {
+                mask |= 8;
+            }
+            if (rightValid 
+                && types[centerRow + right] != 2)
+            {
+                mask |= 16;
+            }
+            if (leftValid && bottomValid 
+                && types[bottomRow + left] != 2)
+            {
+                mask |= 32;
+            }
+            if (bottomValid 
+                && types[bottomRow + centerX] != 2)
+            {
+                mask |= 64;
+            }
+            if (rightValid && bottomValid 
+                && types[bottomRow + right] != 2)
+            {
+                mask |= 128;
             }
 
-            return candidates;
+            return mask;
         }
 
-        private static Point GetRandomPosition(Map map, List<Point> candidates)
+        private static Point GetRandomPosition(Map map, Creature creature, byte validDirections)
         {
             var random = map.GetRandom();
-            return candidates[random.Next(candidates.Count)];
+            var rank = random.Next(BitOperations.PopCount((uint)validDirections));
+            var remaining = (uint)validDirections;
+
+            while (rank-- > 0)
+            {
+                remaining &= remaining - 1;
+            }
+            var directionIndex = BitOperations.TrailingZeroCount(remaining);
+
+            var gridIndex = directionIndex < 4
+                ? directionIndex
+                : directionIndex + 1;
+
+            var directionX = gridIndex % 3 - 1;
+            var directionY = gridIndex / 3 - 1;
+
+            var candidate = new Point(
+                creature.Location.X + directionX * creature.Speed,
+                creature.Location.Y + directionY * creature.Speed);
+
+            return candidate;
         }
 
-        private static Point GetBestPlantSeekingPosition(Map map, Creature creature, List<Point> candidates)
+        private static Point GetBestPlantSeekingPosition(Map map, Creature creature, byte validDirections)
         {
             var random = map.GetRandom();
-            var chosen = candidates[0];
+            var chosen = creature.Location;
             var bestScore = -1;
             var bestCount = 0;
+            var remaining = (uint)validDirections;
 
-            foreach (var candidate in candidates)
+            while (remaining != 0)
             {
+                var directionIndex = BitOperations.TrailingZeroCount(remaining);
+                remaining &= remaining - 1;
+
+                var gridIndex = directionIndex < 4
+                    ? directionIndex
+                    : directionIndex + 1;
+
+                var directionX = gridIndex % 3 - 1;
+                var directionY = gridIndex / 3 - 1;
+
+                var candidate = new Point(
+                    creature.Location.X + directionX * creature.Speed,
+                    creature.Location.Y + directionY * creature.Speed);
+
                 var score = ScorePosition(map, creature, candidate.X, candidate.Y);
+
                 if (score > bestScore)
                 {
                     bestScore = score;
@@ -161,6 +241,7 @@ namespace MapProcessing
                 else if (score == bestScore)
                 {
                     bestCount++;
+
                     if (random.Next(bestCount) == 0)
                     {
                         chosen = candidate;
@@ -170,23 +251,26 @@ namespace MapProcessing
 
             return chosen;
         }
-
         private static int ScorePosition(Map map, Creature creature, int newX, int newY)
         {
             var score = 0;
-            var cellCount = map.Width * map.Height;
+            var width = map.Width;
+            var cellCount = width * map.Height;
+            var size = creature.Size;
+            var epoch = map.Epoche;
 
-            for (int y = 0; y < creature.Size; y++)
+            for (int y = 0; y < size; y++)
             {
-                for (int x = 0; x < creature.Size; x++)
+                var rowBase = (newY + y) * width + newX;
+                for (int x = 0; x < size; x++)
                 {
-                    var cellIndex = (newY + y) * map.Width + newX + x;
+                    var cellIndex = rowBase + x;
                     if ((uint)cellIndex < (uint)cellCount)
                     {
                         var plant = map.GetPlantAt(cellIndex);
                         if (plant != null)
                         {
-                            score += plant.NutritionValue;
+                            score += plant.GetNutritionValueAtEpoch(epoch);
                         }
                     }
                 }

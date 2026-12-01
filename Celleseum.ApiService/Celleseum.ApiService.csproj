@@ -9,6 +9,15 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="elapsed.txt" />
+    <None Remove="elapsedAging.txt" />
+    <None Remove="elapsedMoveProcessor.txt" />
+    <None Remove="elapsed_20260917_213713.txt" />
+    <None Remove="elapsed_20260917_213829.txt" />
+    <None Remove="output.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Celleseum.Data\Celleseum.Data.csproj" />
     <ProjectReference Include="..\Celleseum.ServiceDefaults\Celleseum.ServiceDefaults.csproj" />
     <ProjectReference Include="..\MapProcessing\MapProcessing.csproj" />

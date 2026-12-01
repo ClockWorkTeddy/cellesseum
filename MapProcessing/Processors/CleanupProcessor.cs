@@ -7,23 +7,23 @@ namespace MapProcessing
     {
         public void Execute(Map map)
         {
-            var deadCreatures = map.GetDeadCreatures();
+            var deadPlants = map.GetDeadPlants();
+            var deadGrazers = map.GetDeadGrazers();
             var eatenCreatures = map.GetEatenCreatures();
 
-            foreach (var dc in deadCreatures)
+            foreach (var dp in deadPlants)
             {
-                if (dc is Plant plant)
-                {
-                    map.RemovePlant(plant.Location.Y * map.Width + plant.Location.X);
-                }
-                else if (dc is Grazer)
-                {
-                    map.RemoveGrazer(dc.Id);
-                }
-                MapAreaHelper.ClearArea(map, dc);
+                map.RemovePlant(dp.Location.Y * map.Width + dp.Location.X);
+                MapAreaHelper.ClearArea(map, dp);
+            }
+            foreach (var dg in deadGrazers)
+            {
+                map.RemoveGrazer(dg.Guid);
+                MapAreaHelper.ClearArea(map, dg);
             }
 
-            deadCreatures.Clear();
+            deadPlants.Clear();
+            deadGrazers.Clear();
 
             foreach (var ec in eatenCreatures)
             {

@@ -19,7 +19,7 @@ namespace MapProcessing
             for (int i = 0; i < _initialGrazerCount; i++)
             {
                 var position = GetNewPositionRandomly(map);
-                PlaceInitialGrazer(map, position);
+                PlaceInitialGrazer(map, new Point(0, 0));
             }
         }
 

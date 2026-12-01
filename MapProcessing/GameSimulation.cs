@@ -1,3 +1,6 @@
+using System.Diagnostics;
+using System.Globalization;
+
 namespace MapProcessing
 {
     /// <summary>
@@ -6,13 +9,14 @@ namespace MapProcessing
     /// </summary>
     public abstract class GameSimulation
     {
+        public static Dictionary<string, long> elapsedValues = new Dictionary<string, long>();
+        public static Dictionary<string, long> hitCounter = new Dictionary<string, long>();
         protected readonly BreedProcessor breedProcessor;
         protected readonly InitialPopulationProcessor initialPopulationProcessor = new();
         protected readonly PlantSpawnerProcessor plantSpawner = new();
         protected readonly MoveProcessor moveProcessor;
         protected readonly CleanupProcessor cleanupProcessor = new();
         protected readonly AgingProcessor agingProcessor = new();
-
         protected GameSimulation(BreedProcessor breedProcessor, MoveProcessor moveProcessor)
         {
             this.breedProcessor = breedProcessor;
@@ -27,17 +31,56 @@ namespace MapProcessing
         /// </summary>
         public IEnumerable<AreaData> GenerateFrames(Map map, int term)
         {
+            elapsedValues["loop"] = 0;
+            elapsedValues["epoch"] = 0;
+            //elapsedValues["plant"] = 0;
+            //elapsedValues["move"] = 0;
+            //elapsedValues["breed"] = 0;
+            //elapsedValues["clean"] = 0;
+            //elapsedValues["aging"] = 0;
+            //elapsedValues["clean2"] = 0;
             const int spawnThreshold = 1;
-
+            var time = Stopwatch.GetTimestamp();
             for (int i = 0; i < term && (i <= spawnThreshold || map.HasGrazers()); i++)
             {
+                var start = Stopwatch.GetTimestamp();
                 if (i == spawnThreshold)
                     initialPopulationProcessor.Execute(map);
-
+                var start2 = Stopwatch.GetTimestamp();
                 ExecuteEpoch(map);
+                //GameSimulation.elapsedValues["epoch"] += Stopwatch.GetTimestamp() - start2;
+
                 yield return map.SnapShotArea(IncludeGrazerCountsBySaturation, GrazerSaturationLevelCount);
+
                 map.IncrementEpoch();
-            }
+                //GameSimulation.elapsedValues["loop"] += Stopwatch.GetTimestamp() - start;
+            }/*
+            var totalElapsed = Stopwatch.GetTimestamp() - time;
+            var header = $"title; date; units; total; {elapsedValues.Aggregate("", (acc, kvp) => acc + $"{kvp.Key}; ")}";
+            var body = $"\nScoreDenominator; {DateTime.Now.ToString("HH:mm:ss")}; {map.Height * map.Width * term}; {(totalElapsed * 1_000_000_000.0 / Stopwatch.Frequency / 1_000_000.0).ToString("F2", CultureInfo.InvariantCulture)}; {elapsedValues.Aggregate("", (acc, kvp) => FormatElpsedTimeEntry(acc, kvp))}";
+            var filename = $"ElapsedTime.csv";
+            var fileInfo = new FileInfo(filename);
+            if (!fileInfo.Exists && fileInfo.Directory.Exists)
+                File.Create(fileInfo.FullName).Dispose();
+            fileInfo.Refresh();
+            var directory = fileInfo.Directory;
+            if (directory != null && directory.Exists)
+            {
+                directory.Create();
+
+
+                if (fileInfo.Length == 0)
+                    File.AppendAllText(fileInfo.FullName, header + "\n");
+
+                File.AppendAllText(fileInfo.FullName, body);
+            }*/
+        }
+
+        private string FormatElpsedTimeEntry(string acc, KeyValuePair<string, long> kvp)
+        {
+            return kvp.Value > 0
+                ? acc + $"{(kvp.Value * 1_000_000_000.0 / Stopwatch.Frequency / 1_000_000.0).ToString("F2", CultureInfo.InvariantCulture)}; "
+                : acc;
         }
 
         /// <summary>
@@ -52,10 +95,15 @@ namespace MapProcessing
         private void ExecuteEpoch(Map map)
         {
             plantSpawner.Execute(map);
+
             moveProcessor.Execute(map);
+
             breedProcessor.Execute(map);
+
             cleanupProcessor.Execute(map);
+
             agingProcessor.Execute(map);
+
             cleanupProcessor.Execute(map);
         }
     }

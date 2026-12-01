@@ -55,7 +55,7 @@ namespace MapProcessing
                         if (eatenPlant != null)
                         {
                             map.GetEatenCreatures().Add(eatenPlant);
-                            grazer.Eat(eatenPlant);
+                            grazer.Eat(eatenPlant.GetNutritionValueAtEpoch(map.Epoche));
                         }
                     }
                 }

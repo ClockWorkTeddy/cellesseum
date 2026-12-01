@@ -4,15 +4,13 @@ namespace MapProcessing
 {
     public abstract class Creature
     {
-        protected Creature(Point location, CellType type, Guid guid)
+        protected Creature(Point location, CellType type)
         {
-            Id = guid;
             Location = location;
             PreviousLocation = location;
             Type = type;
         }
 
-        public Guid Id { get; }
         public int LifeSpan { get; protected set; }
         public int Size { get; protected set; }
         public virtual int NutritionValue { get; protected set; }

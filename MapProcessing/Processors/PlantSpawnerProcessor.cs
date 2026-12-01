@@ -12,12 +12,11 @@ namespace MapProcessing
             var random = map.GetRandom();
             var amplifier = 0.05;
             var grazers = map.GetGrazers();
-            var plants = map.GetPlants();
 
             // Avoid Math.Pow for small integer constants
             var grazerSize = Grazer.DefaultSize * Grazer.DefaultSize;
             var plantSize = Plant.DefaultSize * Plant.DefaultSize;
-            var fertility = (int)(amplifier * (map.Width * map.Height - grazers.Count * grazerSize - plants.Count * plantSize));
+            var fertility = (int)(amplifier * (map.Width * map.Height - grazers.Count * grazerSize - map.PlantsCount * plantSize));
 
             for (int i = 0; i < fertility; i++)
             {
@@ -30,9 +29,10 @@ namespace MapProcessing
 
                 } while (!MapAreaHelper.IsCellFreeFor(map, y * map.Width + x, CellType.Plant));
 
-                // Guid.NewGuid() is expensive - reuse random for unique IDs
-                var plant = new Plant(new Point(x, y), Guid.NewGuid());
-                map.AddPlant(y * map.Width + x, plant);
+                var x = freeCellIndex % map.Width;
+                var y = freeCellIndex / map.Width;
+                var plant = new Plant(new Point(x, y));
+                map.AddPlant(freeCellIndex, plant);
                 MapAreaHelper.FillArea(map, plant);
             }
         }

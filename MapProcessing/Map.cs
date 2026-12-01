@@ -19,6 +19,8 @@ namespace MapProcessing
         private readonly Random _random = new Random();
         private readonly byte[] _types;
         private readonly byte[] _saturations;
+        private readonly List<int> _freePlantCellIndexes;
+        private readonly int[] _freePlantCellPositions;
 
         private int _scoreDenominator = 1;
         private readonly int[] _grazerCountsBySaturation = new int[256];

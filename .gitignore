@@ -94,3 +94,4 @@ obj/
 /Celleseum.ApiService/output.txt
 /Celleseum.ApiService/elapsedMoveProcessor.txt
 /Celleseum.ApiService/elapsedMoveProcessor.csv
+*.csv

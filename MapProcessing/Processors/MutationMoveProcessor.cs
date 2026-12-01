@@ -9,7 +9,7 @@ namespace MapProcessing
 
         public MutationMoveProcessor(bool smartGrazer = false, int generations = 2) : base(smartGrazer)
         {
-            _smartSaturationThreshold = (byte)Math.Max(1, Math.Max(1, generations));
+            _smartSaturationThreshold = (byte)Math.Clamp(generations, 1, byte.MaxValue - 1);
         }
 
         protected override bool ShouldUseSmartMovement(Creature creature)

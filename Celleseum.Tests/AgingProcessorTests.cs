@@ -48,11 +48,11 @@ public class AgingProcessorTests
         var processor = new AgingProcessor();
 
         ExecuteEpochs(map, processor, Plant.DefaultLifeSpan);
-        Assert.Empty(map.GetDeadCreatures());
+        Assert.Empty(map.GetDeadPlants());
 
         processor.Execute(map);
 
-        Assert.Same(plant, Assert.Single(map.GetDeadCreatures()));
+        Assert.Same(plant, Assert.Single(map.GetDeadPlants()));
     }
 
     [Fact]

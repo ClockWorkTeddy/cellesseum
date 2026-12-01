@@ -10,7 +10,8 @@ namespace MapProcessing
     {
         public int Width { get; init; }
         public int Height { get; init; }
-        private readonly List<Creature> deadCreatures = new List<Creature>();
+        private readonly List<Plant> deadPlants = new List<Plant>();
+        private readonly List<Grazer> deadGrazers = new List<Grazer>();
         private readonly List<Creature> eatenCreatures = new List<Creature>();
         private readonly Plant?[] plants = Array.Empty<Plant?>();
         private readonly Dictionary<int, HashSet<Plant>> plantBirthCohorts = new Dictionary<int, HashSet<Plant>>();
@@ -67,9 +68,11 @@ namespace MapProcessing
         }
 
         /// <summary>
-        /// Get the list of current dead creatures (for inspection/cleanup).
+        /// Get the list of current dead plants (for inspection/cleanup).
         /// </summary>
-        public List<Creature> GetDeadCreatures() => deadCreatures;
+        public List<Plant> GetDeadPlants() => deadPlants;
+
+        public List<Grazer> GetDeadGrazers() => deadGrazers;
 
         /// <summary>
         /// Get the list of current eaten creatures (for inspection/cleanup).
@@ -254,17 +257,20 @@ namespace MapProcessing
 
         private AreaData SnapShotAreaInternal(bool includeGrazerCountsBySaturation, int grazerSaturationLevelCount)
         {
-            var cellCount = _types.Length;
             int[]? grazerCountsBySaturation = null;
 
             if (includeGrazerCountsBySaturation)
             {
                 var counts = new int[Math.Max(1, grazerSaturationLevelCount)];
+                var length = (uint)counts.Length;
+                
                 foreach (var grazer in grazerHash.Values)
                 {
-                    if ((uint)grazer.Saturation < (uint)counts.Length)
-                        counts[grazer.Saturation]++;
+                    var saturation = (uint)grazer.Saturation;
+                    if (saturation < length)
+                        counts[saturation]++;
                 }
+
                 grazerCountsBySaturation = counts;
             }
 

@@ -13,16 +13,17 @@ namespace MapProcessing
         public void Execute(Map map)
         {
             var grazers = map.GetGrazers();
-            var deadCreatures = map.GetDeadCreatures();
-            ProcessPlantEvents(map, deadCreatures);
+            var deadPlants = map.GetDeadPlants();
+            var deadGrazers = map.GetDeadGrazers();
+            ProcessPlantEvents(map, deadPlants);
 
             foreach (var grazer in grazers.Values)
             {
-                OldCreatureWithoutSaturation(map, grazer, deadCreatures);
+                OldCreatureWithoutSaturation(map, grazer, deadGrazers);
             }
         }
 
-        private static void ProcessPlantEvents(Map map, List<Creature> deadCreatures)
+        private static void ProcessPlantEvents(Map map, List<Plant> deadPlants)
         {
             for (var age = 10; age <= Plant.AgeThresholdForSaturation; age += 10)
             {
@@ -48,32 +49,29 @@ namespace MapProcessing
 
             foreach (var plant in expiredPlants)
             {
-                deadCreatures.Add(plant);
+                deadPlants.Add(plant);
             }
 
             map.RemovePlantBirthCohort(expiredBirthEpoch);
         }
 
-        private static void OldCreatureWithoutSaturation(Map map, Creature creature, List<Creature> deadCreatures)
+        private static void OldCreatureWithoutSaturation(Map map, Grazer grazer, List<Grazer> deadGrazers)
         {
-            creature.Age++;
+            grazer.Age++;
 
-            var baseIndex = creature.Location.Y * map.Width + creature.Location.X;
-            if (creature is Grazer grazer)
+            var baseIndex = grazer.Location.Y * map.Width + grazer.Location.X;
+            for (int y = 0; y < grazer.Size; y++)
             {
-                for (int y = 0; y < creature.Size; y++)
+                var rowBase = baseIndex + y * map.Width;
+                for (int x = 0; x < grazer.Size; x++)
                 {
-                    var rowBase = baseIndex + y * map.Width;
-                    for (int x = 0; x < creature.Size; x++)
-                    {
-                        map.SetSaturationFast(rowBase + x, grazer.Saturation);
-                    }
+                    map.SetSaturationFast(rowBase + x, grazer.Saturation);
                 }
             }
 
-            if (creature.Dead)
+            if (grazer.Dead)
             {
-                deadCreatures.Add(creature);
+                deadGrazers.Add(grazer);
             }
         }
     }

@@ -160,12 +160,12 @@
 @inject NavigationManager Navigation
 
 @code {
-    private const int DefaultSize = 100;
-    private const int DefaultTerms = 1000;
-    private const int DefaultCellSize = 4;
+    private const int DefaultSize = 500;
+    private const int DefaultTerms = 500;
+    private const int DefaultCellSize = 1;
     private const int DefaultGenerations = 2;
     private const int MaxGenerations = 15;
-    private const int DefaultAnimationDelayMilliseconds = 25;
+    private const int DefaultAnimationDelayMilliseconds = 1;
     private const int MinAnimationDelayMilliseconds = 1;
     private const long MaxComplexity = 1_000_000_000;
     private const int MaxCanvasPixels = 1_000;
@@ -205,8 +205,8 @@
     private int cellSize = DefaultCellSize;
     private int generations = DefaultGenerations;
     private int animationDelayMilliseconds = DefaultAnimationDelayMilliseconds;
-    private bool gapEnabled = true;
-    private bool dynamicDelayEnabled = true;
+    private bool gapEnabled;
+    private bool dynamicDelayEnabled;
     private bool smartGrazerEnabled;
 
     private int GapSize => gapEnabled ? 1 : 0;
@@ -285,8 +285,8 @@
         cellSize = NormalizePositive(CellSize, DefaultCellSize);
         generations = NormalizePositive(Generations, DefaultGenerations);
         animationDelayMilliseconds = NormalizePositive(AnimationDelayMs, DefaultAnimationDelayMilliseconds);
-        gapEnabled = Gap.GetValueOrDefault(1) != 0;
-        dynamicDelayEnabled = DynamicDelay.GetValueOrDefault(1) != 0;
+        gapEnabled = Gap.GetValueOrDefault(0) != 0;
+        dynamicDelayEnabled = DynamicDelay.GetValueOrDefault(0) != 0;
         smartGrazerEnabled = SmartGrazer.GetValueOrDefault(0) != 0;
     }
 

@@ -96,7 +96,7 @@ namespace MapProcessing
                 return creature.Location;
             }
 
-            var point = smartGrazer
+            var point = ShouldUseSmartMovement(creature)
                 ? GetBestPlantSeekingPosition(map, creature, mask)
                 : GetRandomPosition(map, creature, mask);
             

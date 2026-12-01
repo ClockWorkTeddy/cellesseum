@@ -20,14 +20,10 @@ namespace MapProcessing
 
             for (int i = 0; i < fertility; i++)
             {
-                var x = 0;
-                var y = 0;
-                do
+                if (!map.TryGetRandomFreePlantCellIndex(out var freeCellIndex))
                 {
-                    x = random.Next(0, map.Width);
-                    y = random.Next(0, map.Height);
-
-                } while (!MapAreaHelper.IsCellFreeFor(map, y * map.Width + x, CellType.Plant));
+                    break;
+                }
 
                 var x = freeCellIndex % map.Width;
                 var y = freeCellIndex / map.Width;

@@ -22,6 +22,9 @@ namespace MapProcessing
         private readonly List<int> _freePlantCellIndexes;
         private readonly int[] _freePlantCellPositions;
 
+        private int _scoreDenominator = 1;
+        private readonly int[] _grazerCountsBySaturation = new int[256];
+
         private int _score;
         private int _overallPlantsCount;
         private int _overallGrazersCount;
@@ -36,7 +39,7 @@ namespace MapProcessing
             _saturations = new byte[cellCount];
             _freePlantCellIndexes = new List<int>(cellCount);
             _freePlantCellPositions = new int[cellCount];
-
+            _scoreDenominator = (int)(Width * Height * 0.0265);
             for (int index = 0; index < cellCount; index++)
             {
                 _freePlantCellPositions[index] = index;
@@ -227,6 +230,7 @@ namespace MapProcessing
         public void AddGrazer(Guid id, Grazer grazer)
         {
             grazerHash[id] = grazer;
+            _grazerCountsBySaturation[grazer.Saturation]++;
             _overallGrazersCount++;
             _score += 10 * (grazer.Saturation + 1);
         }
@@ -236,7 +240,10 @@ namespace MapProcessing
         /// </summary>
         public void RemoveGrazer(Guid id)
         {
-            grazerHash.Remove(id);
+            if (grazerHash.Remove(id, out var grazer))
+            {
+                _grazerCountsBySaturation[grazer.Saturation]--;
+            }
         }
 
         /// <summary>
@@ -261,24 +268,22 @@ namespace MapProcessing
 
             if (includeGrazerCountsBySaturation)
             {
-                var counts = new int[Math.Max(1, grazerSaturationLevelCount)];
-                var length = (uint)counts.Length;
-                
-                foreach (var grazer in grazerHash.Values)
-                {
-                    var saturation = (uint)grazer.Saturation;
-                    if (saturation < length)
-                        counts[saturation]++;
-                }
+                grazerCountsBySaturation =
+                        new int[Math.Max(1, grazerSaturationLevelCount)];
 
-                grazerCountsBySaturation = counts;
+                Array.Copy(
+                    _grazerCountsBySaturation,
+                    grazerCountsBySaturation,
+                    Math.Min(
+                        _grazerCountsBySaturation.Length,
+                        grazerCountsBySaturation.Length));
             }
 
             return new AreaData
             {
                 PlantCount = PlantsCount,
                 GrazerCount = grazerHash.Count,
-                NormalizedScore = (int)(_score / (Width * Height * 0.0265)),
+                NormalizedScore = _score / _scoreDenominator,
                 OverallPlantsCount = _overallPlantsCount,
                 OverallGrazersCount = _overallGrazersCount,
                 GrazerCountsBySaturation = grazerCountsBySaturation,

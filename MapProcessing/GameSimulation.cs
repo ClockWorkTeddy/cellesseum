@@ -48,16 +48,16 @@ namespace MapProcessing
                     initialPopulationProcessor.Execute(map);
                 var start2 = Stopwatch.GetTimestamp();
                 ExecuteEpoch(map);
-                GameSimulation.elapsedValues["epoch"] += Stopwatch.GetTimestamp() - start2;
+                //GameSimulation.elapsedValues["epoch"] += Stopwatch.GetTimestamp() - start2;
 
                 yield return map.SnapShotArea(IncludeGrazerCountsBySaturation, GrazerSaturationLevelCount);
 
                 map.IncrementEpoch();
-                GameSimulation.elapsedValues["loop"] += Stopwatch.GetTimestamp() - start;
-            }
+                //GameSimulation.elapsedValues["loop"] += Stopwatch.GetTimestamp() - start;
+            }/*
             var totalElapsed = Stopwatch.GetTimestamp() - time;
             var header = $"title; date; units; total; {elapsedValues.Aggregate("", (acc, kvp) => acc + $"{kvp.Key}; ")}";
-            var body = $"\nSnapshotOptimization; {DateTime.Now.ToString("HH:mm:ss")}; {map.Height * map.Width * term}; {(totalElapsed * 1_000_000_000.0 / Stopwatch.Frequency / 1_000_000.0).ToString("F2", CultureInfo.InvariantCulture)}; {elapsedValues.Aggregate("", (acc, kvp) => FormatElpsedTimeEntry(acc, kvp))}";
+            var body = $"\nScoreDenominator; {DateTime.Now.ToString("HH:mm:ss")}; {map.Height * map.Width * term}; {(totalElapsed * 1_000_000_000.0 / Stopwatch.Frequency / 1_000_000.0).ToString("F2", CultureInfo.InvariantCulture)}; {elapsedValues.Aggregate("", (acc, kvp) => FormatElpsedTimeEntry(acc, kvp))}";
             var filename = $"ElapsedTime.csv";
             var fileInfo = new FileInfo(filename);
             if (!fileInfo.Exists && fileInfo.Directory.Exists)
@@ -73,7 +73,7 @@ namespace MapProcessing
                     File.AppendAllText(fileInfo.FullName, header + "\n");
 
                 File.AppendAllText(fileInfo.FullName, body);
-            }
+            }*/
         }
 
         private string FormatElpsedTimeEntry(string acc, KeyValuePair<string, long> kvp)
@@ -94,29 +94,17 @@ namespace MapProcessing
         /// </summary>
         private void ExecuteEpoch(Map map)
         {
-            var start = Stopwatch.GetTimestamp();
             plantSpawner.Execute(map);
-            //GameSimulation.elapsedValues["plant"] += Stopwatch.GetTimestamp() - start;
 
-            start = Stopwatch.GetTimestamp();
             moveProcessor.Execute(map);
-            //GameSimulation.elapsedValues["move"] += Stopwatch.GetTimestamp() - start;
 
-            start = Stopwatch.GetTimestamp();
             breedProcessor.Execute(map);
-            //GameSimulation.elapsedValues["breed"] += Stopwatch.GetTimestamp() - start;
 
-            start = Stopwatch.GetTimestamp();
             cleanupProcessor.Execute(map);
-            //GameSimulation.elapsedValues["clean"] += Stopwatch.GetTimestamp() - start;
 
-            start = Stopwatch.GetTimestamp();
             agingProcessor.Execute(map);
-            //GameSimulation.elapsedValues["aging"] += Stopwatch.GetTimestamp() - start;
 
-            start = Stopwatch.GetTimestamp();
             cleanupProcessor.Execute(map);
-            //GameSimulation.elapsedValues["clean2"] += Stopwatch.GetTimestamp() - start;
         }
     }
 }

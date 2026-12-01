@@ -103,7 +103,25 @@ namespace MapProcessing
         /// <summary>
         /// Set the cell type at the given index.
         /// </summary>
-        public void SetCellType(int index, CellType cellType) => _types[index] = (byte)cellType;
+        public void SetCellType(int index, CellType cellType)
+        {
+            var previousType = (CellType)_types[index];
+            if (previousType == cellType)
+            {
+                return;
+            }
+
+            _types[index] = (byte)cellType;
+
+            if (previousType == CellType.Empty)
+            {
+                RemoveFreePlantCell(index);
+            }
+            else if (cellType == CellType.Empty)
+            {
+                AddFreePlantCell(index);
+            }
+        }
 
         /// <summary>
         /// Set the saturation value at the given index.

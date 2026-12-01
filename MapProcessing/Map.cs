@@ -58,6 +58,18 @@ namespace MapProcessing
         /// </summary>
         public Random GetRandom() => _random;
 
+        public bool TryGetRandomFreePlantCellIndex(out int index)
+        {
+            if (_freePlantCellIndexes.Count == 0)
+            {
+                index = -1;
+                return false;
+            }
+
+            index = _freePlantCellIndexes[_random.Next(_freePlantCellIndexes.Count)];
+            return true;
+        }
+
         /// <summary>
         /// Get the list of current dead plants (for inspection/cleanup).
         /// </summary>

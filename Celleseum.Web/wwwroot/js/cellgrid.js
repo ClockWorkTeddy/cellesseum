@@ -215,6 +215,27 @@ export function startPlayback(canvasId, delay, dynamicDelay, mode, generations, 
     });
 }
 
+export function supportsCompressedFrames() {
+    return typeof DecompressionStream === "function";
+}
+
+export async function enqueueCompressedFrames(canvasId, compressed, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame) {
+    const config = grids.get(canvasId);
+    if (!config || !players.has(canvasId)) {
+        throw new Error("Cannot enqueue frames before playback is initialized.");
+    }
+
+    const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
+    const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    const arrayLength = plantCounts.length * config.gridWidth * config.gridHeight;
+    if (bytes.length !== arrayLength * 2) {
+        throw new Error("Decompressed frame batch has an invalid length.");
+    }
+
+    enqueueFrames(canvasId, bytes.subarray(0, arrayLength), bytes.subarray(arrayLength),
+        plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame);
+}
+
 export function enqueueFrames(canvasId, allTypes, allSaturation, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame) {
     const config = grids.get(canvasId);
     const player = players.get(canvasId);

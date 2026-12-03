@@ -4,6 +4,7 @@
 @using MapProcessing
 @using MessagePack
 @using Celleseum.Web.Components.Enums
+@using Celleseum.Web.Services
 @using System.Security.Claims
 @rendermode InteractiveServer
 @attribute [StreamRendering(true)]
@@ -232,7 +233,7 @@
     {
         if (firstRender)
         {
-            jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./js/cellgrid.js");
+            jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./js/cellgrid.js?v=2");
         }
 
         if (!gridInitialized && jsModule is not null)
@@ -310,12 +311,13 @@
             dotNetRef ??= DotNetObjectReference.Create(this);
 
             await jsModule.InvokeVoidAsync("startPlayback", "cellCanvas", animationDelayMilliseconds, dynamicDelayEnabled, simulationMode, generations, dotNetRef);
+            var supportsCompressedFrames = await jsModule.InvokeAsync<bool>("supportsCompressedFrames");
             await InvokeAsync(StateHasChanged);
 
             for (var i = 0; i < data.Count; i += BatchSize)
             {
                 var batch = data.GetRange(i, Math.Min(BatchSize, data.Count - i));
-                await QueueBatchAsync(batch);
+                await QueueBatchAsync(batch, supportsCompressedFrames);
                 transferredFrames = Math.Min(data.Count, i + batch.Count);
                 await InvokeAsync(StateHasChanged);
             }
@@ -404,7 +406,7 @@
         return batch;
     }
 
-    private async Task QueueBatchAsync(List<AreaData> batch)
+    private async Task QueueBatchAsync(List<AreaData> batch, bool supportsCompressedFrames)
     {
         if (jsModule is null || batch.Count == 0)
         {
@@ -447,12 +449,22 @@
             Buffer.BlockCopy(frame.Saturations, 0, allSaturation, offset, cellCount);
         }
 
+        var compressed = supportsCompressedFrames ? FrameBatchCompression.Compress(allTypes, allSaturation) : null;
+        if (compressed is not null && compressed.Length < (long)allTypes.Length + allSaturation.Length)
+        {
+            await jsModule.InvokeVoidAsync("enqueueCompressedFrames",
+                "cellCanvas", compressed,
+                plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame);
+        }
+        else
+        {
+            await jsModule.InvokeVoidAsync("enqueueFrames",
+                "cellCanvas", allTypes, allSaturation,
+                plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame);
+        }
+
         nextFrameStart += batch.Count;
         currentFrame = nextFrameStart - 1;
-
-        await jsModule.InvokeVoidAsync("enqueueFrames",
-            "cellCanvas", allTypes, allSaturation,
-            plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame);
 
         plantPlotHistory.AddRange(plantCounts);
         grazerPlotHistory.AddRange(grazerCounts);

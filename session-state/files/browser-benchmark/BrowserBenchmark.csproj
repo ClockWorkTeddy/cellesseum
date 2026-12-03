@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+	<TargetFramework>net10.0</TargetFramework>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+	<ProjectReference Include="D:\Work\Celleseum\MapProcessing\MapProcessing.csproj" />
+	<Compile Include="D:\Work\Celleseum\Celleseum.Web\Services\FrameBatchCompression.cs" Link="FrameBatchCompression.cs" />
+  </ItemGroup>
+</Project>

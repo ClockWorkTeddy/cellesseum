@@ -1,0 +1,81 @@
+@using System.Diagnostics
+@using Celleseum.Web.Services
+@using MapProcessing
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+<canvas id="cellCanvas"></canvas>
+<div id="status">@status</div>
+
+@code {
+    private string status = "starting";
+    private DotNetObjectReference<Benchmark>? dotNetRef;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            var module = await JS.InvokeAsync<IJSObjectReference>("import", "/js/cellgrid.js?v=2");
+            await module.InvokeAsync<bool>("initCanvas", "cellCanvas", 500, 500, 1, 0, 0);
+            var frames = new List<AreaData>();
+            foreach (var frame in Proccessor.ProcessMapFrames(new Map(500, 500), 500, Proccessor.GameMode.Simple, false, 2))
+            {
+                frames.Add(new AreaData { Types = (byte[])frame.Types.Clone(), Saturations = (byte[])frame.Saturations.Clone(), PlantCount = frame.PlantCount, GrazerCount = frame.GrazerCount, NormalizedScore = frame.NormalizedScore });
+            }
+            var compressed = Navigation.Uri.Contains("compressed=1", StringComparison.Ordinal);
+            dotNetRef = DotNetObjectReference.Create(this);
+            await module.InvokeVoidAsync("startPlayback", "cellCanvas", 1, false, "simple", 2, dotNetRef);
+            var sw = Stopwatch.StartNew();
+            var phase = new Stopwatch();
+            double copySeconds = 0, interopSeconds = 0, compressSeconds = 0;
+            long payload = 0;
+            for (int start = 0; start < frames.Count; start += 150)
+            {
+                phase.Restart();
+                int count = Math.Min(150, frames.Count - start);
+                var types = new byte[count * 250000];
+                var saturations = new byte[count * 250000];
+                var plants = new int[count];
+                var grazers = new int[count];
+                var scores = new int[count];
+                for (int i = 0; i < count; i++)
+                {
+                    var frame = frames[start + i];
+                    Buffer.BlockCopy(frame.Types, 0, types, i * 250000, 250000);
+                    Buffer.BlockCopy(frame.Saturations, 0, saturations, i * 250000, 250000);
+                    plants[i] = frame.PlantCount;
+                    grazers[i] = frame.GrazerCount;
+                    scores[i] = frame.NormalizedScore;
+                }
+                phase.Stop();
+                copySeconds += phase.Elapsed.TotalSeconds;
+                if (compressed)
+                {
+                    phase.Restart();
+                    var bytes = FrameBatchCompression.Compress(types, saturations);
+                    payload += bytes.Length;
+                    phase.Stop();
+                    compressSeconds += phase.Elapsed.TotalSeconds;
+                    phase.Restart();
+                    await module.InvokeVoidAsync("enqueueCompressedFrames", "cellCanvas", bytes, plants, grazers, scores, Array.Empty<int[]>(), start);
+                }
+                else
+                {
+                    payload += types.Length + saturations.Length;
+                    phase.Restart();
+                    await module.InvokeVoidAsync("enqueueFrames", "cellCanvas", types, saturations, plants, grazers, scores, Array.Empty<int[]>(), start);
+                }
+                phase.Stop();
+                interopSeconds += phase.Elapsed.TotalSeconds;
+            }
+            sw.Stop();
+            status = $"DONE frames={frames.Count} compressed={compressed} total_s={sw.Elapsed.TotalSeconds:F3} copy_s={copySeconds:F3} compress_s={compressSeconds:F3} interop_s={interopSeconds:F3} payload_MB={payload / 1000000.0:F2}";
+        }
+        catch (Exception ex)
+        {
+            status = "ERROR " + ex.ToString();
+        }
+        await InvokeAsync(StateHasChanged);
+    }
+}

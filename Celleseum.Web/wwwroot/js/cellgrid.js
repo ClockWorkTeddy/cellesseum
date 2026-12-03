@@ -219,7 +219,7 @@ export function supportsCompressedFrames() {
     return typeof DecompressionStream === "function";
 }
 
-export async function enqueueCompressedFrames(canvasId, compressed, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame) {
+export async function enqueueCompressedFrames(canvasId, compressed, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame, deltaEncoded = false) {
     const config = grids.get(canvasId);
     if (!config || !players.has(canvasId)) {
         throw new Error("Cannot enqueue frames before playback is initialized.");
@@ -227,9 +227,29 @@ export async function enqueueCompressedFrames(canvasId, compressed, plantCounts,
 
     const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
     const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
-    const arrayLength = plantCounts.length * config.gridWidth * config.gridHeight;
+    const cellCount = config.gridWidth * config.gridHeight;
+    const arrayLength = plantCounts.length * cellCount;
     if (bytes.length !== arrayLength * 2) {
         throw new Error("Decompressed frame batch has an invalid length.");
+    }
+
+    if (deltaEncoded) {
+        if (cellCount % 4 === 0) {
+            const words = new Uint32Array(bytes.buffer, bytes.byteOffset, bytes.byteLength / 4);
+            const frameWords = cellCount / 4;
+            const arrayWords = arrayLength / 4;
+            for (const base of [0, arrayWords]) {
+                for (let i = base + frameWords; i < base + arrayWords; i++) {
+                    words[i] ^= words[i - frameWords];
+                }
+            }
+        } else {
+            for (const base of [0, arrayLength]) {
+                for (let i = base + cellCount; i < base + arrayLength; i++) {
+                    bytes[i] ^= bytes[i - cellCount];
+                }
+            }
+        }
     }
 
     enqueueFrames(canvasId, bytes.subarray(0, arrayLength), bytes.subarray(arrayLength),

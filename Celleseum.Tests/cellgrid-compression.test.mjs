@@ -25,20 +25,34 @@ function createCanvas() {
     return { frames, stats, saturationStats };
 }
 
-async function play(compressed, mode) {
+function encodeDeltas(data, cellCount) {
+    const encoded = Uint8Array.from(data);
+    for (let i = encoded.length - 1; i >= cellCount; i--) {
+        encoded[i] ^= encoded[i - cellCount];
+    }
+    return encoded;
+}
+
+async function play(compressed, mode, delta = false, oddSize = false, splitBatches = false) {
     const { frames, stats, saturationStats } = createCanvas();
-    const types = Uint8Array.from([1, 0, 2, 0, 0, 1, 0, 2]);
-    const saturation = Uint8Array.from([2, 0, 3, 0, 0, 8, 0, 1]);
+    const types = Uint8Array.from(oddSize ? [1, 0, 2, 0, 1, 2] : [1, 0, 2, 0, 0, 1, 0, 2]);
+    const saturation = Uint8Array.from(oddSize ? [2, 0, 3, 0, 8, 1] : [2, 0, 3, 0, 0, 8, 0, 1]);
+    const cellCount = oddSize ? 3 : 4;
     const plantCounts = [1, 2], grazerCounts = [3, 4], scores = [5, 6];
     const saturationCounts = [[1, 2], [3, 4]];
     let complete;
     const completed = new Promise(resolve => { complete = resolve; });
     const dotNet = { invokeMethodAsync: method => { if (method === 'OnPlaybackComplete') complete(); return Promise.resolve(); } };
-    assert.equal(grid.initCanvas('canvas', 2, 2, 1, 0, 0), true);
+    assert.equal(grid.initCanvas('canvas', oddSize ? 3 : 2, oddSize ? 1 : 2, 1, 0, 0), true);
     grid.startPlayback('canvas', 1, false, mode, 3, dotNet);
     if (compressed) {
-        const bytes = gzipSync(Buffer.concat([types, saturation]));
-        await grid.enqueueCompressedFrames('canvas', bytes, plantCounts, grazerCounts, scores, saturationCounts, 0);
+        const batchSize = splitBatches ? 1 : 2;
+        for (let start = 0; start < 2; start += batchSize) {
+            const batchTypes = types.subarray(start * cellCount, (start + batchSize) * cellCount);
+            const batchSaturation = saturation.subarray(start * cellCount, (start + batchSize) * cellCount);
+            const bytes = gzipSync(Buffer.concat(delta ? [encodeDeltas(batchTypes, cellCount), encodeDeltas(batchSaturation, cellCount)] : [batchTypes, batchSaturation]));
+            await grid.enqueueCompressedFrames('canvas', bytes, plantCounts.slice(start, start + batchSize), grazerCounts.slice(start, start + batchSize), scores.slice(start, start + batchSize), saturationCounts.map(counts => counts.slice(start, start + batchSize)), start, delta);
+        }
     } else {
         grid.enqueueFrames('canvas', types, saturation, plantCounts, grazerCounts, scores, saturationCounts, 0);
     }
@@ -59,6 +73,20 @@ for (const mode of ['simple', 'mutation']) {
         assert.equal(actual.stats.grazers.textContent, 4);
         assert.equal(actual.stats.score.textContent, 6);
         assert.deepEqual(actual.saturationStats.map(stat => stat.textContent), [2, 4]);
+    });
+
+    for (const oddSize of [false, true]) {
+        test(`delta frames preserve ${mode} playback with ${oddSize ? 'odd' : 'aligned'} cell counts`, async () => {
+            const expected = await play(false, mode, false, oddSize);
+            const actual = await play(true, mode, true, oddSize);
+            assert.equal(actual.frames.length, 2);
+            assert.notDeepEqual(actual.frames[0], actual.frames[1]);
+            assert.deepEqual(actual, expected);
+        });
+    }
+
+    test(`independent delta batches preserve ${mode} playback`, async () => {
+        assert.deepEqual(await play(true, mode, true, false, true), await play(false, mode));
     });
 }
 

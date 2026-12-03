@@ -233,7 +233,7 @@
     {
         if (firstRender)
         {
-            jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./js/cellgrid.js?v=2");
+            jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./js/cellgrid.js?v=3");
         }
 
         if (!gridInitialized && jsModule is not null)
@@ -449,12 +449,36 @@
             Buffer.BlockCopy(frame.Saturations, 0, allSaturation, offset, cellCount);
         }
 
-        var compressed = supportsCompressedFrames ? FrameBatchCompression.Compress(allTypes, allSaturation) : null;
+        byte[]? compressed = null;
+        var deltaEncoded = supportsCompressedFrames && batch.Count > 1;
+        if (supportsCompressedFrames)
+        {
+            if (deltaEncoded)
+            {
+                FrameBatchCompression.EncodeDeltas(allTypes, cellCount);
+                FrameBatchCompression.EncodeDeltas(allSaturation, cellCount);
+            }
+
+            compressed = FrameBatchCompression.Compress(allTypes, allSaturation);
+            if (deltaEncoded && compressed.Length >= (long)allTypes.Length + allSaturation.Length)
+            {
+                for (var i = 0; i < batch.Count; i++)
+                {
+                    var offset = i * cellCount;
+                    Buffer.BlockCopy(batch[i].Types, 0, allTypes, offset, cellCount);
+                    Buffer.BlockCopy(batch[i].Saturations, 0, allSaturation, offset, cellCount);
+                }
+
+                deltaEncoded = false;
+                compressed = FrameBatchCompression.Compress(allTypes, allSaturation);
+            }
+        }
+
         if (compressed is not null && compressed.Length < (long)allTypes.Length + allSaturation.Length)
         {
             await jsModule.InvokeVoidAsync("enqueueCompressedFrames",
                 "cellCanvas", compressed,
-                plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame);
+                plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame, deltaEncoded);
         }
         else
         {

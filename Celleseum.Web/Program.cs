@@ -9,7 +9,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
-using System.Net;
 using System.Security.Claims;
 using System.Text;
 using System.Threading.RateLimiting;
@@ -112,9 +111,6 @@ builder.Services.AddHttpClient<MapClient>(client =>
     var configured = builder.Configuration["Api:BaseAddress"];
     client.BaseAddress = new Uri(configured ?? "http://apiservice:8080");
     client.Timeout = TimeSpan.FromSeconds(60);
-}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
-{
-    AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Brotli
 });
 
 var app = builder.Build();

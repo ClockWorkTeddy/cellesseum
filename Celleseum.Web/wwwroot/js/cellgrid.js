@@ -232,7 +232,6 @@ export async function enqueueCompressedFrames(canvasId, compressed, plantCounts,
 
     setTransferStage("Processing batch in browser...");
     await new Promise(resolve => setTimeout(resolve, 0));
-    const startedAt = performance.now();
     const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
     const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
     const cellCount = config.gridWidth * config.gridHeight;
@@ -262,15 +261,40 @@ export async function enqueueCompressedFrames(canvasId, compressed, plantCounts,
 
     enqueueFrames(canvasId, bytes.subarray(0, arrayLength), bytes.subarray(arrayLength),
         plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame);
-    return performance.now() - startedAt;
+}
+
+export async function fetchAndEnqueueFrames(canvasId, token, compressed, deltaEncoded, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 55000);
+    let bytes;
+    try {
+        const response = await fetch(new URL("playback/batch", document.baseURI), {
+            headers: { "X-Frame-Batch-Token": token },
+            cache: "no-store",
+            signal: controller.signal
+        });
+        if (!response.ok) throw new Error(`Frame batch request failed: HTTP ${response.status}`);
+        bytes = new Uint8Array(await response.arrayBuffer());
+    } finally {
+        clearTimeout(timeout);
+    }
+
+    if (compressed) {
+        return await enqueueCompressedFrames(canvasId, bytes, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame, deltaEncoded);
+    }
+
+    const config = grids.get(canvasId);
+    if (!config || !players.has(canvasId)) throw new Error("Cannot enqueue frames before playback is initialized.");
+    const arrayLength = plantCounts.length * config.gridWidth * config.gridHeight;
+    if (bytes.length !== arrayLength * 2) throw new Error("Frame batch has an invalid length.");
+    return await enqueueFramesWithStage(canvasId, bytes.subarray(0, arrayLength), bytes.subarray(arrayLength),
+        plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame);
 }
 
 export async function enqueueFramesWithStage(canvasId, allTypes, allSaturation, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame) {
     setTransferStage("Processing batch in browser...");
     await new Promise(resolve => setTimeout(resolve, 0));
-    const startedAt = performance.now();
     enqueueFrames(canvasId, allTypes, allSaturation, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame);
-    return performance.now() - startedAt;
 }
 
 export function enqueueFrames(canvasId, allTypes, allSaturation, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame) {

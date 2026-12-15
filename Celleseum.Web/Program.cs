@@ -100,6 +100,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddCascadingAuthenticationState();
 builder.Services.Configure<SmtpSettings>(builder.Configuration.GetSection(SmtpSettings.SectionName));
 builder.Services.AddScoped<IAccountEmailSender, SmtpAccountEmailSender>();
+builder.Services.AddSingleton<FrameBatchTransferStore>();
 
 // Forward client IP from incoming request to outgoing API calls
 builder.Services.AddHttpContextAccessor();
@@ -153,6 +154,7 @@ app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
 app.MapDefaultEndpoints();
+app.MapFrameBatchTransferEndpoint();
 
 app.MapPost("/Account/Login/Local", async (HttpContext context, SignInManager<ApplicationUser> signInManager) =>
 {

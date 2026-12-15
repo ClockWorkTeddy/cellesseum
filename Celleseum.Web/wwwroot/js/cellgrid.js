@@ -219,12 +219,20 @@ export function supportsCompressedFrames() {
     return typeof DecompressionStream === "function";
 }
 
+export function setTransferStage(message) {
+    const stage = document.getElementById("transfer-stage");
+    if (stage) stage.textContent = message;
+}
+
 export async function enqueueCompressedFrames(canvasId, compressed, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame, deltaEncoded = false) {
     const config = grids.get(canvasId);
     if (!config || !players.has(canvasId)) {
         throw new Error("Cannot enqueue frames before playback is initialized.");
     }
 
+    setTransferStage("Processing batch in browser...");
+    await new Promise(resolve => setTimeout(resolve, 0));
+    const startedAt = performance.now();
     const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
     const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
     const cellCount = config.gridWidth * config.gridHeight;
@@ -254,6 +262,15 @@ export async function enqueueCompressedFrames(canvasId, compressed, plantCounts,
 
     enqueueFrames(canvasId, bytes.subarray(0, arrayLength), bytes.subarray(arrayLength),
         plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame);
+    return performance.now() - startedAt;
+}
+
+export async function enqueueFramesWithStage(canvasId, allTypes, allSaturation, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame) {
+    setTransferStage("Processing batch in browser...");
+    await new Promise(resolve => setTimeout(resolve, 0));
+    const startedAt = performance.now();
+    enqueueFrames(canvasId, allTypes, allSaturation, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame);
+    return performance.now() - startedAt;
 }
 
 export function enqueueFrames(canvasId, allTypes, allSaturation, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame) {

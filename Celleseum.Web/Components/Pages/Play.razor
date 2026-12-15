@@ -5,6 +5,7 @@
 @using MessagePack
 @using Celleseum.Web.Components.Enums
 @using Celleseum.Web.Services
+@using System.Diagnostics
 @using System.Security.Claims
 @rendermode InteractiveServer
 @attribute [StreamRendering(true)]
@@ -44,11 +45,23 @@
         @if (isLoading || isTransferring)
         {
             <div class="sim-loading-overlay">
-                <div class="sim-loading-label">@(isLoading ? "Simulating..." : "Transferring to browser...")</div>
+                <div class="sim-loading-label">@(isLoading ? "Simulating..." : "Preparing playback...")</div>
+                @if (isTransferring)
+                {
+                    <div id="transfer-stage" class="sim-loading-stage" role="status" aria-live="polite">Preparing playback...</div>
+                    <div class="sim-loading-phases">Server preparation - Transfer - Browser processing</div>
+                }
                 <div class="sim-progress-track">
                     <div class="sim-progress-fill" style="width:@ProgressPercent%"></div>
                 </div>
                 <div class="sim-loading-counter">@ProgressCurrent / @ProgressTotal frames</div>
+            </div>
+        }
+        @if (measuredBatches > 0)
+        {
+            <div class="transfer-timings">
+                <label for="transfer-timings">Transfer timings (@(isTransferring ? "in progress" : "last run")) - select and copy:</label>
+                <textarea id="transfer-timings" readonly rows="6" spellcheck="false">@TransferTimingSummary</textarea>
             </div>
         }
         <PlaybackControls
@@ -124,6 +137,12 @@
     private int loadedFrames;
     private bool isTransferring;
     private int transferredFrames;
+    private int measuredBatches;
+    private long measuredPayloadBytes;
+    private double preparationMilliseconds;
+    private double interopMilliseconds;
+    private double browserMilliseconds;
+    private readonly Stopwatch transferTimer = new();
     private bool isAnimating;
     private bool isPaused;
     private bool isCompleted;
@@ -189,6 +208,14 @@
 
     private int ProgressPercent => Math.Min(100, ProgressCurrent * 100 / ProgressTotal);
 
+    private string TransferTimingSummary =>
+        $"Frames: {transferredFrames} / {data.Count}, batches: {measuredBatches}, frame payload: {measuredPayloadBytes:N0} bytes\n" +
+        $"Overall browser transfer: {transferTimer.Elapsed.TotalMilliseconds:F0} ms\n" +
+        $"Server preparation: {preparationMilliseconds:F0} ms\n" +
+        $"JS interop round-trip: {interopMilliseconds:F0} ms\n" +
+        $"Browser processing (included in round-trip): {browserMilliseconds:F0} ms\n" +
+        $"Other interop/wait time (estimated): {Math.Max(0, interopMilliseconds - browserMilliseconds):F0} ms";
+
     private async Task HandleBackAsync()
     {
         if (!string.IsNullOrWhiteSpace(BackUrl))
@@ -233,7 +260,7 @@
     {
         if (firstRender)
         {
-            jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./js/cellgrid.js?v=3");
+            jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./js/cellgrid.js?v=5");
         }
 
         if (!gridInitialized && jsModule is not null)
@@ -253,6 +280,12 @@
         isTransferring = false;
         loadedFrames = 0;
         transferredFrames = 0;
+        measuredBatches = 0;
+        measuredPayloadBytes = 0;
+        preparationMilliseconds = 0;
+        interopMilliseconds = 0;
+        browserMilliseconds = 0;
+        transferTimer.Reset();
         isCompleted = false;
         isPaused = false;
         showDownloadButton = false;
@@ -302,6 +335,7 @@
             isLoading = false;
             isTransferring = true;
             transferredFrames = 0;
+            transferTimer.Start();
             await InvokeAsync(StateHasChanged);
 
             // Phase 2: all frames are in memory — queue them to JS in batches and play.
@@ -322,6 +356,7 @@
                 await InvokeAsync(StateHasChanged);
             }
 
+            transferTimer.Stop();
             isTransferring = false;
             await InvokeAsync(StateHasChanged);
 
@@ -332,6 +367,7 @@
         }
         finally
         {
+            transferTimer.Stop();
             isLoading = false;
             isTransferring = false;
             isAnimating = false;
@@ -413,6 +449,8 @@
             return;
         }
 
+        await jsModule.InvokeVoidAsync("setTransferStage", "Preparing batch on server...");
+        var preparationTimer = Stopwatch.StartNew();
         var startFrame = nextFrameStart;
         var cellCount = gridWidth * gridHeight;
         var allTypes = new byte[batch.Count * cellCount];
@@ -474,18 +512,24 @@
             }
         }
 
-        if (compressed is not null && compressed.Length < (long)allTypes.Length + allSaturation.Length)
-        {
-            await jsModule.InvokeVoidAsync("enqueueCompressedFrames",
-                "cellCanvas", compressed,
-                plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame, deltaEncoded);
-        }
-        else
-        {
-            await jsModule.InvokeVoidAsync("enqueueFrames",
+        preparationTimer.Stop();
+        var usesCompression = compressed is not null && compressed.Length < (long)allTypes.Length + allSaturation.Length;
+        var payloadBytes = usesCompression ? compressed!.Length : (long)allTypes.Length + allSaturation.Length;
+        await jsModule.InvokeVoidAsync("setTransferStage", "Sending batch to browser...");
+        var interopTimer = Stopwatch.StartNew();
+        var browserTime = usesCompression
+            ? await jsModule.InvokeAsync<double>("enqueueCompressedFrames",
+                "cellCanvas", compressed!,
+                plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame, deltaEncoded)
+            : await jsModule.InvokeAsync<double>("enqueueFramesWithStage",
                 "cellCanvas", allTypes, allSaturation,
                 plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame);
-        }
+        interopTimer.Stop();
+        preparationMilliseconds += preparationTimer.Elapsed.TotalMilliseconds;
+        interopMilliseconds += interopTimer.Elapsed.TotalMilliseconds;
+        browserMilliseconds += browserTime;
+        measuredPayloadBytes += payloadBytes;
+        measuredBatches++;
 
         nextFrameStart += batch.Count;
         currentFrame = nextFrameStart - 1;

@@ -43,10 +43,10 @@
           NormalizedScore="@CurrentFrame?.NormalizedScore"
           CanDownload="@showDownloadButton"
           OnDownload="DownloadPlayedMapAsync" />
-        @if (isLoading || isTransferring)
+        @if (isLoading || isTransferring || isAnimating)
         {
             <div class="sim-loading-overlay">
-                <div class="sim-loading-label">@(isLoading ? "Simulating..." : "Preparing playback...")</div>
+                <div class="sim-loading-label">@(isLoading ? "Simulating..." : isTransferring ? "Preparing playback..." : "Playing...")</div>
                 @if (isTransferring)
                 {
                     <div id="transfer-stage" class="sim-loading-stage" role="status" aria-live="polite">Preparing playback...</div>

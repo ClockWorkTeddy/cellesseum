@@ -224,7 +224,49 @@ export function setTransferStage(message) {
     if (stage) stage.textContent = message;
 }
 
-export async function enqueueCompressedFrames(canvasId, compressed, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame, deltaEncoded = false) {
+export function decodeSparseDeltas(encoded, cellCount, frameCount) {
+    if (!Number.isSafeInteger(cellCount) || cellCount <= 0 || !Number.isSafeInteger(frameCount) || frameCount <= 0) {
+        throw new Error("Invalid sparse frame dimensions.");
+    }
+    const arrayLength = cellCount * frameCount;
+    const decoded = new Uint8Array(arrayLength * 2);
+    let source = 0;
+    function readLength() {
+        let length = 0;
+        let factor = 1;
+        for (let i = 0; i < 5; i++) {
+            if (source >= encoded.length) throw new Error("Truncated sparse frame batch.");
+            const value = encoded[source++];
+            length += (value & 127) * factor;
+            if (length > 2147483647) throw new Error("Invalid sparse run length.");
+            if (value < 128) return length;
+            factor *= 128;
+        }
+        throw new Error("Invalid sparse run length.");
+    }
+    for (const base of [0, arrayLength]) {
+        if (source + cellCount > encoded.length) throw new Error("Truncated sparse first frame.");
+        decoded.set(encoded.subarray(source, source + cellCount), base);
+        source += cellCount;
+        let target = base + cellCount;
+        const end = base + arrayLength;
+        while (target < end) {
+            const zeros = readLength();
+            const literals = readLength();
+            if (zeros + literals === 0 || zeros + literals > end - target || source + literals > encoded.length) {
+                throw new Error("Invalid sparse frame run.");
+            }
+            target += zeros;
+            decoded.set(encoded.subarray(source, source + literals), target);
+            source += literals;
+            target += literals;
+        }
+    }
+    if (source !== encoded.length) throw new Error("Trailing sparse frame data.");
+    return decoded;
+}
+
+export async function enqueueCompressedFrames(canvasId, compressed, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame, deltaEncoded = false, sparseEncoded = false) {
     const config = grids.get(canvasId);
     if (!config || !players.has(canvasId)) {
         throw new Error("Cannot enqueue frames before playback is initialized.");
@@ -234,9 +276,13 @@ export async function enqueueCompressedFrames(canvasId, compressed, plantCounts,
     await new Promise(resolve => setTimeout(resolve, 0));
     const processingStarted = performance.now();
     const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
-    const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    let bytes = new Uint8Array(await new Response(stream).arrayBuffer());
     const cellCount = config.gridWidth * config.gridHeight;
     const arrayLength = plantCounts.length * cellCount;
+    if (sparseEncoded) {
+        if (!deltaEncoded) throw new Error("Sparse batches require delta encoding.");
+        bytes = decodeSparseDeltas(bytes, cellCount, plantCounts.length);
+    }
     if (bytes.length !== arrayLength * 2) {
         throw new Error("Decompressed frame batch has an invalid length.");
     }
@@ -265,7 +311,7 @@ export async function enqueueCompressedFrames(canvasId, compressed, plantCounts,
     return performance.now() - processingStarted;
 }
 
-export async function fetchAndEnqueueFrames(canvasId, token, compressed, deltaEncoded, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame) {
+export async function fetchAndEnqueueFrames(canvasId, token, compressed, deltaEncoded, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame, sparseEncoded = false) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 55000);
     let bytes;
@@ -285,7 +331,7 @@ export async function fetchAndEnqueueFrames(canvasId, token, compressed, deltaEn
 
     let browserMilliseconds;
     if (compressed) {
-        browserMilliseconds = await enqueueCompressedFrames(canvasId, bytes, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame, deltaEncoded);
+        browserMilliseconds = await enqueueCompressedFrames(canvasId, bytes, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame, deltaEncoded, sparseEncoded);
     } else {
         const config = grids.get(canvasId);
         if (!config || !players.has(canvasId)) throw new Error("Cannot enqueue frames before playback is initialized.");

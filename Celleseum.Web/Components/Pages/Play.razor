@@ -277,7 +277,7 @@
     {
         if (firstRender)
         {
-            jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./js/cellgrid.js?v=7");
+            jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./js/cellgrid.js?v=8");
         }
 
         if (!gridInitialized && jsModule is not null)
@@ -508,6 +508,7 @@
         }
 
         byte[]? compressed = null;
+        var sparseEncoded = false;
         var deltaEncoded = supportsCompressedFrames && batch.Count > 1;
         if (supportsCompressedFrames)
         {
@@ -517,7 +518,11 @@
                 FrameBatchCompression.EncodeDeltas(allSaturation, cellCount);
             }
 
-            compressed = FrameBatchCompression.Compress(allTypes, allSaturation);
+            compressed = deltaEncoded
+                ? FrameBatchCompression.CompressSparseDeltas(allTypes, allSaturation, cellCount)
+                : null;
+            sparseEncoded = compressed is not null;
+            compressed ??= FrameBatchCompression.Compress(allTypes, allSaturation);
             if (deltaEncoded && compressed.Length >= (long)allTypes.Length + allSaturation.Length)
             {
                 for (var i = 0; i < batch.Count; i++)
@@ -528,6 +533,7 @@
                 }
 
                 deltaEncoded = false;
+                sparseEncoded = false;
                 compressed = FrameBatchCompression.Compress(allTypes, allSaturation);
             }
         }
@@ -545,7 +551,7 @@
         {
             var transferMetrics = await jsModule.InvokeAsync<BatchTransferMetrics>("fetchAndEnqueueFrames",
                 "cellCanvas", token, usesCompression, deltaEncoded,
-                plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame);
+                plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame, sparseEncoded);
             interopTimer.Stop();
             interopMilliseconds += interopTimer.Elapsed.TotalMilliseconds;
             fetchMilliseconds += transferMetrics.FetchMilliseconds;
@@ -554,7 +560,7 @@
             receivedPayloadBytes += transferMetrics.ResponseBytes;
             measuredBatches++;
             batchTransferDetails.Add(
-                $"Batch {measuredBatches}: {transferMetrics.ResponseBytes:N0} bytes, fetch {transferMetrics.FetchMilliseconds:F0} ms, browser {transferMetrics.BrowserMilliseconds:F0} ms");
+                $"Batch {measuredBatches}: {transferMetrics.ResponseBytes:N0} bytes, fetch {transferMetrics.FetchMilliseconds:F0} ms, browser {transferMetrics.BrowserMilliseconds:F0} ms, encoding {(usesCompression ? sparseEncoded ? "sparse delta + gzip" : deltaEncoded ? "dense delta + gzip" : "gzip" : "raw")}");
         }
         finally
         {

@@ -62,7 +62,7 @@
         {
             <div class="transfer-timings">
                 <label for="transfer-timings">Transfer timings (@(isTransferring ? "in progress" : "last run")) - select and copy:</label>
-                <textarea id="transfer-timings" readonly rows="6" spellcheck="false">@TransferTimingSummary</textarea>
+                <textarea id="transfer-timings" readonly rows="12" spellcheck="false">@TransferTimingSummary</textarea>
             </div>
         }
         <PlaybackControls
@@ -140,9 +140,12 @@
     private int transferredFrames;
     private int measuredBatches;
     private long measuredPayloadBytes;
+    private long receivedPayloadBytes;
     private double preparationMilliseconds;
     private double interopMilliseconds;
+    private double fetchMilliseconds;
     private double browserMilliseconds;
+    private readonly List<string> batchTransferDetails = new();
     private readonly Stopwatch transferTimer = new();
     private bool isAnimating;
     private bool isPaused;
@@ -209,13 +212,26 @@
 
     private int ProgressPercent => Math.Min(100, ProgressCurrent * 100 / ProgressTotal);
 
+    private sealed class BatchTransferMetrics
+    {
+        public BatchTransferMetrics() { }
+
+        public double FetchMilliseconds { get; set; }
+        public long ResponseBytes { get; set; }
+        public double BrowserMilliseconds { get; set; }
+    }
+
     private string TransferTimingSummary =>
-        $"Frames: {transferredFrames} / {data.Count}, batches: {measuredBatches}, frame payload: {measuredPayloadBytes:N0} bytes\n" +
+        $"Frames: {transferredFrames} / {data.Count}, batches: {measuredBatches}, prepared frame payload: {measuredPayloadBytes:N0} bytes\n" +
+        $"HTTP response payload: {receivedPayloadBytes:N0} bytes\n" +
         $"Overall browser transfer: {transferTimer.Elapsed.TotalMilliseconds:F0} ms\n" +
         $"Server preparation: {preparationMilliseconds:F0} ms\n" +
+        $"Batch HTTP fetch + body read: {fetchMilliseconds:F0} ms\n" +
         $"JS interop round-trip: {interopMilliseconds:F0} ms\n" +
         $"Browser processing (included in round-trip): {browserMilliseconds:F0} ms\n" +
-        $"Other interop/wait time (estimated): {Math.Max(0, interopMilliseconds - browserMilliseconds):F0} ms";
+        $"Other interop/wait time (estimated): {Math.Max(0, interopMilliseconds - fetchMilliseconds - browserMilliseconds):F0} ms\n" +
+        "Per batch (HTTP bytes, fetch + body read, browser processing):\n" +
+        string.Join("\n", batchTransferDetails);
 
     private async Task HandleBackAsync()
     {
@@ -283,9 +299,12 @@
         transferredFrames = 0;
         measuredBatches = 0;
         measuredPayloadBytes = 0;
+        receivedPayloadBytes = 0;
         preparationMilliseconds = 0;
         interopMilliseconds = 0;
+        fetchMilliseconds = 0;
         browserMilliseconds = 0;
+        batchTransferDetails.Clear();
         transferTimer.Reset();
         isCompleted = false;
         isPaused = false;
@@ -524,14 +543,18 @@
             : FrameTransfers.Add(allTypes, allSaturation);
         try
         {
-            var browserTime = await jsModule.InvokeAsync<double>("fetchAndEnqueueFrames",
+            var transferMetrics = await jsModule.InvokeAsync<BatchTransferMetrics>("fetchAndEnqueueFrames",
                 "cellCanvas", token, usesCompression, deltaEncoded,
                 plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame);
             interopTimer.Stop();
             interopMilliseconds += interopTimer.Elapsed.TotalMilliseconds;
-            browserMilliseconds += browserTime;
+            fetchMilliseconds += transferMetrics.FetchMilliseconds;
+            browserMilliseconds += transferMetrics.BrowserMilliseconds;
             measuredPayloadBytes += payloadBytes;
+            receivedPayloadBytes += transferMetrics.ResponseBytes;
             measuredBatches++;
+            batchTransferDetails.Add(
+                $"Batch {measuredBatches}: {transferMetrics.ResponseBytes:N0} bytes, fetch {transferMetrics.FetchMilliseconds:F0} ms, browser {transferMetrics.BrowserMilliseconds:F0} ms");
         }
         finally
         {

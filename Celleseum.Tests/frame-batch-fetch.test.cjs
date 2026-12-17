@@ -38,7 +38,10 @@ test('HTTP batch fetch handles gzip deltas, plain frames, and request failures',
         return new Response(body, { status });
     };
 
-    await grid.fetchAndEnqueueFrames('grid', 'one-use-token', true, true, [1, 2], [1, 1], [0, 0], [], 0);
+    const compressedMetrics = await grid.fetchAndEnqueueFrames('grid', 'one-use-token', true, true, [1, 2], [1, 1], [0, 0], [], 0);
+    assert.equal(compressedMetrics.responseBytes, body.length);
+    assert.ok(compressedMetrics.fetchMilliseconds >= 0);
+    assert.ok(compressedMetrics.browserMilliseconds >= 0);
     grid.completePlayback('grid');
     grid.pausePlayback('grid');
     grid.stepPlayback('grid');
@@ -47,7 +50,10 @@ test('HTTP batch fetch handles gzip deltas, plain frames, and request failures',
     grid.startPlayback('grid', 1000, false, 'simple', 2, { invokeMethodAsync() {} });
     frames.length = 0;
     body = Buffer.from([0, 1, 0, 8]);
-    await grid.fetchAndEnqueueFrames('grid', 'one-use-token', false, false, [1], [1], [0], [], 0);
+    const plainMetrics = await grid.fetchAndEnqueueFrames('grid', 'one-use-token', false, false, [1], [1], [0], [], 0);
+    assert.equal(plainMetrics.responseBytes, body.length);
+    assert.ok(plainMetrics.fetchMilliseconds >= 0);
+    assert.ok(plainMetrics.browserMilliseconds >= 0);
     grid.completePlayback('grid');
     grid.pausePlayback('grid');
     assert.deepEqual(frames, [[0x40000000, 0xff33bb00]]);

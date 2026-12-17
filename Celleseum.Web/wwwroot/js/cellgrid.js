@@ -269,6 +269,7 @@ export async function fetchAndEnqueueFrames(canvasId, token, compressed, deltaEn
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 55000);
     let bytes;
+    const fetchStarted = performance.now();
     try {
         const response = await fetch(new URL("playback/batch", document.baseURI), {
             headers: { "X-Frame-Batch-Token": token },
@@ -280,17 +281,21 @@ export async function fetchAndEnqueueFrames(canvasId, token, compressed, deltaEn
     } finally {
         clearTimeout(timeout);
     }
+    const fetchMilliseconds = performance.now() - fetchStarted;
 
+    let browserMilliseconds;
     if (compressed) {
-        return await enqueueCompressedFrames(canvasId, bytes, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame, deltaEncoded);
+        browserMilliseconds = await enqueueCompressedFrames(canvasId, bytes, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame, deltaEncoded);
+    } else {
+        const config = grids.get(canvasId);
+        if (!config || !players.has(canvasId)) throw new Error("Cannot enqueue frames before playback is initialized.");
+        const arrayLength = plantCounts.length * config.gridWidth * config.gridHeight;
+        if (bytes.length !== arrayLength * 2) throw new Error("Frame batch has an invalid length.");
+        browserMilliseconds = await enqueueFramesWithStage(canvasId, bytes.subarray(0, arrayLength), bytes.subarray(arrayLength),
+            plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame);
     }
 
-    const config = grids.get(canvasId);
-    if (!config || !players.has(canvasId)) throw new Error("Cannot enqueue frames before playback is initialized.");
-    const arrayLength = plantCounts.length * config.gridWidth * config.gridHeight;
-    if (bytes.length !== arrayLength * 2) throw new Error("Frame batch has an invalid length.");
-    return await enqueueFramesWithStage(canvasId, bytes.subarray(0, arrayLength), bytes.subarray(arrayLength),
-        plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame);
+    return { fetchMilliseconds, responseBytes: bytes.byteLength, browserMilliseconds };
 }
 
 export async function enqueueFramesWithStage(canvasId, allTypes, allSaturation, plantCounts, grazerCounts, score, grazerSaturationCounts, startFrame) {

@@ -43,7 +43,7 @@
           NormalizedScore="@CurrentFrame?.NormalizedScore"
           CanDownload="@showDownloadButton"
           OnDownload="DownloadPlayedMapAsync"
-          TransferTimings="@(measuredBatches > 0 ? TransferTimingSummary : null)" />
+          TransferTimings="@(!isLoading && !isTransferring && measuredBatches > 0 && transferredFrames == data.Count ? TransferTimingSummary : null)" />
         @if (isLoading || isTransferring || isAnimating)
         {
             <div class="sim-loading-overlay">
@@ -216,8 +216,10 @@
     }
 
     private string TransferTimingSummary =>
+        $"Timestamp (UTC): {DateTime.UtcNow:O}\n" +
         $"Frames: {transferredFrames} / {data.Count}, batches: {measuredBatches}, prepared frame payload: {measuredPayloadBytes:N0} bytes\n" +
         $"HTTP response payload: {receivedPayloadBytes:N0} bytes\n" +
+        $"API simulation calculation ms: {(data.LastOrDefault()?.SimulationCalculationMilliseconds is double calculationMs ? $"{calculationMs:F0}" : "unavailable")} for {(long)gridWidth * gridHeight * data.Count} units\n" +
         $"Overall browser transfer: {transferTimer.Elapsed.TotalMilliseconds:F0} ms\n" +
         $"Server preparation: {preparationMilliseconds:F0} ms\n" +
         $"Batch HTTP fetch + body read: {fetchMilliseconds:F0} ms\n" +

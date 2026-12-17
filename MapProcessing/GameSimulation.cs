@@ -29,7 +29,10 @@ namespace MapProcessing
         /// <summary>
         /// Generate simulation frames over the specified number of epochs.
         /// </summary>
-        public IEnumerable<AreaData> GenerateFrames(Map map, int term)
+        public IEnumerable<AreaData> GenerateFrames(Map map, int term) =>
+            GenerateFrames(map, term, TimeProvider.System);
+
+        internal IEnumerable<AreaData> GenerateFrames(Map map, int term, TimeProvider timeProvider)
         {
             elapsedValues["loop"] = 0;
             elapsedValues["epoch"] = 0;
@@ -41,6 +44,8 @@ namespace MapProcessing
             //elapsedValues["clean2"] = 0;
             const int spawnThreshold = 1;
             var time = Stopwatch.GetTimestamp();
+            var calculationElapsed = TimeSpan.Zero;
+            var calculationStart = timeProvider.GetTimestamp();
             for (int i = 0; i < term && (i <= spawnThreshold || map.HasGrazers()); i++)
             {
                 var start = Stopwatch.GetTimestamp();
@@ -50,8 +55,13 @@ namespace MapProcessing
                 ExecuteEpoch(map);
                 //GameSimulation.elapsedValues["epoch"] += Stopwatch.GetTimestamp() - start2;
 
-                yield return map.SnapShotArea(IncludeGrazerCountsBySaturation, GrazerSaturationLevelCount);
+                var frame = map.SnapShotArea(IncludeGrazerCountsBySaturation, GrazerSaturationLevelCount);
+                calculationElapsed += timeProvider.GetElapsedTime(calculationStart);
+                frame.SimulationCalculationMilliseconds = calculationElapsed.TotalMilliseconds;
+                yield return frame;
 
+                // Resume timing only after the consumer finishes processing the yielded frame.
+                calculationStart = timeProvider.GetTimestamp();
                 map.IncrementEpoch();
                 //GameSimulation.elapsedValues["loop"] += Stopwatch.GetTimestamp() - start;
             }/*

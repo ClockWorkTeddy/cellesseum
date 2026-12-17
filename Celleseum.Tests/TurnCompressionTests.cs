@@ -44,6 +44,8 @@ public class TurnCompressionTests
             var frame = Assert.Single(Assert.IsType<List<AreaData>>(frames));
             Assert.Equal(400, frame.Types.Length);
             Assert.Equal(400, frame.Saturations.Length);
+            Assert.NotNull(frame.SimulationCalculationMilliseconds);
+            Assert.True(frame.SimulationCalculationMilliseconds >= 0);
         }
 
         using var decompressionClient = new HttpClient(new HttpClientHandler
@@ -58,6 +60,8 @@ public class TurnCompressionTests
         }
         Assert.Equal(2, streamedFrames.Count);
         Assert.All(streamedFrames, frame => Assert.Equal(400, frame.Types.Length));
+        Assert.All(streamedFrames, frame => Assert.NotNull(frame.SimulationCalculationMilliseconds));
+        Assert.True(streamedFrames[1].SimulationCalculationMilliseconds >= streamedFrames[0].SimulationCalculationMilliseconds);
 
         using var download = new HttpRequestMessage(HttpMethod.Get, "/turn/20/20/download?terms=1");
         download.Headers.AcceptEncoding.Add(new StringWithQualityHeaderValue("gzip"));

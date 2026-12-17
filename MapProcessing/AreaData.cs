@@ -13,5 +13,6 @@ namespace MapProcessing
         [Key(5)] public int[]? GrazerCountsBySaturation { get; set; }
         [Key(6)] public byte[] Types { get; set; } = Array.Empty<byte>();
         [Key(7)] public byte[] Saturations { get; set; } = Array.Empty<byte>();
+        [Key(8)] public double? SimulationCalculationMilliseconds { get; set; }
     }
 }

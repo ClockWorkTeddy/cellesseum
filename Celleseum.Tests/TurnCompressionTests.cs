@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using Celleseum.Web;
@@ -8,7 +9,7 @@ namespace Celleseum.Tests;
 public class TurnCompressionTests
 {
     [Fact]
-    public async Task TurnReturnsUncompressedFramesEvenWhenCompressionIsRequested()
+    public async Task TurnNegotiatesCompressionAndPreservesFrames()
     {
         var cancellationToken = TestContext.Current.CancellationToken;
         var appHost = await DistributedApplicationTestingBuilder.CreateAsync<Projects.Celleseum_AppHost>(cancellationToken);
@@ -24,17 +25,32 @@ public class TurnCompressionTests
             request.Headers.AcceptEncoding.Add(new StringWithQualityHeaderValue(encoding));
             using var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
             response.EnsureSuccessStatusCode();
-            Assert.Empty(response.Content.Headers.ContentEncoding);
+            Assert.Contains("Accept-Encoding", response.Headers.Vary);
+
+            if (encoding == "identity")
+                Assert.Empty(response.Content.Headers.ContentEncoding);
+            else
+                Assert.Equal(encoding, Assert.Single(response.Content.Headers.ContentEncoding));
 
             await using var content = await response.Content.ReadAsStreamAsync(cancellationToken);
-            var frames = await JsonSerializer.DeserializeAsync<List<AreaData>>(content,
+            await using Stream decoded = encoding switch
+            {
+                "gzip" => new GZipStream(content, CompressionMode.Decompress),
+                "br" => new BrotliStream(content, CompressionMode.Decompress),
+                _ => content
+            };
+            var frames = await JsonSerializer.DeserializeAsync<List<AreaData>>(decoded,
                 new JsonSerializerOptions(JsonSerializerDefaults.Web), cancellationToken);
             var frame = Assert.Single(Assert.IsType<List<AreaData>>(frames));
             Assert.Equal(400, frame.Types.Length);
             Assert.Equal(400, frame.Saturations.Length);
         }
 
-        var mapClient = new MapClient(client);
+        using var decompressionClient = new HttpClient(new HttpClientHandler
+        {
+            AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Brotli
+        }) { BaseAddress = client.BaseAddress };
+        var mapClient = new MapClient(decompressionClient);
         var streamedFrames = new List<AreaData>();
         await foreach (var frame in mapClient.GetMapStream(20, 20, terms: 2, cancellationToken: cancellationToken))
         {

@@ -18,6 +18,7 @@ builder.AddServiceDefaults();
 
 // Add services to the container.
 builder.Services.AddProblemDetails();
+builder.Services.AddResponseCompression(options => options.EnableForHttps = true);
 builder.Services.AddDbContext<CellesseumDbContext>(options =>
     options.UseNpgsql(connectionString, npgsql => npgsql.EnableRetryOnFailure()));
 builder.Services.AddSingleton<Proccessor>();
@@ -36,6 +37,9 @@ using (var scope = app.Services.CreateScope())
 
 app.UseExceptionHandler();
 app.UseRouting();
+// Only the public simulation response is compressed, including over HTTPS.
+app.UseWhen(context => context.GetEndpoint()?.Metadata.GetMetadata<IEndpointNameMetadata>()?.EndpointName == "NextTurn",
+    branch => branch.UseResponseCompression());
 
 if (app.Environment.IsDevelopment())
 {

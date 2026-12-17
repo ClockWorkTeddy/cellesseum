@@ -42,7 +42,8 @@
           GrazerCount="@CurrentFrame?.GrazerCount"
           NormalizedScore="@CurrentFrame?.NormalizedScore"
           CanDownload="@showDownloadButton"
-          OnDownload="DownloadPlayedMapAsync" />
+          OnDownload="DownloadPlayedMapAsync"
+          TransferTimings="@(measuredBatches > 0 ? TransferTimingSummary : null)" />
         @if (isLoading || isTransferring || isAnimating)
         {
             <div class="sim-loading-overlay">
@@ -56,13 +57,6 @@
                     <div class="sim-progress-fill" style="width:@ProgressPercent%"></div>
                 </div>
                 <div class="sim-loading-counter">@ProgressCurrent / @ProgressTotal frames</div>
-            </div>
-        }
-        @if (measuredBatches > 0)
-        {
-            <div class="transfer-timings">
-                <label for="transfer-timings">Transfer timings (@(isTransferring ? "in progress" : "last run")) - select and copy:</label>
-                <textarea id="transfer-timings" readonly rows="12" spellcheck="false">@TransferTimingSummary</textarea>
             </div>
         }
         <PlaybackControls
@@ -277,7 +271,7 @@
     {
         if (firstRender)
         {
-            jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./js/cellgrid.js?v=8");
+            jsModule = await JS.InvokeAsync<IJSObjectReference>("import", "./js/cellgrid.js?v=9");
         }
 
         if (!gridInitialized && jsModule is not null)

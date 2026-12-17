@@ -106,3 +106,32 @@ test('sparse decoder handles long runs, literals, and rejects malformed batches'
     }
     assert.throws(() => grid.decodeSparseDeltas(fixture, 0, 4), /dimensions/);
 });
+
+test('copy button writes the full timing summary and reports clipboard failures', async t => {
+    const grid = await loadGrid();
+    const navigatorDescriptor = Object.getOwnPropertyDescriptor(global, 'navigator');
+    t.after(() => {
+        if (navigatorDescriptor) Object.defineProperty(global, 'navigator', navigatorDescriptor);
+        else delete global.navigator;
+    });
+    const summary = 'Frames: 1000 / 1000\nBatch 1: 123 bytes, fetch 20 ms';
+    const button = { dataset: { timings: summary }, title: 'Copy transfer timings' };
+    let copied;
+    Object.defineProperty(global, 'navigator', {
+        configurable: true,
+        value: { clipboard: { writeText: async text => { copied = text; } } }
+    });
+    await grid.copyTransferTimingsToClipboard(button);
+    assert.equal(copied, summary);
+    assert.equal(button.title, 'Transfer timings copied');
+
+    const failure = new Error('Permission denied');
+    navigator.clipboard.writeText = async () => { throw failure; };
+    const log = t.mock.method(console, 'error', () => {});
+    global.window.alert = () => {};
+    t.after(() => { delete global.window.alert; });
+    const alert = t.mock.method(global.window, 'alert', () => {});
+    await grid.copyTransferTimingsToClipboard(button);
+    assert.equal(log.mock.calls[0].arguments[1], failure);
+    assert.match(alert.mock.calls[0].arguments[0], /Could not copy transfer timings/);
+});

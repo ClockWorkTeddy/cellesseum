@@ -53,7 +53,19 @@ function buildMutationPalette(maxGeneration) {
     return palette;
 }
 
+export async function copyTransferTimingsToClipboard(button) {
+    try {
+        await navigator.clipboard.writeText(button.dataset.timings);
+        button.title = "Transfer timings copied";
+    } catch (error) {
+        console.error("Failed to copy transfer timings", error);
+        window.alert("Could not copy transfer timings. Allow clipboard access and use HTTPS or localhost, then try again.");
+    }
+}
+
 export function initCanvas(canvasId, gridWidth, gridHeight, cellSize, gap, lineEvery) {
+    // Keep clipboard access in the browser click gesture, including on Safari.
+    window.copyTransferTimingsToClipboard = copyTransferTimingsToClipboard;
     const canvas = document.getElementById(canvasId);
     if (!canvas) return false;
 
